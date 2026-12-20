@@ -1,0 +1,57 @@
+import type { AlgoMeta } from '../../types/module';
+
+export const meta: AlgoMeta = {
+  id: 'matrix-calculus-autograd',
+  slug: 'matrix-calculus-autograd',
+  title: 'Matrix Calculus, Jacobians, Hessians & Autograd',
+  shortTitle: 'Matrix Calculus & Autograd',
+  stage: 0,
+  year: 1970,
+  lastResearched: '2026-12-21',
+  tags: ['calculus', 'jacobian', 'hessian', 'autograd', 'backpropagation', 'vjp', 'jvp'],
+  difficulty: 'foundations',
+  prerequisites: ['linear-algebra-svd'],
+  lineageParentIds: ['linear-algebra-svd'],
+  summary:
+    'Multivariate chain rule, numerator/denominator layouts, VJP vs JVP duality, Hessian curvature analysis, and live reverse-mode automatic differentiation graphs.',
+  sources: [
+    {
+      kind: 'book',
+      title: 'Mathematics for Machine Learning',
+      authors: 'M. P. Deisenroth, A. A. Faisal, C. S. Ong',
+      year: 2020,
+      venueOrPublisher: 'Cambridge University Press (Open Access)',
+      sectionOrChapter: 'Ch. 5 (5.1–5.8)',
+      url: 'https://mml-book.github.io/book/mml-book.pdf',
+    },
+    {
+      kind: 'book',
+      title: 'Deep Learning',
+      authors: 'I. Goodfellow, Y. Bengio, A. Courville',
+      year: 2016,
+      venueOrPublisher: 'MIT Press (Open Access)',
+      sectionOrChapter: 'Ch. 6.5 (6.5.1–6.5.7)',
+      url: 'https://www.deeplearningbook.org/contents/mlp.html',
+    },
+    {
+      kind: 'book',
+      title: 'Probabilistic Machine Learning: An Introduction',
+      authors: 'K. P. Murphy',
+      year: 2022,
+      venueOrPublisher: 'MIT Press (Open Access)',
+      sectionOrChapter: 'Ch. 7.8 (7.8.1–7.8.7)',
+      url: 'https://probml.github.io/pml-book/book1.html',
+    },
+    {
+      kind: 'paper',
+      title: 'Automatic Differentiation in Machine Learning: a Survey',
+      authors: 'A. G. Baydin, B. A. Pearlmutter, A. A. Radul, J. M. Siskind',
+      year: 2018,
+      venueOrPublisher: 'JMLR',
+      arxivId: '1502.05767',
+      version: 'v4',
+      url: 'https://arxiv.org/abs/1502.05767',
+    },
+  ],
+  hasInteractiveLab: true,
+};
