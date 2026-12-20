@@ -31,7 +31,7 @@ npm run build      # production build with lazy chunk splitting
 
 | Stage | Topic | Total | Completed |
 | --- | --- | :---: | :---: |
-| Stage 0 | Mathematical Foundations | 5 | 2 |
+| Stage 0 | Mathematical Foundations | 5 | 5 |
 | Stage 1 | Classical Machine Learning | 7 | 0 |
 | Stage 2 | Core Deep Learning & Sequence Models | 6 | 0 |
 | Stage 3 | Modern Vision & Hierarchical Transformers | 2 | 0 |

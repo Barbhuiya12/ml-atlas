@@ -1,91 +1,137 @@
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../lib/progressContext';
 import { getCatalogByStage } from '../lib/registry';
 import type { StageNumber } from '../types/module';
 
-function SvdMiniIllustration() {
+function SvdMini() {
   return (
-    <svg viewBox="0 0 260 130" className="h-32 w-full rounded-xl bg-subtle/70 dark:bg-night-subtle">
-      {/* Subtle axes */}
-      <line x1="130" y1="12" x2="130" y2="118" stroke="currentColor" className="text-stone-300 dark:text-slate-700" strokeWidth="1" />
-      <line x1="28" y1="65" x2="232" y2="65" stroke="currentColor" className="text-stone-300 dark:text-slate-700" strokeWidth="1" />
-      {/* Original unit circle */}
-      <circle cx="130" cy="65" r="32" fill="none" stroke="currentColor" className="text-stone-400 dark:text-slate-500" strokeDasharray="3 3" strokeWidth="1.2" />
-      {/* Stretched & tilted ellipse */}
-      <ellipse
-        cx="130"
-        cy="65"
-        rx="64"
-        ry="26"
-        transform="rotate(-18 130 65)"
-        fill="#1d4ed8"
-        fillOpacity="0.1"
-        stroke="#1d4ed8"
-        strokeWidth="2"
-      />
-      {/* Arrow 1 */}
-      <line x1="130" y1="65" x2="188" y2="46" stroke="#1d4ed8" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="188" cy="46" r="4.5" fill="#1d4ed8" stroke="#fff" strokeWidth="1.5" />
-      {/* Arrow 2 */}
-      <line x1="130" y1="65" x2="122" y2="41" stroke="#ea580c" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="122" cy="41" r="4.5" fill="#ea580c" stroke="#fff" strokeWidth="1.5" />
+    <svg viewBox="0 0 260 116" className="h-28 w-full rounded-xl bg-subtle/70 dark:bg-night-subtle">
+      <line x1="130" y1="10" x2="130" y2="106" stroke="currentColor" className="text-stone-300 dark:text-slate-700" />
+      <line x1="28" y1="58" x2="232" y2="58" stroke="currentColor" className="text-stone-300 dark:text-slate-700" />
+      <circle cx="130" cy="58" r="28" fill="none" stroke="currentColor" className="text-stone-400 dark:text-slate-500" strokeDasharray="3 3" />
+      <ellipse cx="130" cy="58" rx="58" ry="23" transform="rotate(-18 130 58)" fill="#1d4ed8" fillOpacity="0.1" stroke="#1d4ed8" strokeWidth="2" />
+      <line x1="130" y1="58" x2="182" y2="41" stroke="#1d4ed8" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="182" cy="41" r="4" fill="#1d4ed8" stroke="#fff" strokeWidth="1.4" />
+      <line x1="130" y1="58" x2="122" y2="36" stroke="#ea580c" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="122" cy="36" r="4" fill="#ea580c" stroke="#fff" strokeWidth="1.4" />
     </svg>
   );
 }
 
-function AutogradMiniIllustration() {
+function AutogradMini() {
   return (
-    <svg viewBox="0 0 260 130" className="h-32 w-full rounded-xl bg-subtle/70 dark:bg-night-subtle">
-      {/* Forward / backward curved hints */}
-      <path d="M 62 46 Q 95 26 112 46" fill="none" stroke="#1d4ed8" strokeWidth="1.6" strokeOpacity="0.7" />
-      <path d="M 148 46 Q 170 26 198 46" fill="none" stroke="#1d4ed8" strokeWidth="1.6" strokeOpacity="0.7" />
-      <path d="M 198 84 Q 170 104 148 84" fill="none" stroke="#ea580c" strokeWidth="1.8" strokeDasharray="4 3" />
-      <path d="M 112 84 Q 90 104 62 84" fill="none" stroke="#ea580c" strokeWidth="1.8" strokeDasharray="4 3" />
-      {/* Nodes */}
+    <svg viewBox="0 0 260 116" className="h-28 w-full rounded-xl bg-subtle/70 dark:bg-night-subtle">
+      <path d="M 62 40 Q 95 22 112 40" fill="none" stroke="#1d4ed8" strokeWidth="1.6" strokeOpacity="0.7" />
+      <path d="M 148 40 Q 170 22 198 40" fill="none" stroke="#1d4ed8" strokeWidth="1.6" strokeOpacity="0.7" />
+      <path d="M 198 76 Q 170 94 148 76" fill="none" stroke="#ea580c" strokeWidth="1.8" strokeDasharray="4 3" />
+      <path d="M 112 76 Q 90 94 62 76" fill="none" stroke="#ea580c" strokeWidth="1.8" strokeDasharray="4 3" />
       {[
-        { x: 42, label: 'w', sub: '0.8', stroke: '#1d4ed8' },
-        { x: 130, label: 'w·x', sub: '0.9', stroke: '#047857' },
-        { x: 218, label: 'Error', sub: '0.1', stroke: '#ea580c' },
+        { x: 42, label: 'w', stroke: '#1d4ed8' },
+        { x: 130, label: 'w·x', stroke: '#047857' },
+        { x: 218, label: 'Error', stroke: '#ea580c' },
       ].map((n) => (
         <g key={n.label}>
-          <rect
-            x={n.x - 24}
-            y={46}
-            width="48"
-            height="38"
-            rx="9"
-            className="fill-white dark:fill-slate-800"
-            stroke={n.stroke}
-            strokeWidth="1.8"
-          />
-          <text
-            x={n.x}
-            y={63}
-            textAnchor="middle"
-            fontSize="11"
-            fontWeight="600"
-            className="fill-zinc-900 dark:fill-slate-100"
-            fontFamily="Inter, sans-serif"
-          >
+          <rect x={n.x - 24} y={40} width="48" height="36" rx="8" className="fill-white dark:fill-slate-800" stroke={n.stroke} strokeWidth="1.8" />
+          <text x={n.x} y={62} textAnchor="middle" fontSize="11" fontWeight="600" className="fill-zinc-900 dark:fill-slate-100" fontFamily="Inter, sans-serif">
             {n.label}
-          </text>
-          <text
-            x={n.x}
-            y={77}
-            textAnchor="middle"
-            fontSize="9"
-            className="fill-stone-500 dark:fill-slate-400"
-            fontFamily="JetBrains Mono, monospace"
-          >
-            {n.sub}
           </text>
         </g>
       ))}
     </svg>
   );
 }
+
+function BayesMini() {
+  return (
+    <svg viewBox="0 0 260 116" className="h-28 w-full rounded-xl bg-subtle/70 dark:bg-night-subtle">
+      <line x1="26" y1="92" x2="234" y2="92" stroke="currentColor" className="text-stone-300 dark:text-slate-700" />
+      <path d="M 32 92 Q 80 90 105 42 Q 124 8 144 42 Q 170 90 228 92" fill="#1d4ed8" fillOpacity="0.12" stroke="#1d4ed8" strokeWidth="2.2" />
+      <path d="M 48 92 Q 110 90 148 56 Q 176 34 202 58 Q 220 88 232 92" fill="none" stroke="#ea580c" strokeWidth="2" strokeDasharray="4 3" />
+    </svg>
+  );
+}
+
+function EntropyMini() {
+  const bars = [
+    { x: 46, h: 66, c: '#ea580c' },
+    { x: 96, h: 40, c: '#78716c' },
+    { x: 146, h: 24, c: '#1d4ed8' },
+    { x: 196, h: 24, c: '#047857' },
+  ];
+  return (
+    <svg viewBox="0 0 260 116" className="h-28 w-full rounded-xl bg-subtle/70 dark:bg-night-subtle">
+      <line x1="28" y1="92" x2="232" y2="92" stroke="currentColor" className="text-stone-300 dark:text-slate-700" />
+      {bars.map((b) => (
+        <rect key={b.x} x={b.x} y={92 - b.h} width="26" height={b.h} rx="5" fill={b.c} fillOpacity="0.85" />
+      ))}
+    </svg>
+  );
+}
+
+function OptimMini() {
+  return (
+    <svg viewBox="0 0 260 116" className="h-28 w-full rounded-xl bg-subtle/70 dark:bg-night-subtle">
+      <ellipse cx="185" cy="58" rx="60" ry="36" fill="none" stroke="currentColor" className="text-stone-300 dark:text-slate-700" />
+      <ellipse cx="185" cy="58" rx="34" ry="20" fill="none" stroke="currentColor" className="text-stone-300 dark:text-slate-700" />
+      <circle cx="185" cy="58" r="4.5" fill="#047857" />
+      <polyline points="42,32 68,80 96,38 128,74 156,48 185,58" fill="none" stroke="#78716c" strokeWidth="1.8" strokeOpacity="0.8" />
+      <path d="M 42 32 Q 110 34 185 58" fill="none" stroke="#1d4ed8" strokeWidth="2.4" />
+      <circle cx="42" cy="32" r="4" fill="#ea580c" stroke="#fff" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+const FEATURED_LESSONS: {
+  slug: string;
+  label: string;
+  time: string;
+  title: string;
+  desc: string;
+  art: ReactNode;
+}[] = [
+  {
+    slug: 'linear-algebra-svd',
+    label: 'Lesson 1',
+    time: '~10 min',
+    title: 'How Matrices Move Space (and SVD)',
+    desc: 'Drag arrows to stretch and tilt space, build right angles, and compress matrices with real worked examples.',
+    art: <SvdMini />,
+  },
+  {
+    slug: 'matrix-calculus-autograd',
+    label: 'Lesson 2',
+    time: '~12 min',
+    title: 'How Models Learn: Gradients & Autograd',
+    desc: 'Walk backward through a live math graph and explore downhill slopes and 3D bowl shapes.',
+    art: <AutogradMini />,
+  },
+  {
+    slug: 'probability-gaussians-bayes',
+    label: 'Lesson 3',
+    time: '~10 min',
+    title: "Probability, Bell Curves & Bayes' Rule",
+    desc: 'See the 100-person medical test paradox, tilt 2D bell curves, and compare MLE vs MAP coin flips.',
+    art: <BayesMini />,
+  },
+  {
+    slug: 'information-theory-kl',
+    label: 'Lesson 4',
+    time: '~8 min',
+    title: 'Measuring Surprise: Entropy & KL',
+    desc: 'Measure surprise in bits with a weather game and watch cross-entropy punish overconfident mistakes.',
+    art: <EntropyMini />,
+  },
+  {
+    slug: 'optimization-sgd-adamw',
+    label: 'Lesson 5',
+    time: '~10 min',
+    title: 'Finding the Bottom: SGD, Momentum & AdamW',
+    desc: 'Race four optimizers across a narrow canyon and shape a live warmup + cosine learning rate curve.',
+    art: <OptimMini />,
+  },
+];
 
 export function HomePage() {
   const { progress } = useApp();
@@ -103,8 +149,8 @@ export function HomePage() {
         </h1>
         <p className="mt-4 text-base leading-relaxed text-muted dark:text-slate-300 sm:text-lg">
           Play with an interactive diagram on the left and read a clear, plain-English walkthrough
-          on the right. Go from basic math all the way to Transformers, Diffusion, and modern
-          research papers—at your own pace.
+          with real worked numbers on the right. Go chapter by chapter from Core Math all the way
+          to modern AI.
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-4">
           <Link
@@ -123,73 +169,51 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Featured Interactive Lessons */}
+      {/* Complete Stage 0 Interactive Lessons */}
       <section className="mt-14">
         <div className="mb-5 flex items-baseline justify-between">
           <h2 className="font-serif text-2xl font-semibold text-ink dark:text-white">
-            Start Here
+            Stage 0 — Core Math (Complete)
           </h2>
-          <span className="text-xs text-muted dark:text-slate-400">2 interactive lessons live</span>
+          <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
+            5 interactive lessons live
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <Link
-            to="/algo/linear-algebra-svd"
-            className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition hover:border-stone-400 hover:shadow-md dark:border-night-line dark:bg-night-surface dark:hover:border-slate-500"
-          >
-            <SvdMiniIllustration />
-            <div className="mt-4 flex items-center gap-2 text-xs text-muted dark:text-slate-400">
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                Lesson 1
-              </span>
-              <span>~10 min read</span>
-              {progress.completedModules.includes('linear-algebra-svd') && (
-                <span className="ml-auto inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Done
-                </span>
-              )}
-            </div>
-            <h3 className="mt-2 font-serif text-xl font-semibold text-ink group-hover:text-accent dark:text-white dark:group-hover:text-accent-light">
-              How Matrices Move Space (and SVD)
-            </h3>
-            <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted dark:text-slate-300">
-              Drag arrows to see any matrix stretch, rotate, or squash a circle—then watch how SVD
-              breaks every matrix into three simple moves and compresses data.
-            </p>
-            <div className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent dark:text-accent-light">
-              Open interactive lesson
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </div>
-          </Link>
-
-          <Link
-            to="/algo/matrix-calculus-autograd"
-            className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition hover:border-stone-400 hover:shadow-md dark:border-night-line dark:bg-night-surface dark:hover:border-slate-500"
-          >
-            <AutogradMiniIllustration />
-            <div className="mt-4 flex items-center gap-2 text-xs text-muted dark:text-slate-400">
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                Lesson 2
-              </span>
-              <span>~12 min read</span>
-              {progress.completedModules.includes('matrix-calculus-autograd') && (
-                <span className="ml-auto inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Done
-                </span>
-              )}
-            </div>
-            <h3 className="mt-2 font-serif text-xl font-semibold text-ink group-hover:text-accent dark:text-white dark:group-hover:text-accent-light">
-              How Models Learn: Gradients &amp; Autograd
-            </h3>
-            <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted dark:text-slate-300">
-              Step backward through a live math graph to see how a network blames each weight for
-              its error, and explore slopes and bowl shapes in 2D and 3D.
-            </p>
-            <div className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent dark:text-accent-light">
-              Open interactive lesson
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-            </div>
-          </Link>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURED_LESSONS.map((lesson) => {
+            const done = progress.completedModules.includes(lesson.slug);
+            return (
+              <Link
+                key={lesson.slug}
+                to={`/algo/${lesson.slug}`}
+                className="group flex flex-col rounded-2xl border border-line bg-surface p-4 transition hover:border-stone-400 hover:shadow-md dark:border-night-line dark:bg-night-surface dark:hover:border-slate-500"
+              >
+                {lesson.art}
+                <div className="mt-3.5 flex items-center gap-2 text-xs text-muted dark:text-slate-400">
+                  <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                    {lesson.label}
+                  </span>
+                  <span>{lesson.time}</span>
+                  {done && (
+                    <span className="ml-auto inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
+                      <CheckCircle2 className="h-3.5 w-3.5" /> Done
+                    </span>
+                  )}
+                </div>
+                <h3 className="mt-2 font-serif text-lg font-semibold leading-snug text-ink group-hover:text-accent dark:text-white dark:group-hover:text-accent-light">
+                  {lesson.title}
+                </h3>
+                <p className="mt-1.5 flex-1 text-xs leading-relaxed text-muted dark:text-slate-300">
+                  {lesson.desc}
+                </p>
+                <div className="mt-3.5 inline-flex items-center gap-1 text-xs font-medium text-accent dark:text-accent-light">
+                  Open lesson
+                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -200,12 +224,10 @@ export function HomePage() {
             Full Syllabus
           </h2>
           <p className="mt-1 text-sm text-muted dark:text-slate-400">
-            Every chapter builds gently on the one before it. More interactive lessons are being
-            added stage by stage.
+            Every chapter builds gently on the one before it.
           </p>
         </div>
 
-        {/* Stage Tabs */}
         <div className="mb-6 flex flex-wrap gap-1.5 border-b border-line pb-3 dark:border-night-line">
           {grouped.map(({ info }) => {
             const active = activeStage === info.stage;
@@ -226,7 +248,6 @@ export function HomePage() {
           })}
         </div>
 
-        {/* Clean Syllabus Rows */}
         <div className="rounded-2xl border border-line bg-surface dark:border-night-line dark:bg-night-surface">
           <div className="border-b border-line px-5 py-3.5 dark:border-night-line">
             <div className="text-sm font-semibold text-ink dark:text-white">

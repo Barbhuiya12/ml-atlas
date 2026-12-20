@@ -2,9 +2,11 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CheckpointCard } from '../../components/CheckpointCard';
 import { CodeBlock } from '../../components/CodeBlock';
+import { FormulaDecoder } from '../../components/FormulaDecoder';
 import { MathTex, SymbolChip } from '../../components/MathTex';
 import { ProofCard } from '../../components/ProofCard';
 import { SourceList } from '../../components/SourceList';
+import { WorkedExample } from '../../components/WorkedExample';
 import codePy from './code.py?raw';
 import { meta } from './meta';
 
@@ -132,6 +134,96 @@ export const lessonTabs = {
           </li>
         </ul>
       </section>
+
+      <FormulaDecoder
+        rows={[
+          { symbol: '\\mathbf{A}', meaning: 'The full transformation matrix (table of numbers)', example: '[[2, 1], [0, 3]]' },
+          { symbol: '\\mathbf{V}^\\top', meaning: 'First turn: lines up stretch directions with axes', example: '90° or 30° spin' },
+          { symbol: '\\boldsymbol{\\Sigma}', meaning: 'Stretch amounts along each perpendicular axis', example: 'σ₁ = 5.0, σ₂ = 0.1' },
+          { symbol: '\\mathbf{U}', meaning: 'Final turn (or mirror flip) into place', example: 'rotation matrix' },
+          { symbol: '\\det(\\mathbf{A})', meaning: 'Signed area factor of the unit square', example: '2×3 − 1×0 = 6' },
+        ]}
+      />
+
+      <WorkedExample
+        title="Worked Example 1: Moving a real point & checking area"
+        subtitle="Watch how a 2×2 matrix acts on (1, 1) using plain arithmetic"
+        steps={[
+          {
+            label: 'Pick a matrix and a point',
+            detail: (
+              <span>
+                Let <MathTex tex="\mathbf{A} = \begin{bmatrix} 2 & 1 \\ 0 & 3 \end{bmatrix}" /> and
+                point <MathTex tex="\mathbf{x} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}" />.
+              </span>
+            ),
+          },
+          {
+            label: 'Multiply row by column',
+            detail: (
+              <span>
+                New x = <MathTex tex="(2 \times 1) + (1 \times 1) = 3" />. New y ={' '}
+                <MathTex tex="(0 \times 1) + (3 \times 1) = 3" />. So the point lands at{' '}
+                <MathTex tex="(3, 3)" />!
+              </span>
+            ),
+          },
+          {
+            label: 'Check how much area grew',
+            detail: (
+              <span>
+                <MathTex tex="\det(\mathbf{A}) = (2 \times 3) - (1 \times 0) = 6" />. Every 1×1
+                square on the grid now covers 6 squares of area.
+              </span>
+            ),
+          },
+          {
+            label: 'Match with SVD stretch values',
+            detail: (
+              <span>
+                SVD finds <MathTex tex="\sigma_1 \approx 3.21" /> and{' '}
+                <MathTex tex="\sigma_2 \approx 1.87" />. Multiply them:{' '}
+                <MathTex tex="3.21 \times 1.87 \approx 6.00 = |\det(\mathbf{A})|" />!
+              </span>
+            ),
+          },
+        ]}
+        takeaway="The product of the SVD stretch numbers always equals the total area change of the matrix."
+      />
+
+      <WorkedExample
+        title="Worked Example 2: Compressing a tiny 2×2 grayscale image"
+        subtitle="Why dropping a tiny layer barely changes the picture"
+        steps={[
+          {
+            label: 'Suppose SVD gives two layers',
+            detail: (
+              <span>
+                Layer 1 has strength <MathTex tex="\sigma_1 = 5.0" />. Layer 2 has strength{' '}
+                <MathTex tex="\sigma_2 = 0.1" />.
+              </span>
+            ),
+          },
+          {
+            label: 'Measure total brightness energy',
+            detail: (
+              <span>
+                Total energy = <MathTex tex="5.0^2 + 0.1^2 = 25.00 + 0.01 = 25.01" />.
+              </span>
+            ),
+          },
+          {
+            label: 'Drop Layer 2',
+            detail: (
+              <span>
+                Fraction kept = <MathTex tex="25.00 / 25.01 = 99.96\%" />! The pixel error across
+                the entire image is just <MathTex tex="0.1" />.
+              </span>
+            ),
+          },
+        ]}
+        takeaway="Real photos and neural-network weights often have dozens of tiny layers like 0.1. Dropping them saves huge storage while keeping 99%+ of the pattern."
+      />
 
       <div className="space-y-3">
         <h3 className="text-sm font-semibold text-ink dark:text-white">

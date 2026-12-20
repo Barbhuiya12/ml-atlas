@@ -2,9 +2,11 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CheckpointCard } from '../../components/CheckpointCard';
 import { CodeBlock } from '../../components/CodeBlock';
+import { FormulaDecoder } from '../../components/FormulaDecoder';
 import { MathTex, SymbolChip } from '../../components/MathTex';
 import { ProofCard } from '../../components/ProofCard';
 import { SourceList } from '../../components/SourceList';
+import { WorkedExample } from '../../components/WorkedExample';
 import codePy from './code.py?raw';
 import { meta } from './meta';
 
@@ -112,6 +114,87 @@ export const lessonTabs = {
           tex="\bar{v}_i = \sum_{j \in \text{children}(i)} \bar{v}_j \cdot \frac{\partial v_j}{\partial v_i}"
         />
       </section>
+
+      <FormulaDecoder
+        rows={[
+          { symbol: '\\mathcal{L}', meaning: 'Error score (smaller is better)', example: '(guess − target)²' },
+          { symbol: 'w', meaning: 'Adjustable weight knob inside the model', example: 'w = 0.5' },
+          { symbol: '\\frac{\\partial \\mathcal{L}}{\\partial w}', meaning: 'How much nudging w changes the error', example: '−4.0 (turn w up!)' },
+          { symbol: '\\eta', meaning: 'Step size (learning rate)', example: '0.1' },
+          { symbol: '\\mathbf{H}_f', meaning: 'Curvature table (bowl, hill, or saddle?)', example: '[[2, 0], [0, 4]]' },
+        ]}
+      />
+
+      <WorkedExample
+        title="Worked Example 1: One tiny neuron by hand"
+        subtitle="Forward pass + backward pass with simple everyday numbers"
+        steps={[
+          {
+            label: 'Setup',
+            detail: (
+              <span>
+                Input <MathTex tex="x = 2" />, weight <MathTex tex="w = 0.5" />, true target{' '}
+                <MathTex tex="y = 2" />. Our mini model predicts{' '}
+                <MathTex tex="\hat{y} = w \cdot x" />.
+              </span>
+            ),
+          },
+          {
+            label: 'Forward pass (guess & error)',
+            detail: (
+              <span>
+                Guess: <MathTex tex="\hat{y} = 0.5 \times 2 = 1.0" />. Error:{' '}
+                <MathTex tex="\mathcal{L} = (\hat{y} - y)^2 = (1.0 - 2)^2 = 1.0" />.
+              </span>
+            ),
+          },
+          {
+            label: 'Backward pass (chain rule)',
+            detail: (
+              <span>
+                How error changes with guess:{' '}
+                <MathTex tex="2(\hat{y} - y) = 2(1.0 - 2) = -2" />. How guess changes with{' '}
+                <MathTex tex="w" />: <MathTex tex="x = 2" />. Multiply:{' '}
+                <MathTex tex="\frac{\partial \mathcal{L}}{\partial w} = (-2) \times 2 = -4" />!
+              </span>
+            ),
+          },
+        ]}
+        takeaway="The negative slope (−4) tells the model: raising w will push the error sharply DOWN."
+      />
+
+      <WorkedExample
+        title="Worked Example 2: Taking one learning step"
+        subtitle="Watching the error drop from 1.00 to 0.04 in a single update"
+        steps={[
+          {
+            label: 'Pick a small step size',
+            detail: (
+              <span>
+                Choose learning rate <MathTex tex="\eta = 0.1" />.
+              </span>
+            ),
+          },
+          {
+            label: 'Update the knob opposite the slope',
+            detail: (
+              <span>
+                <MathTex tex="w_{\text{new}} = 0.5 - (0.1 \times (-4)) = 0.5 + 0.4 = 0.9" />.
+              </span>
+            ),
+          },
+          {
+            label: 'Check the new error',
+            detail: (
+              <span>
+                New guess: <MathTex tex="0.9 \times 2 = 1.8" /> (much closer to 2!). New error:{' '}
+                <MathTex tex="(1.8 - 2)^2 = 0.04" /> — down 96% in one step!
+              </span>
+            ),
+          },
+        ]}
+        takeaway="Every neural network—from a tiny spam filter to a huge language model—repeats this exact nudge millions of times."
+      />
 
       <div className="space-y-3">
         <h3 className="text-sm font-semibold text-ink dark:text-white">

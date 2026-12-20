@@ -1,0 +1,205 @@
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CheckpointCard } from '../../components/CheckpointCard';
+import { CodeBlock } from '../../components/CodeBlock';
+import { FormulaDecoder } from '../../components/FormulaDecoder';
+import { MathTex } from '../../components/MathTex';
+import { ProofCard } from '../../components/ProofCard';
+import { SourceList } from '../../components/SourceList';
+import { WorkedExample } from '../../components/WorkedExample';
+import codePy from './code.py?raw';
+import { meta } from './meta';
+
+export const lessonTabs = {
+  intuition: (
+    <div className="prose-editorial space-y-4">
+      <h2 className="font-serif text-2xl font-semibold text-ink dark:text-white">
+        Measuring surprise in yes/no questions
+      </h2>
+      <p>
+        If someone tells you &ldquo;the sun rose this morning,&rdquo; you feel{' '}
+        <strong>zero surprise</strong>. If someone tells you &ldquo;it snowed in the desert,&rdquo;
+        you feel <strong>huge surprise</strong>!
+      </p>
+      <p>
+        In science and AI, we measure surprise in <strong>bits</strong> — roughly how many clever
+        yes/no questions you&apos;d need to guess what happened:
+      </p>
+      <ul className="list-disc space-y-1.5 pl-5 text-sm">
+        <li>Happens 100% of the time → <strong>0 bits</strong> (never a surprise).</li>
+        <li>50/50 coin flip → <strong>1 bit</strong> (one yes/no question).</li>
+        <li>1 in 4 chance → <strong>2 bits</strong> (two yes/no questions).</li>
+      </ul>
+      <p>
+        <strong>Entropy</strong> is simply the <em>average surprise</em>. Low entropy means
+        predictable; high entropy means total mystery.
+      </p>
+      <h3 className="pt-2 font-serif text-xl font-semibold text-ink dark:text-white">
+        How AI uses this: Cross-Entropy &amp; KL Divergence
+      </h3>
+      <p>
+        In tab <strong>2. True vs Guess (KL)</strong>, imagine reality prefers <em>Cat</em> 80% of
+        the time, while your AI model confidently guesses <em>Dog</em>. Cross-Entropy measures how
+        surprised the model gets when reality happens—and it <strong>heavily punishes</strong>{' '}
+        confident wrong guesses!
+      </p>
+      <p>
+        <strong>KL Divergence</strong> is just the orange leftover part: the extra wasted surprise
+        caused purely by the model being wrong.
+      </p>
+    </div>
+  ),
+
+  math: (
+    <div className="space-y-5">
+      <h2 className="font-serif text-2xl font-semibold text-ink dark:text-white">
+        Entropy, Cross-Entropy &amp; KL in plain math
+      </h2>
+
+      <MathTex
+        display
+        tex="H(p) = -\sum_i p_i \log_2 p_i, \qquad H(p, q) = H(p) + D_{\mathrm{KL}}(p \Vert q)"
+      />
+
+      <FormulaDecoder
+        rows={[
+          { symbol: '-\\log_2 p_i', meaning: 'Surprise of event i (rare = big surprise)', example: 'p = 0.25 → 2 bits' },
+          { symbol: 'H(p)', meaning: 'Average surprise of reality (entropy)', example: 'fair coin = 1 bit' },
+          { symbol: 'H(p, q)', meaning: 'Total surprise using model guess q (cross-entropy)', example: 'H + KL' },
+          { symbol: 'D_{\\mathrm{KL}}(p \\Vert q)', meaning: 'Extra wasted bits because q ≠ p', example: '≥ 0 (0 iff q = p)' },
+        ]}
+      />
+
+      <WorkedExample
+        title="Worked Example 1: Weather entropy in bits by hand"
+        subtitle="Sunny 50%, Cloudy 25%, Rainy 12.5%, Snowy 12.5%"
+        steps={[
+          {
+            label: 'Find the surprise of each weather type',
+            detail: (
+              <span>
+                Sunny (½) = <strong>1 bit</strong> · Cloudy (¼) = <strong>2 bits</strong> · Rainy
+                (⅛) = <strong>3 bits</strong> · Snowy (⅛) = <strong>3 bits</strong>.
+              </span>
+            ),
+          },
+          {
+            label: 'Take the weighted average',
+            detail: (
+              <span>
+                <MathTex tex="(0.5 \times 1) + (0.25 \times 2) + (0.125 \times 3) + (0.125 \times 3) = 0.5 + 0.5 + 0.375 + 0.375 = 1.75\text{ bits}" />.
+              </span>
+            ),
+          },
+        ]}
+        takeaway="Notice 1.75 bits is slightly smaller than 2.00 bits (pure randomness) because Sunny happens half the time!"
+      />
+
+      <WorkedExample
+        title="Worked Example 2: Why overconfident wrong guesses hurt so much"
+        subtitle="True label is Cat (100%). Compare two model guesses."
+        steps={[
+          {
+            label: 'Model A says 90% Cat',
+            detail: (
+              <span>
+                Surprise = <MathTex tex="-\log_2(0.9) \approx 0.15\text{ bits}" /> (tiny loss!).
+              </span>
+            ),
+          },
+          {
+            label: 'Model B says 10% Cat',
+            detail: (
+              <span>
+                Surprise = <MathTex tex="-\log_2(0.1) \approx 3.32\text{ bits}" /> (over 20× bigger
+                penalty!).
+              </span>
+            ),
+          },
+        ]}
+        takeaway="Because log shoots steeply toward infinity near 0, cross-entropy forces models to stop being confidently wrong."
+      />
+
+      <div className="space-y-3">
+        <h3 className="text-sm font-semibold text-ink dark:text-white">Optional Proofs</h3>
+        <ProofCard id="info-proof-1" title="Why minimizing Cross-Entropy equals minimizing KL" subtitle="One line of algebra">
+          <p>
+            Rewrite <MathTex tex="H(p, q) = H(p) + D_{\mathrm{KL}}(p \Vert q)" />. The true data
+            distribution <MathTex tex="p" /> never changes during training, so{' '}
+            <MathTex tex="H(p)" /> is just a fixed constant. Pushing Cross-Entropy down pushes{' '}
+            <MathTex tex="D_{\mathrm{KL}}(p \Vert q)" /> down identically!
+          </p>
+        </ProofCard>
+      </div>
+
+      <div className="space-y-3 pt-2">
+        <CheckpointCard
+          index={1}
+          prompt="What is the entropy of a coin that always lands heads (100% heads, 0% tails)?"
+          solution="0 bits! There is zero randomness and zero surprise."
+        />
+        <CheckpointCard
+          index={2}
+          prompt="Can KL divergence ever be negative?"
+          solution="No — Gibbs' inequality guarantees D_KL(p ‖ q) ≥ 0, with 0 only when q matches p exactly."
+        />
+        <CheckpointCard
+          index={3}
+          prompt="Why does swapping p and q change KL divergence?"
+          solution="Forward KL averages the mismatch over places where reality p happens; Reverse KL averages over places where the model q puts belief. They penalize mistakes differently!"
+        />
+      </div>
+    </div>
+  ),
+
+  lineage: (
+    <div className="space-y-4 text-sm leading-relaxed text-zinc-700 dark:text-slate-300">
+      <h2 className="font-serif text-2xl font-semibold text-ink dark:text-white">
+        Where you&apos;ll see Entropy &amp; KL in AI
+      </h2>
+      <div className="space-y-2.5">
+        {[
+          {
+            slug: 'optimization-sgd-adamw',
+            name: 'Lesson 5: SGD, Momentum & AdamW',
+            desc: 'Takes the cross-entropy loss we just defined and walks downhill to find the best weights.',
+          },
+          {
+            slug: 'logistic-softmax-regression',
+            name: 'Classification & Next-Token Prediction',
+            desc: 'Every modern language model trains by minimizing cross-entropy on the next word.',
+          },
+          {
+            slug: 'grpo-reasoning-rl',
+            name: 'RLHF & Reasoning RL (GRPO)',
+            desc: 'Uses a KL penalty to stop a fine-tuned model from drifting too far away from its base knowledge.',
+          },
+        ].map((item) => (
+          <Link
+            key={item.slug}
+            to={`/algo/${item.slug}`}
+            className="flex items-start justify-between gap-3 rounded-xl border border-line bg-subtle/40 p-3.5 transition hover:border-accent/50 dark:border-night-line dark:bg-night-subtle/40"
+          >
+            <div>
+              <div className="font-semibold text-ink dark:text-white">{item.name}</div>
+              <div className="mt-0.5 text-xs text-muted dark:text-slate-400">{item.desc}</div>
+            </div>
+            <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-accent dark:text-accent-light" />
+          </Link>
+        ))}
+      </div>
+    </div>
+  ),
+
+  code: (
+    <div className="space-y-5">
+      <CodeBlock code={codePy} filename="information_theory_kl.py" />
+      <div>
+        <h3 className="mb-2.5 font-serif text-xl font-semibold text-ink dark:text-white">
+          Free books to go deeper
+        </h3>
+        <SourceList sources={meta.sources} />
+      </div>
+    </div>
+  ),
+};

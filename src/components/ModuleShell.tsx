@@ -2,17 +2,16 @@ import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
-  BookOpen,
   CheckCircle2,
   Code2,
   Compass,
   Lightbulb,
   Sigma,
 } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../lib/progressContext';
-import { STAGE_INFO, getDownstreamModules, getModuleById } from '../lib/registry';
+import { CATALOG, STAGE_INFO } from '../lib/registry';
 import type { AlgoMeta } from '../types/module';
 import { SymbolLinkProvider } from './MathTex';
 
@@ -48,8 +47,15 @@ export function ModuleShell({
   const isBookmarked = progress.bookmarks.includes(meta.slug);
   const stageInfo = STAGE_INFO[meta.stage];
 
-  const prereqs = meta.prerequisites.map(getModuleById).filter(Boolean);
-  const downstream = getDownstreamModules(meta.id, 'prereq').slice(0, 2);
+  useEffect(() => {
+    setTab('intuition');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [meta.slug]);
+
+  const currentIdx = CATALOG.findIndex((m) => m.slug === meta.slug);
+  const prevChapter = currentIdx > 0 ? CATALOG[currentIdx - 1] : undefined;
+  const nextChapter =
+    currentIdx >= 0 && currentIdx < CATALOG.length - 1 ? CATALOG[currentIdx + 1] : undefined;
 
   const tabContent: Record<LessonTab, ReactNode> = {
     intuition: intuitionTab,
@@ -147,47 +153,53 @@ export function ModuleShell({
               {tabContent[tab]}
             </article>
 
-            {/* Footer Prev/Next Navigation */}
-            <footer className="mt-5 flex flex-wrap items-center justify-between gap-3 px-1 text-xs">
-              <div className="flex flex-wrap items-center gap-2">
-                <BookOpen className="h-3.5 w-3.5 text-muted" />
-                {prereqs.length === 0 ? (
-                  <span className="text-muted dark:text-slate-400">
-                    Great starting point — no prior lessons needed.
-                  </span>
-                ) : (
-                  <>
-                    <span className="text-muted dark:text-slate-400">Previous:</span>
-                    {prereqs.map((p) =>
-                      p ? (
-                        <Link
-                          key={p.id}
-                          to={`/algo/${p.slug}`}
-                          className="inline-flex items-center gap-1 font-medium text-ink hover:text-accent dark:text-slate-200"
-                        >
-                          <ArrowLeft className="h-3 w-3" />
-                          {p.shortTitle}
-                        </Link>
-                      ) : null
-                    )}
-                  </>
-                )}
-              </div>
-              {downstream.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-muted dark:text-slate-400">Next up:</span>
-                  {downstream.slice(0, 1).map((d) => (
-                    <Link
-                      key={d.id}
-                      to={`/algo/${d.slug}`}
-                      className="inline-flex items-center gap-1 font-medium text-accent hover:underline dark:text-accent-light"
-                    >
-                      {d.shortTitle}
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
-                  ))}
-                </div>
+            {/* Clear Sequential Previous / Next Chapter Navigation */}
+            <footer className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {prevChapter ? (
+                <Link
+                  to={`/algo/${prevChapter.slug}`}
+                  className="group flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-left transition hover:border-stone-400 hover:shadow-xs dark:border-night-line dark:bg-night-surface dark:hover:border-slate-500"
+                >
+                  <ArrowLeft className="h-4 w-4 shrink-0 text-muted transition-transform group-hover:-translate-x-0.5 dark:text-slate-400" />
+                  <div className="min-w-0">
+                    <div className="text-[11px] text-muted dark:text-slate-400">
+                      Previous · Lesson {currentIdx}
+                    </div>
+                    <div className="truncate text-sm font-medium text-ink dark:text-slate-100">
+                      {prevChapter.shortTitle}
+                    </div>
+                  </div>
+                </Link>
+              ) : (
+                <Link
+                  to="/"
+                  className="group flex items-center gap-3 rounded-xl border border-line bg-subtle/40 px-4 py-3 text-left transition hover:border-stone-400 dark:border-night-line dark:bg-night-subtle/40"
+                >
+                  <ArrowLeft className="h-4 w-4 shrink-0 text-muted dark:text-slate-400" />
+                  <div className="min-w-0">
+                    <div className="text-[11px] text-muted dark:text-slate-400">Back to</div>
+                    <div className="truncate text-sm font-medium text-ink dark:text-slate-100">
+                      All Lessons
+                    </div>
+                  </div>
+                </Link>
               )}
+
+              {nextChapter ? (
+                <Link
+                  to={`/algo/${nextChapter.slug}`}
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-accent bg-accent px-4 py-3 text-right text-white shadow-xs transition hover:bg-blue-800 dark:border-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[11px] text-blue-100">
+                      Next Chapter · Lesson {currentIdx + 2}
+                      {nextChapter.hasInteractiveLab ? '' : ' (Preview)'}
+                    </div>
+                    <div className="truncate text-sm font-semibold">{nextChapter.shortTitle}</div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              ) : null}
             </footer>
           </section>
         </div>
