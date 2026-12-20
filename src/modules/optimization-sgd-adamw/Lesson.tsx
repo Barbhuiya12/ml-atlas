@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { CheckpointCard } from '../../components/CheckpointCard';
 import { CodeBlock } from '../../components/CodeBlock';
 import { FormulaDecoder } from '../../components/FormulaDecoder';
+import { InteractiveQuiz } from '../../components/InteractiveQuiz';
+import { MathFlowStrip } from '../../components/MathFlowStrip';
 import { MathTex } from '../../components/MathTex';
 import { ProofCard } from '../../components/ProofCard';
 import { SourceList } from '../../components/SourceList';
@@ -40,6 +42,14 @@ export const lessonTabs = {
           why it is the default choice for training modern Transformers.
         </li>
       </ul>
+      <MathFlowStrip
+        steps={[
+          { step: 'Gradient', formula: 'g_t', note: 'Current slope under boots' },
+          { step: 'Momentum', formula: 'm_t', note: 'Rolling average direction' },
+          { step: 'Scale', formula: '1 / \\sqrt{v_t}', note: 'Calm down steep walls' },
+          { step: 'Weight decay', formula: '(1-\\eta\\lambda)w', note: 'Gently shrink large weights' },
+        ]}
+      />
     </div>
   ),
 
@@ -145,6 +155,29 @@ export const lessonTabs = {
           </p>
         </ProofCard>
       </div>
+
+      <InteractiveQuiz
+        questions={[
+          {
+            prompt: 'What problem does Momentum fix compared to plain SGD?',
+            options: ['It replaces all weights with zero', 'It smooths out sideways zig-zags inside narrow valleys', 'It removes the need for gradients', 'It stops weight decay'],
+            answerIndex: 1,
+            explanation: 'Opposite sideways slopes cancel in the moving average while consistent downhill slopes add up.',
+          },
+          {
+            prompt: 'What does the "W" in AdamW stand for?',
+            options: ['Wide layers', 'Decoupled Weight decay', 'Weighted random noise', 'Warmup only'],
+            answerIndex: 1,
+            explanation: 'AdamW shrinks weights cleanly outside the adaptive gradient division, fixing classic Adam + L2.',
+          },
+          {
+            prompt: 'If your training loss suddenly explodes to NaN, what is the first knob to check?',
+            options: ['Lower the learning rate (step size η)', 'Increase the learning rate 10×', 'Turn off warmup', 'Set batch size to 0'],
+            answerIndex: 0,
+            explanation: 'Oversized steps jump past the valley floor to higher walls on every update, growing exponentially.',
+          },
+        ]}
+      />
 
       <div className="space-y-3 pt-2">
         <CheckpointCard

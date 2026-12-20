@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import roadmapRaw from '../data/roadmap.json';
+import { STAGE_CHAPTER_SLUGS } from '../data/chapters';
 import type { AlgoMeta, CatalogEntry, RoadmapItem, StageNumber } from '../types/module';
 
 export interface StageInfo {
@@ -90,6 +91,8 @@ export const CATALOG: CatalogEntry[] = roadmap
   .map((item) => {
     const meta = metaBySlug.get(item.slug);
     const hasComponent = componentBySlug.has(item.slug);
+    const hasStageChapter = STAGE_CHAPTER_SLUGS.has(item.slug);
+    const isLive = hasComponent || hasStageChapter;
     return {
       id: item.id,
       slug: item.slug,
@@ -98,14 +101,14 @@ export const CATALOG: CatalogEntry[] = roadmap
       shortTitle: meta?.shortTitle ?? item.shortTitle ?? item.title,
       year: meta?.year ?? item.year,
       priority: item.priority,
-      status: hasComponent && item.status === 'queued' ? 'implementing' : item.status,
+      status: isLive ? 'complete' : item.status,
       difficulty: meta?.difficulty ?? item.difficulty,
       tags: meta?.tags ?? item.tags,
       prerequisites: meta?.prerequisites ?? item.prerequisites,
       lineageParentIds: meta?.lineageParentIds ?? item.lineageParentIds,
       summary: meta?.summary ?? item.summary,
       sources: meta?.sources ?? item.sources,
-      hasInteractiveLab: hasComponent && (meta?.hasInteractiveLab ?? true),
+      hasInteractiveLab: isLive,
       lastUpdated: item.lastUpdated,
       meta,
     };

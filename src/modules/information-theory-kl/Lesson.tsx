@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { CheckpointCard } from '../../components/CheckpointCard';
 import { CodeBlock } from '../../components/CodeBlock';
 import { FormulaDecoder } from '../../components/FormulaDecoder';
+import { InteractiveQuiz } from '../../components/InteractiveQuiz';
+import { MathFlowStrip } from '../../components/MathFlowStrip';
 import { MathTex } from '../../components/MathTex';
 import { ProofCard } from '../../components/ProofCard';
 import { SourceList } from '../../components/SourceList';
@@ -34,6 +36,14 @@ export const lessonTabs = {
         <strong>Entropy</strong> is simply the <em>average surprise</em>. Low entropy means
         predictable; high entropy means total mystery.
       </p>
+      <MathFlowStrip
+        steps={[
+          { step: 'Probability', formula: 'p_i', note: 'Chance of each event' },
+          { step: 'Surprise', formula: '-\\log_2 p_i', note: 'Rare events cost more bits' },
+          { step: 'Entropy', formula: 'H(p)', note: 'Average surprise of reality' },
+          { step: 'KL Penalty', formula: 'H(p,q) - H(p)', note: 'Extra wasted bits from guess q' },
+        ]}
+      />
       <h3 className="pt-2 font-serif text-xl font-semibold text-ink dark:text-white">
         How AI uses this: Cross-Entropy &amp; KL Divergence
       </h3>
@@ -131,6 +141,29 @@ export const lessonTabs = {
           </p>
         </ProofCard>
       </div>
+
+      <InteractiveQuiz
+        questions={[
+          {
+            prompt: 'Which outcome carries the most information (bits of surprise)?',
+            options: ['Sun rising tomorrow (99.9%)', 'Fair coin landing heads (50%)', 'Winning a 1-in-1,000,000 lottery', 'All carry equal bits'],
+            answerIndex: 2,
+            explanation: 'Surprise is −log₂(p). Tiny probabilities produce huge surprise values.',
+          },
+          {
+            prompt: 'What is KL divergence D_KL(p ‖ q) when the model guess q equals reality p exactly?',
+            options: ['1 bit', '0 bits', '−1 bit', 'Infinity'],
+            answerIndex: 1,
+            explanation: 'When q = p, log(p/q) = log(1) = 0 everywhere, so the extra mistake penalty is zero.',
+          },
+          {
+            prompt: 'Why does cross-entropy loss punish saying 1% for the true class so heavily?',
+            options: ['Because −log(0.01) shoots up sharply', 'Because it only uses addition', 'Because it ignores probabilities', 'Because it caps loss at 0.5'],
+            answerIndex: 0,
+            explanation: 'The logarithm drops steeply near zero, giving huge penalties to overconfident wrong predictions.',
+          },
+        ]}
+      />
 
       <div className="space-y-3 pt-2">
         <CheckpointCard

@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { CheckpointCard } from '../../components/CheckpointCard';
 import { CodeBlock } from '../../components/CodeBlock';
 import { FormulaDecoder } from '../../components/FormulaDecoder';
+import { InteractiveQuiz } from '../../components/InteractiveQuiz';
+import { MathFlowStrip } from '../../components/MathFlowStrip';
 import { MathTex, SymbolChip } from '../../components/MathTex';
 import { ProofCard } from '../../components/ProofCard';
 import { SourceList } from '../../components/SourceList';
@@ -26,6 +28,14 @@ export const lessonTabs = {
         that circle into an oval (an <strong>ellipse</strong>).
       </p>
 
+      <MathFlowStrip
+        steps={[
+          { step: 'Start circle', formula: '\\mathbf{x}', shape: '[2]', note: 'Points on the unit circle' },
+          { step: 'First turn', formula: '\\mathbf{V}^\\top \\mathbf{x}', shape: '[2]', note: 'Line up stretch axes' },
+          { step: 'Stretch', formula: '\\boldsymbol{\\Sigma}(\\mathbf{V}^\\top \\mathbf{x})', shape: '[2]', note: 'Scale by σ₁ and σ₂' },
+          { step: 'Final turn', formula: '\\mathbf{U}\\boldsymbol{\\Sigma}\\mathbf{V}^\\top \\mathbf{x}', shape: '[2]', note: 'Turn into final place' },
+        ]}
+      />
       <div className="rounded-xl border border-line bg-subtle/60 p-4 text-sm dark:border-night-line dark:bg-night-subtle/50">
         <div className="mb-1.5 font-semibold text-ink dark:text-white">Try this on the left</div>
         <ul className="list-disc space-y-1 pl-5 text-zinc-700 dark:text-slate-300">
@@ -262,6 +272,39 @@ export const lessonTabs = {
           <MathTex display tex="\|\mathbf{A} - \mathbf{A}_k\|_F = \|\boldsymbol{\Sigma} - \boldsymbol{\Sigma}_k\|_F = \sqrt{\sum_{i=k+1}^r \sigma_i^2}." />
         </ProofCard>
       </div>
+
+      <InteractiveQuiz
+        questions={[
+          {
+            prompt: 'In SVD (A = U Σ Vᵀ), what do the matrices U and Vᵀ do geometrically?',
+            options: [
+              'They stretch the space to be bigger',
+              'They only rotate (or mirror-flip) without changing lengths',
+              'They erase all dimensions down to zero',
+              'They add random noise to the grid',
+            ],
+            answerIndex: 1,
+            explanation: 'U and Vᵀ are orthogonal matrices — they preserve lengths and right angles, so all stretching happens purely in Σ.',
+          },
+          {
+            prompt: 'If a 2×2 matrix has singular values σ₁ = 4 and σ₂ = 0, what does the unit circle become?',
+            options: ['A bigger circle', 'A flat 1D line segment', 'A cube', 'It stays unchanged'],
+            answerIndex: 1,
+            explanation: 'A zero singular value completely squashes the second direction, collapsing the 2D circle onto a 1D line (rank 1).',
+          },
+          {
+            prompt: 'Why is dropping tiny singular values useful in machine learning?',
+            options: [
+              'It makes matrices bigger',
+              'It removes almost no information while saving storage and compute',
+              'It guarantees zero error always',
+              'It turns negative numbers positive',
+            ],
+            answerIndex: 1,
+            explanation: 'The squared error equals the sum of dropped σᵢ². Dropping tiny values preserves nearly the whole pattern cheaply.',
+          },
+        ]}
+      />
 
       <div className="space-y-3 pt-2">
         <CheckpointCard

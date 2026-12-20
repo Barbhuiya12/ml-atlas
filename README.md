@@ -32,12 +32,12 @@ npm run build      # production build with lazy chunk splitting
 | Stage | Topic | Total | Completed |
 | --- | --- | :---: | :---: |
 | Stage 0 | Mathematical Foundations | 5 | 5 |
-| Stage 1 | Classical Machine Learning | 7 | 0 |
-| Stage 2 | Core Deep Learning & Sequence Models | 6 | 0 |
-| Stage 3 | Modern Vision & Hierarchical Transformers | 2 | 0 |
-| Stage 4 | Generative Modeling: VAEs, Diffusion & Flows | 8 | 0 |
-| Stage 5 | Efficient Sequence, Memory & Backbones | 8 | 0 |
-| Stage 6 | World Models, Reasoning RL & Frontier Queue | 3 | 0 |
+| Stage 1 | Classical Machine Learning | 7 | 7 |
+| Stage 2 | Core Deep Learning & Sequence Models | 6 | 6 |
+| Stage 3 | Modern Vision & Hierarchical Transformers | 2 | 2 |
+| Stage 4 | Generative Modeling: VAEs, Diffusion & Flows | 8 | 8 |
+| Stage 5 | Efficient Sequence, Memory & Backbones | 8 | 8 |
+| Stage 6 | World Models, Reasoning RL & Frontier Queue | 3 | 3 |
 
 See [`src/data/roadmap.json`](./src/data/roadmap.json) for the full 39-module curriculum, prerequisites, and primary sources.
 

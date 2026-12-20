@@ -173,10 +173,10 @@ export function HomePage() {
       <section className="mt-14">
         <div className="mb-5 flex items-baseline justify-between">
           <h2 className="font-serif text-2xl font-semibold text-ink dark:text-white">
-            Stage 0 — Core Math (Complete)
+            Start Here — Stage 0: Core Math
           </h2>
           <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
-            5 interactive lessons live
+            All 39 interactive lessons live
           </span>
         </div>
 
@@ -224,7 +224,8 @@ export function HomePage() {
             Full Syllabus
           </h2>
           <p className="mt-1 text-sm text-muted dark:text-slate-400">
-            Every chapter builds gently on the one before it.
+            All 39 chapters are live — each with an interactive diagram, step-by-step math flow,
+            math by hand, and a playable quiz.
           </p>
         </div>
 

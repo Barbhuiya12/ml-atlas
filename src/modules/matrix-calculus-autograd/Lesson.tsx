@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { CheckpointCard } from '../../components/CheckpointCard';
 import { CodeBlock } from '../../components/CodeBlock';
 import { FormulaDecoder } from '../../components/FormulaDecoder';
+import { InteractiveQuiz } from '../../components/InteractiveQuiz';
+import { MathFlowStrip } from '../../components/MathFlowStrip';
 import { MathTex, SymbolChip } from '../../components/MathTex';
 import { ProofCard } from '../../components/ProofCard';
 import { SourceList } from '../../components/SourceList';
@@ -51,6 +53,14 @@ export const lessonTabs = {
         have 3 dials or 70 billion!
       </p>
 
+      <MathFlowStrip
+        steps={[
+          { step: 'Forward', formula: 'v_i = f(v_{\\text{in}})', shape: 'L→R', note: 'Compute each box value' },
+          { step: 'Score error', formula: '\\mathcal{L}', shape: 'scalar', note: 'Measure how wrong we were' },
+          { step: 'Seed', formula: '\\bar{\\mathcal{L}} = 1', shape: 'scalar', note: 'Start walking backward' },
+          { step: 'Backward', formula: '\\bar{v}_i += \\bar{v}_j \\frac{\\partial v_j}{\\partial v_i}', shape: 'R→L', note: 'Blame every weight once' },
+        ]}
+      />
       <div className="rounded-xl border border-line bg-subtle/60 p-4 text-sm dark:border-night-line dark:bg-night-subtle/50">
         <div className="mb-1.5 font-semibold text-ink dark:text-white">Try this on the left</div>
         <ul className="list-disc space-y-1 pl-5 text-zinc-700 dark:text-slate-300">
@@ -226,6 +236,34 @@ export const lessonTabs = {
           <MathTex display tex="\bar{\mathbf{X}} = \bar{\mathbf{Y}}\mathbf{W}, \qquad \bar{\mathbf{W}} = \bar{\mathbf{Y}}^\top \mathbf{X}, \qquad \bar{\mathbf{b}} = \sum_{b=1}^{B} \bar{\mathbf{Y}}_{b,:}." />
         </ProofCard>
       </div>
+
+      <InteractiveQuiz
+        questions={[
+          {
+            prompt: 'Why is reverse-mode autograd preferred over testing one weight at a time?',
+            options: [
+              'It uses zero memory',
+              'One backward pass finds the slope for every weight at once',
+              'It only works for 2 weights',
+              'It avoids multiplication completely',
+            ],
+            answerIndex: 1,
+            explanation: 'Because neural networks have millions of weights and just 1 scalar error, walking backward from the error gets all gradients in a single trip.',
+          },
+          {
+            prompt: 'If changing x nudges z by 3× and changing z nudges error L by −2×, how does x nudge L?',
+            options: ['+1×', '+5×', '−6×', '−1.5×'],
+            answerIndex: 2,
+            explanation: 'By the chain rule, chained sensitivities multiply: 3 × (−2) = −6×.',
+          },
+          {
+            prompt: 'What does a negative gradient (dL/dw = −4) tell the model to do with weight w?',
+            options: ['Decrease w', 'Increase w to lower the error', 'Delete w', 'Keep w frozen'],
+            answerIndex: 1,
+            explanation: 'Negative slope means error drops as w increases, so w_new = w − η(−4) moves w upward.',
+          },
+        ]}
+      />
 
       <div className="space-y-3 pt-2">
         <CheckpointCard

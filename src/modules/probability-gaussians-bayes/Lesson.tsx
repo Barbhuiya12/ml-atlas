@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { CheckpointCard } from '../../components/CheckpointCard';
 import { CodeBlock } from '../../components/CodeBlock';
 import { FormulaDecoder } from '../../components/FormulaDecoder';
+import { InteractiveQuiz } from '../../components/InteractiveQuiz';
+import { MathFlowStrip } from '../../components/MathFlowStrip';
 import { MathTex } from '../../components/MathTex';
 import { ProofCard } from '../../components/ProofCard';
 import { SourceList } from '../../components/SourceList';
@@ -27,6 +29,14 @@ export const lessonTabs = {
         false-alarm rate. Even when the test flashes red, <em>most alarms are false alarms</em>—
         because there are so many more healthy people than sick people!
       </p>
+      <MathFlowStrip
+        steps={[
+          { step: 'Prior', formula: 'P(H)', note: 'Starting belief before clue' },
+          { step: 'Likelihood', formula: 'P(E \\mid H)', note: 'How well H explains clue' },
+          { step: 'Normalize', formula: '\\div P(E)', note: 'Divide by all alarms' },
+          { step: 'Posterior', formula: 'P(H \\mid E)', note: 'Updated belief after clue' },
+        ]}
+      />
       <div className="rounded-xl border border-line bg-subtle/60 p-4 text-sm dark:border-night-line dark:bg-night-subtle/50">
         <div className="mb-1.5 font-semibold text-ink dark:text-white">Try this on the left</div>
         <ul className="list-disc space-y-1 pl-5 text-zinc-700 dark:text-slate-300">
@@ -161,6 +171,29 @@ export const lessonTabs = {
           <p>Minimizing this error is literally Ridge regression!</p>
         </ProofCard>
       </div>
+
+      <InteractiveQuiz
+        questions={[
+          {
+            prompt: 'A rare disease affects 1% of people. A 95% accurate test comes back positive. Is the chance you have it 95%?',
+            options: ['Yes, always 95%', 'No — much lower because healthy people create many false alarms', 'It is 0%', 'It is 100%'],
+            answerIndex: 1,
+            explanation: 'Out of 1,000 people, 990 are healthy so even a 5% false-alarm rate produces ~50 false alarms vs ~9.5 real cases (~16%).',
+          },
+          {
+            prompt: 'You flip a coin 3 times and get 3 heads. What does MAP do compared to MLE?',
+            options: ['Guesses 100% heads', 'Pulls the guess gently toward 50% using your prior belief', 'Ignores all flips', 'Guesses 0% heads'],
+            answerIndex: 1,
+            explanation: 'MAP blends the observed flips with prior common sense so small data doesn’t cause extreme conclusions.',
+          },
+          {
+            prompt: 'In a 2D Gaussian bell curve, what does correlation ρ = 0 mean?',
+            options: ['X and Y move independently (no tilt)', 'X and Y are always equal', 'The curve disappears', 'All points sit on one line'],
+            answerIndex: 0,
+            explanation: 'Zero correlation means the oval aligns straight with the axes — knowing X gives no clue about Y.',
+          },
+        ]}
+      />
 
       <div className="space-y-3 pt-2">
         <CheckpointCard
