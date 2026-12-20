@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ML Atlas</title>
+    <script>
+      // Static-host SPA redirect preserving deep links on GitHub Pages and Cloudflare Pages.
+      (function () {
+        var path = window.location.pathname;
+        var search = window.location.search;
+        var hash = window.location.hash;
+        var segments = path.split('/').filter(Boolean);
+        var base = segments.length > 0 && segments[0] === 'ml-atlas' ? '/ml-atlas/' : '/';
+        var target = encodeURIComponent(path + (search ? '&q=' + search.slice(1) : ''));
+        window.location.replace(base + '?p=' + target + hash);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

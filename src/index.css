@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #faf9f6;
+  --color-surface: #ffffff;
+  --color-subtle: #f1efe9;
+  --color-ink: #18181b;
+  --color-muted: #52525b;
+  --color-line: #e4e1d8;
+
+  --color-night: #0b0f17;
+  --color-night-surface: #111827;
+  --color-night-subtle: #182234;
+  --color-night-line: #243045;
+
+  --color-accent: #3730a3;
+  --color-accent-light: #6366f1;
+  --color-teal: #0f766e;
+  --color-amber: #b45309;
+  --color-rose: #be123c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .dark body {
+    background-color: var(--color-night);
+    color: #f1f5f9;
+  }
+
+  .prose-editorial {
+    font-family: var(--font-serif);
+    font-size: 1.03rem;
+    line-height: 1.72;
+  }
+
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.35rem 0;
+  }
+
+  .katex {
+    font-size: 1.02em;
+  }
+}
+
+.symbol-highlight-active {
+  background-color: rgba(99, 102, 241, 0.18);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.45);
+  border-radius: 0.375rem;
+}
+
+.dark .symbol-highlight-active {
+  background-color: rgba(129, 140, 248, 0.25);
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.55);
+}
+
+/* Custom slim scrollbar for sticky lesson/sandbox panels */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.48);
+}
