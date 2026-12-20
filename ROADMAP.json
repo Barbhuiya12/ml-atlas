@@ -1,0 +1,1285 @@
+[
+  {
+    "id": "linear-algebra-svd",
+    "slug": "linear-algebra-svd",
+    "stage": 0,
+    "title": "Vectors, Projections, Gram-Schmidt & SVD",
+    "shortTitle": "Linear Algebra & SVD",
+    "year": 1873,
+    "priority": 1,
+    "status": "queued",
+    "difficulty": "foundations",
+    "tags": ["linear-algebra", "svd", "gram-schmidt", "projections", "eigenvalues"],
+    "prerequisites": [],
+    "lineageParentIds": [],
+    "summary": "Geometric view of linear maps, orthonormal bases via Modified Gram-Schmidt, symmetric eigendecomposition, SVD, and Eckart-Young rank-k matrix approximation.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "Mathematics for Machine Learning",
+        "authors": "M. P. Deisenroth, A. A. Faisal, C. S. Ong",
+        "year": 2020,
+        "venueOrPublisher": "Cambridge University Press (Open Access)",
+        "sectionOrChapter": "Ch. 2, Ch. 3 (3.1–3.8), Ch. 4 (4.1–4.6)",
+        "url": "https://mml-book.github.io/book/mml-book.pdf"
+      },
+      {
+        "kind": "book",
+        "title": "Deep Learning",
+        "authors": "I. Goodfellow, Y. Bengio, A. Courville",
+        "year": 2016,
+        "venueOrPublisher": "MIT Press (Open Access)",
+        "sectionOrChapter": "Ch. 2 (2.1–2.12)",
+        "url": "https://www.deeplearningbook.org/contents/linear_algebra.html"
+      },
+      {
+        "kind": "book",
+        "title": "Probabilistic Machine Learning: An Introduction",
+        "authors": "K. P. Murphy",
+        "year": 2022,
+        "venueOrPublisher": "MIT Press (Open Access)",
+        "sectionOrChapter": "Ch. 7 (7.1–7.7)",
+        "url": "https://probml.github.io/pml-book/book1.html"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": "Stage 0 entry point; feeds OLS, PCA, matrix calculus, LoRA, and attention geometry."
+  },
+  {
+    "id": "matrix-calculus-autograd",
+    "slug": "matrix-calculus-autograd",
+    "stage": 0,
+    "title": "Matrix Calculus, Jacobians, Hessians & Autograd",
+    "shortTitle": "Matrix Calculus & Autograd",
+    "year": 1970,
+    "priority": 2,
+    "status": "queued",
+    "difficulty": "foundations",
+    "tags": ["calculus", "jacobian", "hessian", "autograd", "backpropagation"],
+    "prerequisites": ["linear-algebra-svd"],
+    "lineageParentIds": ["linear-algebra-svd"],
+    "summary": "Multivariate chain rule, numerator/denominator layouts, VJP vs JVP duality, Hessian curvature analysis, and live reverse-mode automatic differentiation graphs.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "Mathematics for Machine Learning",
+        "authors": "M. P. Deisenroth, A. A. Faisal, C. S. Ong",
+        "year": 2020,
+        "venueOrPublisher": "Cambridge University Press (Open Access)",
+        "sectionOrChapter": "Ch. 5 (5.1–5.8)",
+        "url": "https://mml-book.github.io/book/mml-book.pdf"
+      },
+      {
+        "kind": "book",
+        "title": "Deep Learning",
+        "authors": "I. Goodfellow, Y. Bengio, A. Courville",
+        "year": 2016,
+        "venueOrPublisher": "MIT Press (Open Access)",
+        "sectionOrChapter": "Ch. 6.5 (6.5.1–6.5.7)",
+        "url": "https://www.deeplearningbook.org/contents/mlp.html"
+      },
+      {
+        "kind": "book",
+        "title": "Probabilistic Machine Learning: An Introduction",
+        "authors": "K. P. Murphy",
+        "year": 2022,
+        "venueOrPublisher": "MIT Press (Open Access)",
+        "sectionOrChapter": "Ch. 7.8 (7.8.1–7.8.7)",
+        "url": "https://probml.github.io/pml-book/book1.html"
+      },
+      {
+        "kind": "paper",
+        "title": "Automatic Differentiation in Machine Learning: a Survey",
+        "authors": "A. G. Baydin, B. A. Pearlmutter, A. A. Radul, J. M. Siskind",
+        "year": 2018,
+        "venueOrPublisher": "JMLR",
+        "arxivId": "1502.05767",
+        "version": "v4",
+        "url": "https://arxiv.org/abs/1502.05767"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": "Establishes gradient/VJP/Hessian notation used across all optimization and deep learning modules."
+  },
+  {
+    "id": "probability-gaussians-bayes",
+    "slug": "probability-gaussians-bayes",
+    "stage": 0,
+    "title": "Probability, Multivariate Gaussians, MLE & MAP",
+    "shortTitle": "Probability & Bayes",
+    "year": 1763,
+    "priority": 3,
+    "status": "queued",
+    "difficulty": "foundations",
+    "tags": ["probability", "gaussian", "bayes", "mle", "map"],
+    "prerequisites": ["linear-algebra-svd"],
+    "lineageParentIds": ["linear-algebra-svd"],
+    "summary": "Conditioning and marginalizing multivariate Gaussians, Bayes' rule, conjugate priors, and the geometric bridge between MLE, MAP, and regularization.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "Mathematics for Machine Learning",
+        "authors": "M. P. Deisenroth, A. A. Faisal, C. S. Ong",
+        "year": 2020,
+        "venueOrPublisher": "Cambridge University Press",
+        "sectionOrChapter": "Ch. 6 (6.1–6.6)",
+        "url": "https://mml-book.github.io/book/mml-book.pdf"
+      },
+      {
+        "kind": "book",
+        "title": "Probabilistic Machine Learning: An Introduction",
+        "authors": "K. P. Murphy",
+        "year": 2022,
+        "venueOrPublisher": "MIT Press",
+        "sectionOrChapter": "Ch. 2–4",
+        "url": "https://probml.github.io/pml-book/book1.html"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "information-theory-kl",
+    "slug": "information-theory-kl",
+    "stage": 0,
+    "title": "Entropy, Cross-Entropy, KL & JS Divergence",
+    "shortTitle": "Information Theory & KL",
+    "year": 1948,
+    "priority": 4,
+    "status": "queued",
+    "difficulty": "foundations",
+    "tags": ["information-theory", "entropy", "kl-divergence", "js-divergence", "mutual-info"],
+    "prerequisites": ["probability-gaussians-bayes"],
+    "lineageParentIds": ["probability-gaussians-bayes"],
+    "summary": "Shannon entropy, cross-entropy loss, forward vs reverse KL asymmetry (mode-covering vs mode-seeking), Jensen-Shannon divergence, and mutual information.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "Deep Learning",
+        "authors": "I. Goodfellow, Y. Bengio, A. Courville",
+        "year": 2016,
+        "venueOrPublisher": "MIT Press",
+        "sectionOrChapter": "Ch. 3.13",
+        "url": "https://www.deeplearningbook.org/contents/prob.html"
+      },
+      {
+        "kind": "book",
+        "title": "Probabilistic Machine Learning: An Introduction",
+        "authors": "K. P. Murphy",
+        "year": 2022,
+        "venueOrPublisher": "MIT Press",
+        "sectionOrChapter": "Ch. 6",
+        "url": "https://probml.github.io/pml-book/book1.html"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "optimization-sgd-adamw",
+    "slug": "optimization-sgd-adamw",
+    "stage": 0,
+    "title": "Optimization: SGD, Momentum, RMSProp & AdamW",
+    "shortTitle": "SGD, Momentum & AdamW",
+    "year": 2017,
+    "priority": 5,
+    "status": "queued",
+    "difficulty": "foundations",
+    "tags": ["optimization", "sgd", "momentum", "adamw", "cosine-warmup"],
+    "prerequisites": ["matrix-calculus-autograd"],
+    "lineageParentIds": ["matrix-calculus-autograd"],
+    "summary": "Convex vs non-convex landscapes, ill-conditioning, Polyak momentum, adaptive second-moment scaling, decoupled weight decay (AdamW), and cosine warmup schedules.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "Mathematics for Machine Learning",
+        "authors": "M. P. Deisenroth, A. A. Faisal, C. S. Ong",
+        "year": 2020,
+        "venueOrPublisher": "Cambridge University Press",
+        "sectionOrChapter": "Ch. 7 (7.1–7.3)",
+        "url": "https://mml-book.github.io/book/mml-book.pdf"
+      },
+      {
+        "kind": "paper",
+        "title": "Decoupled Weight Decay Regularization",
+        "authors": "I. Loshchilov, F. Hutter",
+        "year": 2019,
+        "venueOrPublisher": "ICLR",
+        "arxivId": "1711.05101",
+        "url": "https://arxiv.org/abs/1711.05101"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "bias-variance-ols",
+    "slug": "bias-variance-ols",
+    "stage": 1,
+    "title": "Bias-Variance Tradeoff & OLS Projection Geometry",
+    "shortTitle": "Bias-Variance & OLS",
+    "year": 1805,
+    "priority": 6,
+    "status": "queued",
+    "difficulty": "foundations",
+    "tags": ["regression", "ols", "bias-variance", "projection"],
+    "prerequisites": ["linear-algebra-svd", "probability-gaussians-bayes"],
+    "lineageParentIds": ["linear-algebra-svd"],
+    "summary": "Normal equations as orthogonal projection onto the column space, Gauss-Markov properties, and the exact bias-variance-noise decomposition.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "The Elements of Statistical Learning (2nd ed.)",
+        "authors": "T. Hastie, R. Tibshirani, J. Friedman",
+        "year": 2009,
+        "venueOrPublisher": "Springer",
+        "sectionOrChapter": "Ch. 2.9, Ch. 3.2",
+        "url": "https://hastie.su.domains/ElemStatLearn/"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "ridge-lasso-elastic-net",
+    "slug": "ridge-lasso-elastic-net",
+    "stage": 1,
+    "title": "Ridge (L2), Lasso (L1) & Elastic Net Geometry",
+    "shortTitle": "Ridge, Lasso & Elastic Net",
+    "year": 1996,
+    "priority": 7,
+    "status": "queued",
+    "difficulty": "intermediate",
+    "tags": ["regularization", "ridge", "lasso", "elastic-net", "sparsity"],
+    "prerequisites": ["bias-variance-ols", "optimization-sgd-adamw"],
+    "lineageParentIds": ["bias-variance-ols"],
+    "summary": "Interactive L2 ball vs L1 diamond constraint geometry, soft-thresholding coordinate descent, SVD shrinkage factors, and collinear feature grouping.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "The Elements of Statistical Learning (2nd ed.)",
+        "authors": "T. Hastie, R. Tibshirani, J. Friedman",
+        "year": 2009,
+        "venueOrPublisher": "Springer",
+        "sectionOrChapter": "Ch. 3.4",
+        "url": "https://hastie.su.domains/ElemStatLearn/"
+      },
+      {
+        "kind": "book",
+        "title": "An Introduction to Statistical Learning (Python)",
+        "authors": "G. James, D. Witten, T. Hastie, R. Tibshirani, J. Taylor",
+        "year": 2023,
+        "venueOrPublisher": "Springer",
+        "sectionOrChapter": "Ch. 6.2",
+        "url": "https://www.statlearning.com/"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": "Showcase candidate for interactive drag-and-solve regularization path."
+  },
+  {
+    "id": "logistic-softmax-regression",
+    "slug": "logistic-softmax-regression",
+    "stage": 1,
+    "title": "Logistic Regression, Softmax & Cross-Entropy",
+    "shortTitle": "Logistic & Softmax",
+    "year": 1958,
+    "priority": 8,
+    "status": "queued",
+    "difficulty": "foundations",
+    "tags": ["classification", "logistic", "softmax", "cross-entropy"],
+    "prerequisites": ["information-theory-kl", "optimization-sgd-adamw"],
+    "lineageParentIds": ["bias-variance-ols"],
+    "summary": "Exponential family canonical link, decision boundaries, calibration, multinomial softmax gradients, and Newton-IRLS updates.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "Probabilistic Machine Learning: An Introduction",
+        "authors": "K. P. Murphy",
+        "year": 2022,
+        "venueOrPublisher": "MIT Press",
+        "sectionOrChapter": "Ch. 10",
+        "url": "https://probml.github.io/pml-book/book1.html"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "svm-kernel-trick",
+    "slug": "svm-kernel-trick",
+    "stage": 1,
+    "title": "Soft-Margin SVM, Dual Lagrangian & Kernel Trick",
+    "shortTitle": "SVM & Kernel Trick",
+    "year": 1995,
+    "priority": 9,
+    "status": "queued",
+    "difficulty": "intermediate",
+    "tags": ["svm", "kernels", "lagrangian", "duality", "margin"],
+    "prerequisites": ["linear-algebra-svd", "optimization-sgd-adamw"],
+    "lineageParentIds": ["logistic-softmax-regression"],
+    "summary": "Maximum-margin hyperplane, slack variables, KKT conditions, dual quadratic program, support vector sparsity, and RBF/polynomial kernel lifts.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "Mathematics for Machine Learning",
+        "authors": "M. P. Deisenroth, A. A. Faisal, C. S. Ong",
+        "year": 2020,
+        "venueOrPublisher": "Cambridge University Press",
+        "sectionOrChapter": "Ch. 12",
+        "url": "https://mml-book.github.io/book/mml-book.pdf"
+      },
+      {
+        "kind": "book",
+        "title": "The Elements of Statistical Learning (2nd ed.)",
+        "authors": "T. Hastie, R. Tibshirani, J. Friedman",
+        "year": 2009,
+        "venueOrPublisher": "Springer",
+        "sectionOrChapter": "Ch. 12",
+        "url": "https://hastie.su.domains/ElemStatLearn/"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "decision-trees-random-forests",
+    "slug": "decision-trees-random-forests",
+    "stage": 1,
+    "title": "Decision Trees, Bagging & Random Forests",
+    "shortTitle": "Trees & Random Forests",
+    "year": 2001,
+    "priority": 10,
+    "status": "queued",
+    "difficulty": "foundations",
+    "tags": ["trees", "gini", "entropy", "bagging", "random-forest"],
+    "prerequisites": ["information-theory-kl"],
+    "lineageParentIds": [],
+    "summary": "Greedy axis-aligned splits with Gini impurity and information gain, variance reduction via bootstrap aggregating, and feature subsampling.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "An Introduction to Statistical Learning (Python)",
+        "authors": "G. James, D. Witten, T. Hastie, R. Tibshirani, J. Taylor",
+        "year": 2023,
+        "venueOrPublisher": "Springer",
+        "sectionOrChapter": "Ch. 8",
+        "url": "https://www.statlearning.com/"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "adaboost-gradient-boosting",
+    "slug": "adaboost-gradient-boosting",
+    "stage": 1,
+    "title": "AdaBoost & Gradient Boosted Trees",
+    "shortTitle": "AdaBoost & GBDT",
+    "year": 2001,
+    "priority": 11,
+    "status": "queued",
+    "difficulty": "intermediate",
+    "tags": ["boosting", "adaboost", "gbdt", "residuals"],
+    "prerequisites": ["decision-trees-random-forests", "optimization-sgd-adamw"],
+    "lineageParentIds": ["decision-trees-random-forests"],
+    "summary": "Additive stage-wise modeling: exponential-loss sample reweighting in AdaBoost and functional gradient descent on pseudo-residuals in GBDT.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "The Elements of Statistical Learning (2nd ed.)",
+        "authors": "T. Hastie, R. Tibshirani, J. Friedman",
+        "year": 2009,
+        "venueOrPublisher": "Springer",
+        "sectionOrChapter": "Ch. 10",
+        "url": "https://hastie.su.domains/ElemStatLearn/"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "pca-kmeans-gmm-em",
+    "slug": "pca-kmeans-gmm-em",
+    "stage": 1,
+    "title": "PCA, K-Means, GMM & the EM Algorithm",
+    "shortTitle": "PCA, K-Means & GMM-EM",
+    "year": 1977,
+    "priority": 12,
+    "status": "queued",
+    "difficulty": "intermediate",
+    "tags": ["pca", "kmeans", "gmm", "em", "unsupervised"],
+    "prerequisites": ["linear-algebra-svd", "probability-gaussians-bayes", "information-theory-kl"],
+    "lineageParentIds": ["linear-algebra-svd", "probability-gaussians-bayes"],
+    "summary": "Variance maximization vs reconstruction error in PCA, hard vs soft clustering, and monotonic lower-bound ascent via alternating E/M updates.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "Mathematics for Machine Learning",
+        "authors": "M. P. Deisenroth, A. A. Faisal, C. S. Ong",
+        "year": 2020,
+        "venueOrPublisher": "Cambridge University Press",
+        "sectionOrChapter": "Ch. 10–11",
+        "url": "https://mml-book.github.io/book/mml-book.pdf"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "mlp-backprop-graph",
+    "slug": "mlp-backprop-graph",
+    "stage": 2,
+    "title": "MLP, Universal Approximation & Backpropagation",
+    "shortTitle": "MLP & Backprop",
+    "year": 1986,
+    "priority": 13,
+    "status": "queued",
+    "difficulty": "intermediate",
+    "tags": ["mlp", "backprop", "activations", "universal-approximation"],
+    "prerequisites": ["matrix-calculus-autograd", "optimization-sgd-adamw"],
+    "lineageParentIds": ["logistic-softmax-regression", "matrix-calculus-autograd"],
+    "summary": "Piecewise-linear regions of ReLU networks, universal approximation intuition, initialization scaling, and live weight/gradient flow across hidden layers.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "Understanding Deep Learning",
+        "authors": "S. J. D. Prince",
+        "year": 2023,
+        "venueOrPublisher": "MIT Press (Open Access)",
+        "sectionOrChapter": "Ch. 3–7",
+        "url": "https://udlbook.github.io/udlbook/"
+      },
+      {
+        "kind": "book",
+        "title": "Dive into Deep Learning",
+        "authors": "A. Zhang, Z. C. Lipton, M. Li, A. J. Smola",
+        "year": 2023,
+        "venueOrPublisher": "Cambridge University Press (Open Access)",
+        "sectionOrChapter": "Ch. 5",
+        "url": "https://d2l.ai/"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "batchnorm-layernorm-rmsnorm",
+    "slug": "batchnorm-layernorm-rmsnorm",
+    "stage": 2,
+    "title": "Normalization: BatchNorm, LayerNorm & RMSNorm",
+    "shortTitle": "BatchNorm / LayerNorm / RMSNorm",
+    "year": 2019,
+    "priority": 14,
+    "status": "queued",
+    "difficulty": "intermediate",
+    "tags": ["normalization", "batchnorm", "layernorm", "rmsnorm"],
+    "prerequisites": ["mlp-backprop-graph"],
+    "lineageParentIds": ["mlp-backprop-graph"],
+    "summary": "Comparing normalization axes over [B, T, C] tensors, running stats vs per-token invariance, and why modern LLMs adopt RMSNorm.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Root Mean Square Layer Normalization",
+        "authors": "B. Zhang, R. Sennrich",
+        "year": 2019,
+        "venueOrPublisher": "NeurIPS",
+        "arxivId": "1910.07467",
+        "url": "https://arxiv.org/abs/1910.07467"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "cnn-receptive-field",
+    "slug": "cnn-receptive-field",
+    "stage": 2,
+    "title": "CNNs: Kernels, Stride, Dilation & Receptive Field",
+    "shortTitle": "CNNs & Receptive Field",
+    "year": 1998,
+    "priority": 15,
+    "status": "queued",
+    "difficulty": "intermediate",
+    "tags": ["cnn", "convolution", "dilation", "receptive-field"],
+    "prerequisites": ["mlp-backprop-graph"],
+    "lineageParentIds": ["mlp-backprop-graph"],
+    "summary": "Translation equivariance, weight sharing, exact output-size and effective receptive-field formulas across stacked strided and dilated convolutions.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "Dive into Deep Learning",
+        "authors": "A. Zhang, Z. C. Lipton, M. Li, A. J. Smola",
+        "year": 2023,
+        "venueOrPublisher": "Cambridge University Press",
+        "sectionOrChapter": "Ch. 7",
+        "url": "https://d2l.ai/"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "residual-highway-networks",
+    "slug": "residual-highway-networks",
+    "stage": 2,
+    "title": "Residual Connections & Highway Gradient Flow",
+    "shortTitle": "ResNets & Skip Connections",
+    "year": 2015,
+    "priority": 16,
+    "status": "queued",
+    "difficulty": "intermediate",
+    "tags": ["resnet", "skip-connection", "gradient-flow"],
+    "prerequisites": ["cnn-receptive-field", "batchnorm-layernorm-rmsnorm"],
+    "lineageParentIds": ["cnn-receptive-field"],
+    "summary": "Additive identity paths, direct Jacobian gradient highways, degradation problem in deep plain nets, and pre-norm vs post-norm residual blocks.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Deep Residual Learning for Image Recognition",
+        "authors": "K. He, X. Zhang, S. Ren, J. Sun",
+        "year": 2015,
+        "venueOrPublisher": "CVPR 2016",
+        "arxivId": "1512.03385",
+        "url": "https://arxiv.org/abs/1512.03385"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "rnn-lstm-gru",
+    "slug": "rnn-lstm-gru",
+    "stage": 2,
+    "title": "RNN, LSTM & GRU Gating Dynamics",
+    "shortTitle": "RNN, LSTM & GRU",
+    "year": 1997,
+    "priority": 17,
+    "status": "queued",
+    "difficulty": "intermediate",
+    "tags": ["rnn", "lstm", "gru", "bptt", "sequences"],
+    "prerequisites": ["mlp-backprop-graph"],
+    "lineageParentIds": ["mlp-backprop-graph"],
+    "summary": "Recurrent state transitions, BPTT Jacobian products causing vanishing/exploding gradients, and additive cell-state highways in LSTM/GRU.",
+    "sources": [
+      {
+        "kind": "book",
+        "title": "Dive into Deep Learning",
+        "authors": "A. Zhang, Z. C. Lipton, M. Li, A. J. Smola",
+        "year": 2023,
+        "venueOrPublisher": "Cambridge University Press",
+        "sectionOrChapter": "Ch. 9–10",
+        "url": "https://d2l.ai/"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "transformer-attention-rope",
+    "slug": "transformer-attention-rope",
+    "stage": 2,
+    "title": "Scaled Dot-Product Attention, Transformer & RoPE",
+    "shortTitle": "Transformer & RoPE",
+    "year": 2017,
+    "priority": 18,
+    "status": "queued",
+    "difficulty": "intermediate",
+    "tags": ["transformer", "attention", "rope", "causal-mask"],
+    "prerequisites": ["residual-highway-networks", "batchnorm-layernorm-rmsnorm", "rnn-lstm-gru"],
+    "lineageParentIds": ["rnn-lstm-gru", "residual-highway-networks"],
+    "summary": "Interactive Q/K/V similarity heatmaps, variance scaling by 1/sqrt(d_k), causal masking, multi-head projections, and sinusoidal vs Rotary Position Embeddings.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Attention Is All You Need",
+        "authors": "A. Vaswani et al.",
+        "year": 2017,
+        "venueOrPublisher": "NeurIPS",
+        "arxivId": "1706.03762",
+        "url": "https://arxiv.org/abs/1706.03762"
+      },
+      {
+        "kind": "paper",
+        "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+        "authors": "J. Su et al.",
+        "year": 2021,
+        "venueOrPublisher": "Neurocomputing 2024",
+        "arxivId": "2104.09864",
+        "url": "https://arxiv.org/abs/2104.09864"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "vision-transformer-vit",
+    "slug": "vision-transformer-vit",
+    "stage": 3,
+    "title": "Vision Transformer (ViT)",
+    "shortTitle": "ViT",
+    "year": 2020,
+    "priority": 19,
+    "status": "queued",
+    "difficulty": "advanced",
+    "tags": ["vision", "vit", "patches", "transformer"],
+    "prerequisites": ["transformer-attention-rope", "cnn-receptive-field"],
+    "lineageParentIds": ["transformer-attention-rope", "cnn-receptive-field"],
+    "summary": "Image patchification, linear embedding, learnable CLS token, 2D positional embeddings, and quadratic scaling over spatial tokens.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+        "authors": "A. Dosovitskiy et al.",
+        "year": 2020,
+        "venueOrPublisher": "ICLR 2021",
+        "arxivId": "2010.11929",
+        "url": "https://arxiv.org/abs/2010.11929"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "swin-transformer",
+    "slug": "swin-transformer",
+    "stage": 3,
+    "title": "Swin Transformer: Shifted Window Hierarchy",
+    "shortTitle": "Swin Transformer",
+    "year": 2021,
+    "priority": 20,
+    "status": "queued",
+    "difficulty": "advanced",
+    "tags": ["vision", "swin", "window-attention", "cyclic-shift", "hierarchy"],
+    "prerequisites": ["vision-transformer-vit"],
+    "lineageParentIds": ["vision-transformer-vit"],
+    "summary": "Interactive W-MSA vs SW-MSA cyclic shift and block-diagonal attention mask lab, 2x2 patch merging pyramid, relative position bias, and linear spatial scaling.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+        "authors": "Z. Liu et al.",
+        "year": 2021,
+        "venueOrPublisher": "ICCV",
+        "arxivId": "2103.14030",
+        "url": "https://arxiv.org/abs/2103.14030"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": "Showcase candidate for cyclic shift + masked attention matrix sandbox."
+  },
+  {
+    "id": "vae-elbo-gan",
+    "slug": "vae-elbo-gan",
+    "stage": 4,
+    "title": "VAEs (ELBO & Reparameterization) and GANs",
+    "shortTitle": "VAE & GAN",
+    "year": 2014,
+    "priority": 21,
+    "status": "queued",
+    "difficulty": "advanced",
+    "tags": ["generative", "vae", "elbo", "gan", "latent"],
+    "prerequisites": ["information-theory-kl", "mlp-backprop-graph"],
+    "lineageParentIds": ["information-theory-kl", "pca-kmeans-gmm-em"],
+    "summary": "Evidence Lower Bound derivation, reparameterization trick for low-variance gradients, latent traversal, and the GAN minimax Nash game.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Auto-Encoding Variational Bayes",
+        "authors": "D. P. Kingma, M. Welling",
+        "year": 2013,
+        "venueOrPublisher": "ICLR 2014",
+        "arxivId": "1312.6114",
+        "url": "https://arxiv.org/abs/1312.6114"
+      },
+      {
+        "kind": "paper",
+        "title": "Generative Adversarial Networks",
+        "authors": "I. J. Goodfellow et al.",
+        "year": 2014,
+        "venueOrPublisher": "NeurIPS",
+        "arxivId": "1406.2661",
+        "url": "https://arxiv.org/abs/1406.2661"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "ddpm-diffusion",
+    "slug": "ddpm-diffusion",
+    "stage": 4,
+    "title": "DDPM: Denoising Diffusion Probabilistic Models",
+    "shortTitle": "DDPM",
+    "year": 2020,
+    "priority": 22,
+    "status": "queued",
+    "difficulty": "advanced",
+    "tags": ["diffusion", "ddpm", "score-matching", "generative"],
+    "prerequisites": ["vae-elbo-gan", "probability-gaussians-bayes"],
+    "lineageParentIds": ["vae-elbo-gan"],
+    "summary": "Forward Markov noising schedule, closed-form q(x_t | x_0), noise vs x_0 parameterization, and reverse denoising trajectories on 2D distributions.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Denoising Diffusion Probabilistic Models",
+        "authors": "J. Ho, A. Jain, P. Abbeel",
+        "year": 2020,
+        "venueOrPublisher": "NeurIPS",
+        "arxivId": "2006.11239",
+        "url": "https://arxiv.org/abs/2006.11239"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "ddim-cfg",
+    "slug": "ddim-cfg",
+    "stage": 4,
+    "title": "DDIM Sampling & Classifier-Free Guidance",
+    "shortTitle": "DDIM & CFG",
+    "year": 2021,
+    "priority": 23,
+    "status": "queued",
+    "difficulty": "advanced",
+    "tags": ["diffusion", "ddim", "cfg", "sampling"],
+    "prerequisites": ["ddpm-diffusion"],
+    "lineageParentIds": ["ddpm-diffusion"],
+    "summary": "Non-Markovian deterministic sampling trajectories, step-skipping tradeoffs, and conditional/unconditional score interpolation via CFG scale.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Denoising Diffusion Implicit Models",
+        "authors": "J. Song, C. Meng, S. Ermon",
+        "year": 2020,
+        "venueOrPublisher": "ICLR 2021",
+        "arxivId": "2010.02502",
+        "url": "https://arxiv.org/abs/2010.02502"
+      },
+      {
+        "kind": "paper",
+        "title": "Classifier-Free Diffusion Guidance",
+        "authors": "J. Ho, T. Salimans",
+        "year": 2022,
+        "venueOrPublisher": "NeurIPS Workshop",
+        "arxivId": "2207.12598",
+        "url": "https://arxiv.org/abs/2207.12598"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "latent-diffusion-dit",
+    "slug": "latent-diffusion-dit",
+    "stage": 4,
+    "title": "Latent Diffusion & DiT (adaLN-Zero)",
+    "shortTitle": "Latent Diffusion & DiT",
+    "year": 2023,
+    "priority": 24,
+    "status": "queued",
+    "difficulty": "advanced",
+    "tags": ["diffusion", "dit", "adaln-zero", "latent-diffusion"],
+    "prerequisites": ["ddim-cfg", "vision-transformer-vit"],
+    "lineageParentIds": ["ddim-cfg", "vision-transformer-vit"],
+    "summary": "Replacing U-Net diffusion backbones with isotropic latent patch Transformers modulated by zero-initialized adaptive layer norm gates.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Scalable Diffusion Models with Transformers",
+        "authors": "W. Peebles, S. Xie",
+        "year": 2023,
+        "venueOrPublisher": "ICCV",
+        "arxivId": "2212.09748",
+        "url": "https://arxiv.org/abs/2212.09748"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "flow-matching-rectified-flow",
+    "slug": "flow-matching-rectified-flow",
+    "stage": 4,
+    "title": "Flow Matching & Rectified Flow",
+    "shortTitle": "Flow Matching & RF",
+    "year": 2022,
+    "priority": 25,
+    "status": "queued",
+    "difficulty": "advanced",
+    "tags": ["flow-matching", "rectified-flow", "ode", "generative"],
+    "prerequisites": ["ddpm-diffusion"],
+    "lineageParentIds": ["ddpm-diffusion"],
+    "summary": "Continuous normalizing flows via conditional velocity regression, comparing curved VP-diffusion paths against straight-line optimal-transport trajectories.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Flow Matching for Generative Modeling",
+        "authors": "Y. Lipman et al.",
+        "year": 2022,
+        "venueOrPublisher": "ICLR 2023",
+        "arxivId": "2210.02747",
+        "url": "https://arxiv.org/abs/2210.02747"
+      },
+      {
+        "kind": "paper",
+        "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow",
+        "authors": "X. Liu, C. Gong, Q. Liu",
+        "year": 2022,
+        "venueOrPublisher": "ICLR 2023",
+        "arxivId": "2209.03003",
+        "url": "https://arxiv.org/abs/2209.03003"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "meanflow",
+    "slug": "meanflow",
+    "stage": 4,
+    "title": "MeanFlow: One-Step Generative Modeling",
+    "shortTitle": "MeanFlow",
+    "year": 2025,
+    "priority": 26,
+    "status": "queued",
+    "difficulty": "frontier",
+    "tags": ["meanflow", "one-step", "flow-matching", "generative"],
+    "prerequisites": ["flow-matching-rectified-flow"],
+    "lineageParentIds": ["flow-matching-rectified-flow"],
+    "summary": "Characterizing flow fields via average velocity over intervals [r, t] and the MeanFlow identity for standalone 1-NFE generation.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Mean Flows for One-step Generative Modeling",
+        "authors": "Z. Geng, M. Deng, X. Bai, J. Z. Kolter, K. He",
+        "year": 2025,
+        "venueOrPublisher": "arXiv preprint",
+        "arxivId": "2505.13447",
+        "url": "https://arxiv.org/abs/2505.13447"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "swin-dit",
+    "slug": "swin-dit",
+    "stage": 4,
+    "title": "Swin-DiT: Pseudo Shifted Window Diffusion",
+    "shortTitle": "Swin-DiT",
+    "year": 2025,
+    "priority": 27,
+    "status": "queued",
+    "difficulty": "frontier",
+    "tags": ["swin-dit", "pswa", "diffusion", "window-attention"],
+    "prerequisites": ["swin-transformer", "latent-diffusion-dit"],
+    "lineageParentIds": ["swin-transformer", "latent-diffusion-dit"],
+    "summary": "Pseudo Shifted Window Attention (PSWA) and high-frequency bridging to cut global attention redundancy inside Diffusion Transformers.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Swin DiT: Diffusion Transformer using Pseudo Shifted Windows",
+        "authors": "J. Wu, Y. Wang, J. Li et al.",
+        "year": 2025,
+        "venueOrPublisher": "arXiv preprint",
+        "arxivId": "2505.13219",
+        "url": "https://arxiv.org/abs/2505.13219"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "llada-language-diffusion",
+    "slug": "llada-language-diffusion",
+    "stage": 4,
+    "title": "Discrete Language Diffusion: LLaDA & LLaDA-MoE",
+    "shortTitle": "LLaDA & LLaDA-MoE",
+    "year": 2025,
+    "priority": 28,
+    "status": "queued",
+    "difficulty": "frontier",
+    "tags": ["llada", "discrete-diffusion", "language-model", "moe"],
+    "prerequisites": ["ddpm-diffusion", "transformer-attention-rope"],
+    "lineageParentIds": ["ddpm-diffusion", "transformer-attention-rope"],
+    "summary": "Bidirectional masked diffusion language modeling trained from scratch and scaled with sparse Mixture-of-Experts routing.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Large Language Diffusion Models",
+        "authors": "S. Nie et al.",
+        "year": 2025,
+        "venueOrPublisher": "arXiv preprint",
+        "arxivId": "2502.09992",
+        "url": "https://arxiv.org/abs/2502.09992"
+      },
+      {
+        "kind": "paper",
+        "title": "LLaDA-MoE: A Sparse MoE Diffusion Language Model",
+        "authors": "F. Zhu et al.",
+        "year": 2025,
+        "venueOrPublisher": "arXiv preprint",
+        "arxivId": "2509.24389",
+        "url": "https://arxiv.org/abs/2509.24389"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "lora-sparse-moe",
+    "slug": "lora-sparse-moe",
+    "stage": 5,
+    "title": "LoRA & Sparse Mixture-of-Experts (Top-k Gating)",
+    "shortTitle": "LoRA & Sparse MoE",
+    "year": 2021,
+    "priority": 29,
+    "status": "queued",
+    "difficulty": "advanced",
+    "tags": ["lora", "moe", "low-rank", "efficiency"],
+    "prerequisites": ["linear-algebra-svd", "transformer-attention-rope"],
+    "lineageParentIds": ["linear-algebra-svd", "transformer-attention-rope"],
+    "summary": "Low-rank weight update factorization anchored by SVD intuition alongside conditional token routing with auxiliary load-balancing loss.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "authors": "E. J. Hu et al.",
+        "year": 2021,
+        "venueOrPublisher": "ICLR 2022",
+        "arxivId": "2106.09685",
+        "url": "https://arxiv.org/abs/2106.09685"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "mamba-ssm",
+    "slug": "mamba-ssm",
+    "stage": 5,
+    "title": "Mamba: Selective State Space Models",
+    "shortTitle": "Mamba (S6)",
+    "year": 2023,
+    "priority": 30,
+    "status": "queued",
+    "difficulty": "advanced",
+    "tags": ["ssm", "mamba", "discretization", "sequence-modeling"],
+    "prerequisites": ["rnn-lstm-gru", "transformer-attention-rope"],
+    "lineageParentIds": ["rnn-lstm-gru"],
+    "summary": "Continuous linear ODE state spaces, Zero-Order Hold discretization, and input-selective Delta/B/C gating for linear-time sequence modeling.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+        "authors": "A. Gu, T. Dao",
+        "year": 2023,
+        "venueOrPublisher": "COLM 2024",
+        "arxivId": "2312.00752",
+        "url": "https://arxiv.org/abs/2312.00752"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "mamba-2-ssd",
+    "slug": "mamba-2-ssd",
+    "stage": 5,
+    "title": "Mamba-2: Structured State Space Duality (SSD)",
+    "shortTitle": "Mamba-2 / SSD",
+    "year": 2024,
+    "priority": 31,
+    "status": "queued",
+    "difficulty": "advanced",
+    "tags": ["ssm", "mamba-2", "ssd", "semiseparable"],
+    "prerequisites": ["mamba-ssm"],
+    "lineageParentIds": ["mamba-ssm", "transformer-attention-rope"],
+    "summary": "Semiseparable matrix view unifying scalar-identity selective SSMs with linear masked attention for tensor-core-friendly chunked algorithms.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality",
+        "authors": "T. Dao, A. Gu",
+        "year": 2024,
+        "venueOrPublisher": "ICML",
+        "arxivId": "2405.21060",
+        "url": "https://arxiv.org/abs/2405.21060"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "gated-deltanet",
+    "slug": "gated-deltanet",
+    "stage": 5,
+    "title": "Gated DeltaNet: Gating + Delta Rule Memory",
+    "shortTitle": "Gated DeltaNet",
+    "year": 2024,
+    "priority": 32,
+    "status": "queued",
+    "difficulty": "frontier",
+    "tags": ["deltanet", "linear-attention", "gating", "memory"],
+    "prerequisites": ["mamba-2-ssd"],
+    "lineageParentIds": ["mamba-2-ssd"],
+    "summary": "Combining Mamba-2 scalar decay gating with rank-1 delta-rule updates to erase stale associations while retaining long-range memory.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Gated Delta Networks: Improving Mamba2 with Delta Rule",
+        "authors": "S. Yang, J. Kautz, A. Hatamizadeh",
+        "year": 2024,
+        "venueOrPublisher": "ICLR 2025",
+        "arxivId": "2412.06464",
+        "url": "https://arxiv.org/abs/2412.06464"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "mamba-3",
+    "slug": "mamba-3",
+    "stage": 5,
+    "title": "Mamba-3: Trapezoidal Discretization, Complex States & MIMO",
+    "shortTitle": "Mamba-3",
+    "year": 2026,
+    "priority": 33,
+    "status": "queued",
+    "difficulty": "frontier",
+    "tags": ["ssm", "mamba-3", "trapezoidal", "mimo", "complex-state"],
+    "prerequisites": ["mamba-2-ssd"],
+    "lineageParentIds": ["mamba-2-ssd"],
+    "summary": "Inference-first SSM design using exponential-trapezoidal discretization, rotational complex-valued state updates, and MIMO recurrence.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Mamba-3: Improved Sequence Modeling using State Space Principles",
+        "authors": "A. Lahoti, K. Y. Li, B. Chen et al.",
+        "year": 2026,
+        "venueOrPublisher": "arXiv preprint",
+        "arxivId": "2603.15569",
+        "url": "https://arxiv.org/abs/2603.15569"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "titans-test-time-memory",
+    "slug": "titans-test-time-memory",
+    "stage": 5,
+    "title": "Titans: Learning to Memorize at Test Time",
+    "shortTitle": "Titans Memory",
+    "year": 2025,
+    "priority": 34,
+    "status": "queued",
+    "difficulty": "frontier",
+    "tags": ["titans", "neural-memory", "test-time-training", "long-context"],
+    "prerequisites": ["transformer-attention-rope", "mamba-2-ssd"],
+    "lineageParentIds": ["mamba-2-ssd", "transformer-attention-rope"],
+    "summary": "Persistent neural long-term memory updated at test time using gradient-based surprise, momentum, and adaptive forgetting alongside short-term attention.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Titans: Learning to Memorize at Test Time",
+        "authors": "A. Behrouz, P. Zhong, V. Mirrokni",
+        "year": 2025,
+        "venueOrPublisher": "arXiv preprint / NeurIPS 2025",
+        "arxivId": "2501.00663",
+        "url": "https://arxiv.org/abs/2501.00663"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "native-sparse-attention",
+    "slug": "native-sparse-attention",
+    "stage": 5,
+    "title": "Native Sparse Attention (NSA)",
+    "shortTitle": "Native Sparse Attention",
+    "year": 2025,
+    "priority": 35,
+    "status": "queued",
+    "difficulty": "frontier",
+    "tags": ["sparse-attention", "nsa", "long-context", "hardware-aligned"],
+    "prerequisites": ["transformer-attention-rope"],
+    "lineageParentIds": ["transformer-attention-rope"],
+    "summary": "Natively trainable hierarchical sparse attention combining token compression, block selection, and sliding-window branches.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention",
+        "authors": "J. Yuan et al.",
+        "year": 2025,
+        "venueOrPublisher": "arXiv preprint",
+        "arxivId": "2502.11089",
+        "url": "https://arxiv.org/abs/2502.11089"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "kan-bspline",
+    "slug": "kan-bspline",
+    "stage": 5,
+    "title": "KAN: Kolmogorov-Arnold Networks & B-Splines",
+    "shortTitle": "KAN (B-Splines)",
+    "year": 2024,
+    "priority": 36,
+    "status": "queued",
+    "difficulty": "advanced",
+    "tags": ["kan", "b-spline", "cox-de-boor", "interpretability"],
+    "prerequisites": ["mlp-backprop-graph"],
+    "lineageParentIds": ["mlp-backprop-graph"],
+    "summary": "Interactive Cox-de Boor B-spline edge activations phi(x) = w(b(x) + spline(x)) contrasted directly with fixed-node MLPs.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "KAN: Kolmogorov-Arnold Networks",
+        "authors": "Z. Liu et al.",
+        "year": 2024,
+        "venueOrPublisher": "ICLR 2025",
+        "arxivId": "2404.19756",
+        "url": "https://arxiv.org/abs/2404.19756"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": "Showcase candidate with draggable B-spline control points."
+  },
+  {
+    "id": "jepa-vjepa-2",
+    "slug": "jepa-vjepa-2",
+    "stage": 6,
+    "title": "JEPA & V-JEPA 2: Latent World Models",
+    "shortTitle": "JEPA & V-JEPA 2",
+    "year": 2025,
+    "priority": 37,
+    "status": "queued",
+    "difficulty": "frontier",
+    "tags": ["jepa", "world-model", "self-supervised", "video", "planning"],
+    "prerequisites": ["vision-transformer-vit", "vae-elbo-gan"],
+    "lineageParentIds": ["vision-transformer-vit"],
+    "summary": "Predicting masked target representations in latent space instead of pixel reconstruction, extended to action-conditioned video planning.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+        "authors": "M. Assran, A. Bardes, Y. LeCun et al.",
+        "year": 2025,
+        "venueOrPublisher": "arXiv preprint",
+        "arxivId": "2506.09985",
+        "url": "https://arxiv.org/abs/2506.09985"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "grpo-reasoning-rl",
+    "slug": "grpo-reasoning-rl",
+    "stage": 6,
+    "title": "GRPO & Reasoning RL (DeepSeekMath / DeepSeek-R1)",
+    "shortTitle": "GRPO & Reasoning RL",
+    "year": 2025,
+    "priority": 38,
+    "status": "queued",
+    "difficulty": "frontier",
+    "tags": ["rl", "grpo", "reasoning", "deepseek-r1", "policy-optimization"],
+    "prerequisites": ["information-theory-kl", "transformer-attention-rope"],
+    "lineageParentIds": ["transformer-attention-rope"],
+    "summary": "Group-relative advantage normalization eliminating the PPO critic, clipped surrogate updates, KL penalty, and RL-emergent chain-of-thought reasoning.",
+    "sources": [
+      {
+        "kind": "paper",
+        "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+        "authors": "Z. Shao et al.",
+        "year": 2024,
+        "venueOrPublisher": "arXiv preprint",
+        "arxivId": "2402.03300",
+        "url": "https://arxiv.org/abs/2402.03300"
+      },
+      {
+        "kind": "paper",
+        "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+        "authors": "DeepSeek-AI",
+        "year": 2025,
+        "venueOrPublisher": "arXiv preprint",
+        "arxivId": "2501.12948",
+        "url": "https://arxiv.org/abs/2501.12948"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": ""
+  },
+  {
+    "id": "frontier-papers-queue",
+    "slug": "frontier-papers-queue",
+    "stage": 6,
+    "title": "Dynamic Frontier Architecture Queue",
+    "shortTitle": "Frontier Queue",
+    "year": 2026,
+    "priority": 39,
+    "status": "queued",
+    "difficulty": "frontier",
+    "tags": ["frontier", "arxiv", "2026+"],
+    "prerequisites": ["mamba-3", "meanflow", "grpo-reasoning-rl"],
+    "lineageParentIds": ["mamba-3", "meanflow", "grpo-reasoning-rl"],
+    "summary": "Living queue fed by the weekly arXiv paper watcher in public/latest-papers.json for emerging post-2025 architectures.",
+    "sources": [
+      {
+        "kind": "docs",
+        "title": "arXiv API User Manual",
+        "authors": "arXiv.org",
+        "year": 2025,
+        "url": "https://info.arxiv.org/help/api/user-manual.html"
+      }
+    ],
+    "lastUpdated": "2026-12-21",
+    "commitSha": "",
+    "notes": "Continuously updated from /whats-new."
+  }
+]
