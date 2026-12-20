@@ -1,42 +1,56 @@
 import { ArrowLeft } from 'lucide-react';
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type ComponentType, type LazyExoticComponent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChapterView } from '../components/ChapterView';
 import { loadChapterSpec } from '../data/chapters';
 import { getLazyModule, getModuleBySlug } from '../lib/registry';
 import type { ChapterSpec } from '../types/chapter';
 
+// Cache React.lazy wrappers per slug so route transitions never recreate lazy types.
+const lazyCache = new Map<string, LazyExoticComponent<ComponentType>>();
+
+function getCachedLazyModule(slug: string): LazyExoticComponent<ComponentType> | null {
+  const existing = lazyCache.get(slug);
+  if (existing) return existing;
+  const loader = getLazyModule(slug);
+  if (!loader) return null;
+  const comp = lazy(loader);
+  lazyCache.set(slug, comp);
+  return comp;
+}
+
 export function ModulePage() {
   const { slug } = useParams<{ slug: string }>();
   const entry = slug ? getModuleBySlug(slug) : undefined;
-  const loader = slug ? getLazyModule(slug) : undefined;
-
-  const LazyComponent = useMemo(() => (loader ? lazy(loader) : null), [loader]);
+  const LazyComponent = slug ? getCachedLazyModule(slug) : null;
 
   const [spec, setSpec] = useState<ChapterSpec | null>(null);
-  const [loadingSpec, setLoadingSpec] = useState(false);
+  const [loadedSlug, setLoadedSlug] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!entry || loader) {
+    if (!entry || LazyComponent) {
       setSpec(null);
+      setLoadedSlug(null);
       return;
     }
     let cancelled = false;
-    setLoadingSpec(true);
     loadChapterSpec(entry.stage, entry.slug)
       .then((res) => {
         if (!cancelled) {
           setSpec(res);
-          setLoadingSpec(false);
+          setLoadedSlug(entry.slug);
         }
       })
       .catch(() => {
-        if (!cancelled) setLoadingSpec(false);
+        if (!cancelled) {
+          setSpec(null);
+          setLoadedSlug(entry.slug);
+        }
       });
     return () => {
       cancelled = true;
     };
-  }, [entry, loader]);
+  }, [entry, LazyComponent]);
 
   if (!entry) {
     return (
@@ -59,18 +73,19 @@ export function ModulePage() {
   if (LazyComponent) {
     return (
       <Suspense
+        key={entry.slug}
         fallback={
           <div className="mx-auto max-w-5xl px-6 py-20 text-center text-sm text-muted dark:text-slate-400">
             Loading <strong>{entry.title}</strong>…
           </div>
         }
       >
-        <LazyComponent />
+        <LazyComponent key={entry.slug} />
       </Suspense>
     );
   }
 
-  if (loadingSpec || !spec) {
+  if (loadedSlug !== entry.slug || !spec) {
     return (
       <div className="mx-auto max-w-5xl px-6 py-20 text-center text-sm text-muted dark:text-slate-400">
         Loading interactive chapter <strong>{entry.title}</strong>…
@@ -78,5 +93,5 @@ export function ModulePage() {
     );
   }
 
-  return <ChapterView entry={entry} spec={spec} />;
+  return <ChapterView key={entry.slug} entry={entry} spec={spec} />;
 }
