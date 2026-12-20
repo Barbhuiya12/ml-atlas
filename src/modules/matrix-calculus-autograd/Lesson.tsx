@@ -58,8 +58,8 @@ export const lessonTabs = {
           Jacobians, Hessians, VJPs &amp; Complexity
         </h2>
         <p className="mt-1 text-sm text-muted dark:text-slate-400">
-          Layout matches <code>CONVENTIONS.md</code>: numerator layout for Jacobians, column-vector
-          gradients matching PyTorch parameters.
+          Uses numerator layout for Jacobians and column-vector gradients matching PyTorch
+          parameters.
         </p>
       </div>
 

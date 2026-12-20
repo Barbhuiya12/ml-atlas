@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import roadmapRaw from '../../ROADMAP.json';
+import roadmapRaw from '../data/roadmap.json';
 import type { AlgoMeta, CatalogEntry, RoadmapItem, StageNumber } from '../types/module';
 
 export interface StageInfo {

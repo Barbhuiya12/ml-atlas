@@ -1,8 +1,8 @@
 # ML Atlas
 
-An interactive visual and mathematical atlas spanning foundational linear algebra, classical machine learning, deep learning, vision transformers, diffusion and flow matching, state space models, reasoning RL, and recent architecture papers.
+**[Live Site — barbhuiya12.github.io/ml-atlas](https://barbhuiya12.github.io/ml-atlas/)**
 
-**Live site:** `https://barbhuiya12.github.io/ml-atlas/`
+An interactive visual and mathematical atlas spanning foundational linear algebra, classical machine learning, deep learning, vision transformers, diffusion and flow matching, state space models, reasoning RL, and recent architecture papers.
 
 ## Highlights
 
@@ -39,7 +39,7 @@ npm run build      # production build with lazy chunk splitting
 | Stage 5 | Efficient Sequence, Memory & Backbones | 8 | 0 |
 | Stage 6 | World Models, Reasoning RL & Frontier Queue | 3 | 0 |
 
-See [`ROADMAP.json`](./ROADMAP.json) for the full 39-module queue, prerequisites, and primary sources.
+See [`src/data/roadmap.json`](./src/data/roadmap.json) for the full 39-module curriculum, prerequisites, and primary sources.
 
 ## Adding a New Module
 
@@ -49,9 +49,7 @@ Scaffold a new module with the generator script:
 npm run new-algo <slug>
 ```
 
-This creates `src/modules/<slug>/` with `meta.ts`, `index.tsx`, `Sandbox.tsx`, `Lesson.tsx`, `code.py`, and `module.test.ts`, and registers an entry in `ROADMAP.json`. The Vite auto-discovery registry (`src/lib/registry.ts`) automatically picks up the module for search, the sidebar curriculum, the lineage DAG, and routing.
-
-See [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`CONVENTIONS.md`](./CONVENTIONS.md) for engineering standards, notation conventions, citation policy, and verification gates.
+This creates `src/modules/<slug>/` with `meta.ts`, `index.tsx`, `Sandbox.tsx`, `Lesson.tsx`, `code.py`, and `module.test.ts`, and registers an entry in `src/data/roadmap.json`. The Vite auto-discovery registry (`src/lib/registry.ts`) automatically picks up the module for search, the sidebar curriculum, the lineage DAG, and routing.
 
 ## Deployment
 

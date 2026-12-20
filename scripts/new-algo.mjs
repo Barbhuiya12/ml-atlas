@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Scaffolds a new algorithm module under src/modules/<slug>/ and adds an entry
- * to ROADMAP.json if one does not already exist.
+ * to src/data/roadmap.json if one does not already exist.
  *
  * Usage: npm run new-algo <slug>
  */
@@ -150,7 +150,7 @@ describe('${slug}', () => {
 `
 );
 
-const roadmapPath = path.join(root, 'ROADMAP.json');
+const roadmapPath = path.join(root, 'src', 'data', 'roadmap.json');
 const roadmap = JSON.parse(fs.readFileSync(roadmapPath, 'utf8'));
 if (!roadmap.some((item) => item.slug === slug)) {
   roadmap.push({
