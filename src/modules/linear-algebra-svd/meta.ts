@@ -3,8 +3,8 @@ import type { AlgoMeta } from '../../types/module';
 export const meta: AlgoMeta = {
   id: 'linear-algebra-svd',
   slug: 'linear-algebra-svd',
-  title: 'Vectors, Projections, Gram-Schmidt & SVD',
-  shortTitle: 'Linear Algebra & SVD',
+  title: 'How Matrices Move Space (and SVD)',
+  shortTitle: 'Matrices & SVD',
   stage: 0,
   year: 1873,
   lastResearched: '2026-12-21',
@@ -13,7 +13,7 @@ export const meta: AlgoMeta = {
   prerequisites: [],
   lineageParentIds: [],
   summary:
-    'Geometric view of linear maps, orthonormal bases via Modified Gram-Schmidt, symmetric eigendecomposition, SVD, and Eckart-Young rank-k matrix approximation.',
+    'See how matrices stretch and rotate space, how to build perpendicular axes, and how SVD compresses data.',
   sources: [
     {
       kind: 'book',

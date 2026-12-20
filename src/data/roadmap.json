@@ -3,8 +3,8 @@
     "id": "linear-algebra-svd",
     "slug": "linear-algebra-svd",
     "stage": 0,
-    "title": "Vectors, Projections, Gram-Schmidt & SVD",
-    "shortTitle": "Linear Algebra & SVD",
+    "title": "How Matrices Move Space (and SVD)",
+    "shortTitle": "Matrices & SVD",
     "year": 1873,
     "priority": 1,
     "status": "complete",
@@ -12,7 +12,7 @@
     "tags": ["linear-algebra", "svd", "gram-schmidt", "projections", "eigenvalues"],
     "prerequisites": [],
     "lineageParentIds": [],
-    "summary": "Geometric view of linear maps, orthonormal bases via Modified Gram-Schmidt, symmetric eigendecomposition, SVD, and Eckart-Young rank-k matrix approximation.",
+    "summary": "See how matrices stretch and rotate space, how to build perpendicular axes, and how SVD compresses data.",
     "sources": [
       {
         "kind": "book",
@@ -50,8 +50,8 @@
     "id": "matrix-calculus-autograd",
     "slug": "matrix-calculus-autograd",
     "stage": 0,
-    "title": "Matrix Calculus, Jacobians, Hessians & Autograd",
-    "shortTitle": "Matrix Calculus & Autograd",
+    "title": "How Models Learn: Gradients & Autograd",
+    "shortTitle": "Gradients & Autograd",
     "year": 1970,
     "priority": 2,
     "status": "complete",
@@ -59,7 +59,7 @@
     "tags": ["calculus", "jacobian", "hessian", "autograd", "backpropagation"],
     "prerequisites": ["linear-algebra-svd"],
     "lineageParentIds": ["linear-algebra-svd"],
-    "summary": "Multivariate chain rule, numerator/denominator layouts, VJP vs JVP duality, Hessian curvature analysis, and live reverse-mode automatic differentiation graphs.",
+    "summary": "See how neural networks trace cause and effect backward (autograd) and how slope and bowl shape guide training.",
     "sources": [
       {
         "kind": "book",

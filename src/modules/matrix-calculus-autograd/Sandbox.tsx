@@ -1,7 +1,6 @@
 import { Pause, Play, RotateCcw, StepForward } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PlotlySurface } from '../../components/PlotlySurface';
-import { TensorBadge } from '../../components/TensorBadge';
 import {
   Value,
   buildTopo,
@@ -14,6 +13,7 @@ import {
   solveLinearSystem,
   vecScale,
 } from '../../lib/mathEngine';
+import { useApp } from '../../lib/progressContext';
 
 type LabMode = 'autograd' | 'hessian';
 type GraphPreset = 'neuron' | 'softmax' | 'saddle';
@@ -57,7 +57,7 @@ function buildGraph(preset: GraphPreset, p1: number, p2: number, p3: number): Bu
     const z2 = new Value(p2, { label: 'z₂' });
     const e1 = z1.exp('e₁');
     const e2 = z2.exp('e₂');
-    const sum = e1.add(e2, 'Σe');
+    const sum = e1.add(e2, 'sum');
     const prob1 = e1.div(sum, 'p₁');
     const lp = prob1.log('ln p₁');
     const L = lp.neg('L');
@@ -93,26 +93,26 @@ const SURFACES: Record<
   { name: string; fn: (w: number[]) => number; range: number; zCap: number }
 > = {
   bowl: {
-    name: 'Elliptic Bowl',
+    name: 'Smooth Bowl',
     fn: ([x, y]) => 0.8 * x * x + 0.5 * x * y + 2.4 * y * y,
     range: 2.2,
     zCap: 14,
   },
   saddle: {
-    name: 'Hyperbolic Saddle',
+    name: 'Pringles Saddle',
     fn: ([x, y]) => x * x - y * y + 0.4 * x * y,
     range: 2.2,
     zCap: 7,
   },
   rosenbrock: {
-    name: 'Rosenbrock Valley',
+    name: 'Curved Valley',
     fn: ([x, y]) => 0.25 * ((1 - x) ** 2 + 6 * (y - x * x) ** 2),
     range: 2.0,
     zCap: 12,
   },
 };
 
-function fmt(n: number, digits = 3): string {
+function fmt(n: number, digits = 2): string {
   if (!Number.isFinite(n)) return '∞';
   return (Math.abs(n) < 1e-9 ? 0 : n).toFixed(digits);
 }
@@ -136,10 +136,10 @@ function layoutDag(topo: Value[]): Map<string, { x: number; y: number; depth: nu
     byDepth.set(d, arr);
   }
   const pos = new Map<string, { x: number; y: number; depth: number }>();
-  const W = 540;
-  const H = 260;
+  const W = 560;
+  const H = 270;
   for (const [d, nodes] of byDepth.entries()) {
-    const x = 44 + (d / maxDepth) * (W - 88);
+    const x = 48 + (d / maxDepth) * (W - 96);
     nodes.forEach((n, idx) => {
       const y = ((idx + 1) / (nodes.length + 1)) * H;
       pos.set(n.id, { x, y, depth: d });
@@ -150,6 +150,8 @@ function layoutDag(topo: Value[]): Map<string, { x: number; y: number; depth: nu
 
 export function Sandbox() {
   const [mode, setMode] = useState<LabMode>('autograd');
+  const { theme } = useApp();
+  const isDark = theme === 'dark';
 
   // Autograd state
   const [preset, setPreset] = useState<GraphPreset>('neuron');
@@ -160,7 +162,7 @@ export function Sandbox() {
   const [playing, setPlaying] = useState(false);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
 
-  // Hessian state
+  // Landscape state
   const [surfaceKey, setSurfaceKey] = useState<SurfacePreset>('bowl');
   const [wPos, setWPos] = useState<[number, number]>([1.25, 0.9]);
   const [show3D, setShow3D] = useState(false);
@@ -175,7 +177,6 @@ export function Sandbox() {
     const forwardDone = Math.min(totalNodes, clampedStep);
     const backwardDone = Math.max(0, clampedStep - totalNodes);
 
-    // Run exact backward up to current step for step-by-step display.
     for (const n of base.topo) n.grad = 0;
     const activeBackNodes = new Set<string>();
     if (backwardDone > 0) {
@@ -189,7 +190,6 @@ export function Sandbox() {
       }
     }
 
-    // Full pass for finite-difference verification
     const full = buildGraph(preset, p1, p2, p3);
     full.root.backward();
     const analytical = full.leaves.map((l) => l.grad);
@@ -205,8 +205,6 @@ export function Sandbox() {
       backwardDone,
       activeBackNodes,
       positions: layoutDag(base.topo),
-      analytical,
-      numerical,
       check,
     };
   }, [preset, p1, p2, p3, step]);
@@ -221,13 +219,13 @@ export function Sandbox() {
         }
         return prev + 1;
       });
-    }, 340);
+    }, 360);
     return () => clearInterval(id);
   }, [playing, graphMeta.maxStep]);
 
   const selectedNode = graphMeta.topo.find((n) => n.id === selectedNodeId) ?? graphMeta.root;
 
-  // Hessian surface computations
+  // Landscape calculations
   const surface = SURFACES[surfaceKey];
   const hessianData = useMemo(() => {
     const f = surface.fn;
@@ -235,13 +233,13 @@ export function Sandbox() {
     const grad = numericalGradient(f, wPos);
     const H = numericalHessian(f, wPos);
     const { eigenvalues } = jacobiEigenSymmetric(H);
-    let curvature = 'Indefinite / Saddle';
-    let tone = 'text-amber-700 dark:text-amber-400';
+    let curvature = 'Saddle shape — curves up one way and down the other';
+    let tone = 'text-amber-800 dark:text-amber-400';
     if (eigenvalues[0] > 1e-4 && eigenvalues[1] > 1e-4) {
-      curvature = 'Positive Definite (Locally Convex)';
-      tone = 'text-teal-700 dark:text-teal-400';
+      curvature = 'U-shaped bowl — downhill always leads to the bottom';
+      tone = 'text-emerald-700 dark:text-emerald-400';
     } else if (eigenvalues[0] < -1e-4 && eigenvalues[1] < -1e-4) {
-      curvature = 'Negative Definite (Concave)';
+      curvature = 'Upside-down hill — curves downward in every direction';
       tone = 'text-rose-700 dark:text-rose-400';
     }
     let newton: number[] | null = null;
@@ -263,7 +261,6 @@ export function Sandbox() {
     return { xs, ys, z };
   }, [surface]);
 
-  // 2D contour cell grid (30x30)
   const contourCells = useMemo(() => {
     const N = 28;
     const R = surface.range;
@@ -305,58 +302,52 @@ export function Sandbox() {
       )
     : null;
 
+  const narrator =
+    graphMeta.clampedStep === 0
+      ? 'Click Play or Next step to fill in the boxes from left to right.'
+      : graphMeta.clampedStep <= graphMeta.totalNodes
+      ? 'Forward pass (blue): computing each box’s number from left to right until we get the final error L.'
+      : 'Backward pass (orange): walking right to left to see how much nudging each box changes the error L.';
+
   return (
     <div className="space-y-4">
-      {/* Mode toggle */}
-      <div className="flex gap-1 rounded-xl border border-line bg-subtle/60 p-1 dark:border-night-line dark:bg-night-subtle">
+      {/* Friendly Lab Tabs */}
+      <div className="flex gap-1 rounded-xl border border-line bg-subtle/70 p-1 dark:border-night-line dark:bg-night-subtle">
         <button
           type="button"
           onClick={() => setMode('autograd')}
-          className={`flex-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+          className={`flex-1 rounded-lg px-2 py-1.5 text-xs font-medium transition ${
             mode === 'autograd'
               ? 'bg-surface text-accent shadow-xs dark:bg-night-surface dark:text-accent-light'
               : 'text-muted hover:text-ink dark:text-slate-400'
           }`}
         >
-          Autograd DAG
+          1. Trace Gradients
         </button>
         <button
           type="button"
           onClick={() => setMode('hessian')}
-          className={`flex-1 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+          className={`flex-1 rounded-lg px-2 py-1.5 text-xs font-medium transition ${
             mode === 'hessian'
               ? 'bg-surface text-accent shadow-xs dark:bg-night-surface dark:text-accent-light'
               : 'text-muted hover:text-ink dark:text-slate-400'
           }`}
         >
-          Gradient &amp; Hessian
+          2. Slope &amp; Bowl Shape
         </button>
-      </div>
-
-      <div className="flex flex-wrap gap-1.5">
-        {mode === 'autograd' ? (
-          <>
-            <TensorBadge name="vᵢ" shape="[1] primal" symbol="primal" tone="indigo" />
-            <TensorBadge name="v̄ᵢ" shape="[1] adjoint" symbol="adjoint" tone="rose" />
-            <TensorBadge name="∂L/∂w" shape={`[${graphMeta.leaves.length}]`} tone="teal" />
-          </>
-        ) : (
-          <>
-            <TensorBadge name="w" shape="[2]" symbol="w" tone="indigo" />
-            <TensorBadge name="∇f(w)" shape="[2]" symbol="grad" tone="rose" />
-            <TensorBadge name="H(w)" shape="[2, 2]" symbol="hessian" tone="amber" />
-          </>
-        )}
       </div>
 
       {mode === 'autograd' && (
         <>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-[11px] font-medium text-muted dark:text-slate-400">
+              Example:
+            </span>
             {(
               [
-                ['neuron', 'Single Neuron MSE'],
-                ['softmax', 'Softmax CE'],
-                ['saddle', 'Coupled Saddle'],
+                ['neuron', 'One Neuron'],
+                ['softmax', 'Two-Class Score'],
+                ['saddle', 'Mixed Terms'],
               ] as [GraphPreset, string][]
             ).map(([k, label]) => (
               <button
@@ -368,9 +359,9 @@ export function Sandbox() {
                   setSelectedNodeId(null);
                   setStep(999);
                 }}
-                className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition ${
+                className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
                   preset === k
-                    ? 'border-accent bg-accent/10 text-accent dark:border-accent-light dark:text-accent-light'
+                    ? 'border-accent bg-blue-50 text-accent dark:border-accent-light dark:bg-blue-950/50 dark:text-accent-light'
                     : 'border-line bg-paper text-zinc-700 dark:border-night-line dark:bg-night-subtle dark:text-slate-300'
                 }`}
               >
@@ -379,15 +370,14 @@ export function Sandbox() {
             ))}
           </div>
 
-          {/* Interactive DAG SVG */}
-          <div className="overflow-x-auto rounded-xl border border-line bg-paper/70 p-2 dark:border-night-line dark:bg-night/60">
-            <svg viewBox="0 0 540 260" className="h-auto w-full min-w-[440px] select-none">
+          {/* DAG Diagram */}
+          <div className="overflow-x-auto rounded-xl border border-line bg-paper p-2 dark:border-night-line dark:bg-night">
+            <svg viewBox="0 0 560 270" className="h-auto w-full min-w-[460px] select-none">
               <defs>
                 <marker id="ag-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill={isDark ? '#64748b' : '#a8a29e'} />
                 </marker>
               </defs>
-              {/* Edges */}
               {graphMeta.topo.map((node) => {
                 const target = graphMeta.positions.get(node.id);
                 if (!target) return null;
@@ -399,26 +389,37 @@ export function Sandbox() {
                   return (
                     <line
                       key={`${p.id}-${node.id}`}
-                      x1={src.x + 22}
+                      x1={src.x + 28}
                       y1={src.y}
-                      x2={target.x - 24}
+                      x2={target.x - 30}
                       y2={target.y}
-                      stroke={backActive ? '#e11d48' : selectedEdge ? '#4f46e5' : '#94a3b8'}
-                      strokeWidth={backActive || selectedEdge ? 2.1 : 1.2}
-                      strokeOpacity={backActive ? 0.9 : 0.65}
+                      stroke={backActive ? '#ea580c' : selectedEdge ? '#1d4ed8' : isDark ? '#475569' : '#cbd5e1'}
+                      strokeWidth={backActive || selectedEdge ? 2.2 : 1.3}
                       markerEnd="url(#ag-arrow)"
                     />
                   );
                 });
               })}
 
-              {/* Nodes */}
               {graphMeta.topo.map((node, idx) => {
                 const pos = graphMeta.positions.get(node.id);
                 if (!pos) return null;
                 const fwdVisible = idx < graphMeta.forwardDone;
                 const backVisible = graphMeta.activeBackNodes.has(node.id);
                 const isSelected = selectedNode.id === node.id;
+                const fill = backVisible
+                  ? isDark ? '#431407' : '#fff7ed'
+                  : fwdVisible
+                  ? isDark ? '#172554' : '#eff6ff'
+                  : isDark ? '#1f2430' : '#f5f2eb';
+                const stroke = isSelected
+                  ? isDark ? '#60a5fa' : '#1d4ed8'
+                  : backVisible
+                  ? '#ea580c'
+                  : fwdVisible
+                  ? '#2563eb'
+                  : isDark ? '#475569' : '#d6d3d1';
+
                 return (
                   <g
                     key={node.id}
@@ -427,28 +428,52 @@ export function Sandbox() {
                     onClick={() => setSelectedNodeId(node.id)}
                   >
                     <rect
-                      x={-26}
-                      y={-19}
-                      width={52}
-                      height={38}
-                      rx={8}
-                      fill={backVisible ? '#fff1f2' : fwdVisible ? '#eef2ff' : '#f4f4f5'}
-                      stroke={isSelected ? '#3730a3' : backVisible ? '#e11d48' : fwdVisible ? '#6366f1' : '#a1a1aa'}
+                      x={-28}
+                      y={-21}
+                      width={56}
+                      height={42}
+                      rx={9}
+                      fill={fill}
+                      stroke={stroke}
                       strokeWidth={isSelected ? 2.4 : 1.4}
                     />
-                    <text y={-4} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#18181b" fontFamily="JetBrains Mono, monospace">
+                    <text
+                      y={-6}
+                      textAnchor="middle"
+                      fontSize={9.5}
+                      fontWeight={700}
+                      fill={isDark ? '#f1f5f9' : '#18181b'}
+                      fontFamily="Inter, sans-serif"
+                    >
                       {node.label.length > 7 ? node.label.slice(0, 7) : node.label}
                     </text>
-                    <text y={8} textAnchor="middle" fontSize={8} fill="#3730a3" fontFamily="JetBrains Mono, monospace">
+                    <text
+                      y={6}
+                      textAnchor="middle"
+                      fontSize={8.5}
+                      fill={isDark ? '#93c5fd' : '#1d4ed8'}
+                      fontFamily="JetBrains Mono, monospace"
+                    >
                       {fwdVisible ? fmt(node.data, 2) : '—'}
                     </text>
-                    <text y={16} textAnchor="middle" fontSize={7.5} fill="#be123c" fontFamily="JetBrains Mono, monospace">
+                    <text
+                      y={16.5}
+                      textAnchor="middle"
+                      fontSize={7.8}
+                      fill={isDark ? '#fdba74' : '#c2410c'}
+                      fontFamily="JetBrains Mono, monospace"
+                    >
                       {backVisible ? `g:${fmt(node.grad, 2)}` : ''}
                     </text>
                   </g>
                 );
               })}
             </svg>
+          </div>
+
+          {/* Live Plain-English Narrator */}
+          <div className="rounded-xl border border-blue-200/80 bg-blue-50/50 px-3.5 py-2.5 text-xs leading-relaxed text-blue-950 dark:border-blue-900/50 dark:bg-blue-950/30 dark:text-blue-200">
+            {narrator}
           </div>
 
           {/* Playback controls */}
@@ -459,7 +484,7 @@ export function Sandbox() {
                 if (graphMeta.clampedStep >= graphMeta.maxStep) setStep(0);
                 setPlaying((v) => !v);
               }}
-              className="inline-flex items-center gap-1 rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-white dark:bg-accent-light dark:text-slate-950"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-xs font-medium text-white dark:bg-blue-600"
             >
               {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               {playing ? 'Pause' : 'Play'}
@@ -470,10 +495,10 @@ export function Sandbox() {
                 setPlaying(false);
                 setStep((s) => (s >= graphMeta.maxStep ? 0 : s + 1));
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs font-medium dark:border-night-line"
+              className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-medium dark:border-night-line dark:bg-night-subtle"
             >
               <StepForward className="h-3.5 w-3.5" />
-              Step ({graphMeta.clampedStep}/{graphMeta.maxStep})
+              Next step ({graphMeta.clampedStep}/{graphMeta.maxStep})
             </button>
             <button
               type="button"
@@ -481,29 +506,24 @@ export function Sandbox() {
                 setPlaying(false);
                 setStep(0);
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs font-medium dark:border-night-line"
+              className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-medium dark:border-night-line dark:bg-night-subtle"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
             </button>
-            <span className="ml-auto rounded-md bg-subtle px-2 py-1 text-[11px] font-medium dark:bg-night-subtle">
-              {graphMeta.clampedStep <= graphMeta.totalNodes
-                ? 'Forward pass (vᵢ)'
-                : 'Backward pass (v̄ᵢ)'}
-            </span>
           </div>
 
           {/* Sliders */}
-          <div className="grid grid-cols-3 gap-2 text-xs">
+          <div className="grid grid-cols-3 gap-3 text-xs">
             {[
-              { label: preset === 'neuron' ? 'x' : preset === 'softmax' ? 'z₁' : 'w₁', val: p1, set: setP1 },
-              { label: preset === 'neuron' ? 'w' : preset === 'softmax' ? 'z₂' : 'w₂', val: p2, set: setP2 },
-              { label: preset === 'neuron' ? 'b' : preset === 'softmax' ? '—' : 'c', val: p3, set: setP3, disabled: preset === 'softmax' },
+              { label: preset === 'neuron' ? 'Input (x)' : preset === 'softmax' ? 'Score 1 (z₁)' : 'w₁', val: p1, set: setP1 },
+              { label: preset === 'neuron' ? 'Weight (w)' : preset === 'softmax' ? 'Score 2 (z₂)' : 'w₂', val: p2, set: setP2 },
+              { label: preset === 'neuron' ? 'Bias (b)' : preset === 'softmax' ? 'Unused' : 'Mix (c)', val: p3, set: setP3, disabled: preset === 'softmax' },
             ].map((s, idx) => (
               <label key={idx} className="space-y-1">
-                <div className="flex justify-between font-mono text-[11px]">
-                  <span>{s.label}</span>
-                  <span>{s.disabled ? '—' : fmt(s.val, 2)}</span>
+                <div className="flex justify-between text-[11px]">
+                  <span className="text-muted dark:text-slate-400">{s.label}</span>
+                  <span className="font-mono font-medium">{s.disabled ? '—' : fmt(s.val, 2)}</span>
                 </div>
                 <input
                   type="range"
@@ -513,21 +533,21 @@ export function Sandbox() {
                   disabled={s.disabled}
                   value={s.val}
                   onChange={(e) => s.set(Number(e.target.value))}
-                  className="w-full accent-indigo-600 disabled:opacity-40"
+                  className="w-full accent-blue-700 disabled:opacity-40"
                 />
               </label>
             ))}
           </div>
 
-          {/* Selected Node Inspector */}
+          {/* Click-to-inspect box */}
           <div className="rounded-xl border border-line bg-subtle/40 p-3 text-xs dark:border-night-line dark:bg-night-subtle/50">
-            <div className="flex flex-wrap items-center justify-between gap-2 font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span>
-                Node <strong>{selectedNode.label}</strong> (op: <code>{selectedNode.op}</code>)
+                Selected box: <strong>{selectedNode.label}</strong> ({selectedNode.op})
               </span>
-              <span>
-                v = <strong className="text-indigo-700 dark:text-indigo-300">{fmt(selectedNode.data, 4)}</strong> ·{' '}
-                v̄ = <strong className="text-rose-700 dark:text-rose-400">{fmt(selectedNode.grad, 4)}</strong>
+              <span className="font-mono text-[11px]">
+                value = <strong className="text-accent dark:text-accent-light">{fmt(selectedNode.data, 3)}</strong> ·{' '}
+                effect on L = <strong className="text-orange-700 dark:text-orange-400">{fmt(selectedNode.grad, 3)}</strong>
               </span>
             </div>
             {selectedNode.localGrads.length > 0 && (
@@ -535,8 +555,8 @@ export function Sandbox() {
                 {selectedNode.localGrads.map((lg, i) => {
                   const parent = graphMeta.topo.find((n) => n.id === lg.parentId);
                   return (
-                    <span key={i} className="rounded bg-surface px-1.5 py-0.5 font-mono dark:bg-night-surface">
-                      ∂{selectedNode.label}/∂{parent?.label ?? lg.parentId} = {fmt(lg.localDeriv, 3)}
+                    <span key={i} className="rounded-md bg-surface px-2 py-0.5 font-mono dark:bg-night-surface">
+                      how {parent?.label ?? lg.parentId} nudges {selectedNode.label}: {fmt(lg.localDeriv, 2)}×
                     </span>
                   );
                 })}
@@ -544,16 +564,8 @@ export function Sandbox() {
             )}
           </div>
 
-          {/* Finite-Difference Verification */}
-          <div className="rounded-xl border border-teal-200/80 bg-teal-50/40 px-3 py-2 font-mono text-[11px] dark:border-teal-900/50 dark:bg-teal-950/20">
-            <div className="flex items-center justify-between">
-              <span className="font-semibold text-teal-800 dark:text-teal-300">
-                Autograd vs Central Finite-Diff Check
-              </span>
-              <span className={graphMeta.check.passed ? 'text-teal-700 dark:text-teal-400' : 'text-rose-600'}>
-                {graphMeta.check.passed ? 'PASS' : 'DIFF'} · max |err| = {graphMeta.check.maxAbsError.toExponential(1)}
-              </span>
-            </div>
+          <div className="text-right text-[11px] text-emerald-700 dark:text-emerald-400">
+            {graphMeta.check.passed ? '✓ Verified against tiny nudge test' : 'Checking difference'} (error {graphMeta.check.maxAbsError.toExponential(1)})
           </div>
         </>
       )}
@@ -567,9 +579,9 @@ export function Sandbox() {
                   key={k}
                   type="button"
                   onClick={() => setSurfaceKey(k)}
-                  className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition ${
+                  className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
                     surfaceKey === k
-                      ? 'border-accent bg-accent/10 text-accent dark:border-accent-light dark:text-accent-light'
+                      ? 'border-accent bg-blue-50 text-accent dark:border-accent-light dark:bg-blue-950/50 dark:text-accent-light'
                       : 'border-line bg-paper text-zinc-700 dark:border-night-line dark:bg-night-subtle dark:text-slate-300'
                   }`}
                 >
@@ -577,19 +589,19 @@ export function Sandbox() {
                 </button>
               ))}
             </div>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-medium text-muted">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted">
               <input
                 type="checkbox"
                 checked={show3D}
                 onChange={(e) => setShow3D(e.target.checked)}
-                className="accent-indigo-600"
+                className="accent-blue-700"
               />
-              3D Plotly view
+              Show 3D view
             </label>
           </div>
 
           {!show3D ? (
-            <div className="flex justify-center rounded-xl border border-line bg-paper/70 p-2 dark:border-night-line dark:bg-night/60">
+            <div className="flex justify-center rounded-xl border border-line bg-paper p-2 dark:border-night-line dark:bg-night">
               <svg
                 ref={contourRef}
                 viewBox={`0 0 ${CSIZE} ${CSIZE}`}
@@ -607,7 +619,7 @@ export function Sandbox() {
                   const i = idx % contourCells.N;
                   const j = Math.floor(idx / contourCells.N);
                   const norm = Math.max(0, Math.min(1, (val - contourCells.minV) / (contourCells.maxV - contourCells.minV)));
-                  const hue = 230 - norm * 195;
+                  const hue = 220 - norm * 190;
                   const cell = CSIZE / contourCells.N;
                   return (
                     <rect
@@ -616,20 +628,17 @@ export function Sandbox() {
                       y={j * cell}
                       width={cell + 0.5}
                       height={cell + 0.5}
-                      fill={`hsl(${hue}, 68%, ${88 - norm * 38}%)`}
+                      fill={`hsl(${hue}, 62%, ${90 - norm * 38}%)`}
                     />
                   );
                 })}
-                {/* Axes */}
-                <line x1={CSIZE / 2} y1={0} x2={CSIZE / 2} y2={CSIZE} stroke="#ffffff" strokeOpacity={0.5} strokeDasharray="3 3" />
-                <line x1={0} y1={CSIZE / 2} x2={CSIZE} y2={CSIZE / 2} stroke="#ffffff" strokeOpacity={0.5} strokeDasharray="3 3" />
-                {/* Steepest descent -grad arrow */}
-                <line x1={wx} y1={wy} x2={gx} y2={gy} stroke="#be123c" strokeWidth={2.5} />
-                {/* Newton step -H^-1 grad */}
+                <line x1={CSIZE / 2} y1={0} x2={CSIZE / 2} y2={CSIZE} stroke="#ffffff" strokeOpacity={0.55} strokeDasharray="3 3" />
+                <line x1={0} y1={CSIZE / 2} x2={CSIZE} y2={CSIZE / 2} stroke="#ffffff" strokeOpacity={0.55} strokeDasharray="3 3" />
+                <line x1={wx} y1={wy} x2={gx} y2={gy} stroke="#ea580c" strokeWidth={2.8} strokeLinecap="round" />
                 {newtonEnd && (
-                  <line x1={wx} y1={wy} x2={newtonEnd[0]} y2={newtonEnd[1]} stroke="#0f766e" strokeWidth={2.5} strokeDasharray="4 2" />
+                  <line x1={wx} y1={wy} x2={newtonEnd[0]} y2={newtonEnd[1]} stroke="#047857" strokeWidth={2.5} strokeDasharray="4 2" strokeLinecap="round" />
                 )}
-                <circle cx={wx} cy={wy} r={6} fill="#18181b" stroke="#fff" strokeWidth={2} />
+                <circle cx={wx} cy={wy} r={6.5} fill="#18181b" stroke="#fff" strokeWidth={2} />
               </svg>
             </div>
           ) : (
@@ -644,29 +653,17 @@ export function Sandbox() {
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
-            <span>Click/drag landscape to move w = [{fmt(wPos[0], 2)}, {fmt(wPos[1], 2)}]</span>
-            <span className="flex items-center gap-3">
-              <span className="text-rose-700 dark:text-rose-400">― −∇f</span>
-              <span className="text-teal-700 dark:text-teal-400">--- −H⁻¹∇f</span>
+            <span>Click or drag the map to move the dot ({fmt(wPos[0], 2)}, {fmt(wPos[1], 2)})</span>
+            <span className="flex items-center gap-3 font-medium">
+              <span className="text-orange-700 dark:text-orange-400">― Downhill (−∇f)</span>
+              <span className="text-emerald-700 dark:text-emerald-400">--- Smart jump (Newton)</span>
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div className="rounded-xl border border-line bg-subtle/40 p-2.5 font-mono text-[11px] dark:border-night-line dark:bg-night-subtle/50">
-              <div className="mb-1 text-[10px] font-semibold uppercase text-muted">Hessian H(w)</div>
-              <div className="grid grid-cols-2 gap-1 text-center">
-                <span>{fmt(hessianData.H[0][0], 2)}</span>
-                <span>{fmt(hessianData.H[0][1], 2)}</span>
-                <span>{fmt(hessianData.H[1][0], 2)}</span>
-                <span>{fmt(hessianData.H[1][1], 2)}</span>
-              </div>
-            </div>
-            <div className="rounded-xl border border-line bg-subtle/40 p-2.5 font-mono text-[11px] dark:border-night-line dark:bg-night-subtle/50">
-              <div className="mb-1 text-[10px] font-semibold uppercase text-muted">Curvature &amp; Spectrum</div>
-              <div>λ = [{fmt(hessianData.eigenvalues[0], 2)}, {fmt(hessianData.eigenvalues[1], 2)}]</div>
-              <div className={`mt-1 font-sans text-[11px] font-semibold ${hessianData.tone}`}>
-                {hessianData.curvature}
-              </div>
+          <div className="rounded-xl border border-line bg-subtle/40 px-3.5 py-2.5 text-xs dark:border-night-line dark:bg-night-subtle/50">
+            <div className={`font-semibold ${hessianData.tone}`}>{hessianData.curvature}</div>
+            <div className="mt-1 font-mono text-[11px] text-muted dark:text-slate-400">
+              Curvature numbers (eigenvalues): [{fmt(hessianData.eigenvalues[0], 2)}, {fmt(hessianData.eigenvalues[1], 2)}]
             </div>
           </div>
         </>

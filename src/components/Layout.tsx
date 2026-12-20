@@ -1,14 +1,4 @@
-import {
-  CheckCircle2,
-  Compass,
-  GitFork,
-  Menu,
-  Moon,
-  Newspaper,
-  PanelLeftClose,
-  Search,
-  Sun,
-} from 'lucide-react';
+import { CheckCircle2, Menu, Moon, PanelLeftClose, Search, Sun } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useApp } from '../lib/progressContext';
@@ -41,68 +31,67 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-paper text-ink dark:bg-night dark:text-slate-100">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md dark:border-night-line dark:bg-night/90">
-        <div className="mx-auto flex h-14 max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-3">
+      {/* Clean Minimal Top Bar */}
+      <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-sm dark:border-night-line dark:bg-night/95">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => setSidebarOpen((v) => !v)}
-              aria-label="Toggle curriculum sidebar"
-              className="rounded-lg border border-line p-1.5 text-muted hover:bg-subtle hover:text-ink dark:border-night-line dark:text-slate-300 dark:hover:bg-night-subtle"
+              aria-label="Open learning path menu"
+              className="rounded-lg p-1.5 text-muted transition hover:bg-subtle hover:text-ink dark:text-slate-300 dark:hover:bg-night-subtle"
             >
               {sidebarOpen ? (
-                <PanelLeftClose className="h-4 w-4" />
+                <PanelLeftClose className="h-4.5 w-4.5" />
               ) : (
-                <Menu className="h-4 w-4" />
+                <Menu className="h-4.5 w-4.5" />
               )}
             </button>
-            <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent font-mono text-xs font-bold text-white dark:bg-accent-light">
-                ∇
+
+            <Link to="/" className="flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-ink font-serif text-sm font-semibold text-white dark:bg-white dark:text-ink">
+                M
               </span>
-              <span className="font-serif text-lg">ML Atlas</span>
+              <span className="font-serif text-[19px] font-semibold tracking-tight">ML Atlas</span>
             </Link>
-            <nav className="ml-3 hidden items-center gap-1 md:flex">
+
+            <nav className="ml-4 hidden items-center gap-5 md:flex">
               <NavLink
                 to="/"
                 end
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                  `text-sm transition ${
                     isActive
-                      ? 'bg-subtle text-accent dark:bg-night-subtle dark:text-accent-light'
-                      : 'text-muted hover:bg-subtle/60 hover:text-ink dark:text-slate-400 dark:hover:text-slate-100'
+                      ? 'font-medium text-accent dark:text-accent-light'
+                      : 'text-muted hover:text-ink dark:text-slate-400 dark:hover:text-white'
                   }`
                 }
               >
-                <Compass className="h-3.5 w-3.5" />
-                Curriculum
+                Home
               </NavLink>
               <NavLink
                 to="/dag"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                  `text-sm transition ${
                     isActive
-                      ? 'bg-subtle text-accent dark:bg-night-subtle dark:text-accent-light'
-                      : 'text-muted hover:bg-subtle/60 hover:text-ink dark:text-slate-400 dark:hover:text-slate-100'
+                      ? 'font-medium text-accent dark:text-accent-light'
+                      : 'text-muted hover:text-ink dark:text-slate-400 dark:hover:text-white'
                   }`
                 }
               >
-                <GitFork className="h-3.5 w-3.5" />
-                Lineage DAG
+                Learning Map
               </NavLink>
               <NavLink
                 to="/whats-new"
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                  `text-sm transition ${
                     isActive
-                      ? 'bg-subtle text-accent dark:bg-night-subtle dark:text-accent-light'
-                      : 'text-muted hover:bg-subtle/60 hover:text-ink dark:text-slate-400 dark:hover:text-slate-100'
+                      ? 'font-medium text-accent dark:text-accent-light'
+                      : 'text-muted hover:text-ink dark:text-slate-400 dark:hover:text-white'
                   }`
                 }
               >
-                <Newspaper className="h-3.5 w-3.5" />
-                What&apos;s New
+                New Papers
               </NavLink>
             </nav>
           </div>
@@ -111,19 +100,18 @@ export function Layout({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-muted transition hover:border-accent/40 hover:text-ink dark:border-night-line dark:bg-night-surface dark:text-slate-400 dark:hover:text-slate-100"
+              aria-label="Search lessons"
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-muted transition hover:border-stone-400 hover:text-ink dark:border-night-line dark:bg-night-surface dark:text-slate-400 dark:hover:text-white"
             >
               <Search className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Search…</span>
-              <kbd className="hidden rounded border border-line px-1 font-mono text-[10px] sm:inline dark:border-night-line">
-                ⌘K
-              </kbd>
+              <span className="hidden sm:inline">Search</span>
             </button>
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label="Toggle color theme"
-              className="rounded-lg border border-line bg-surface p-1.5 text-muted transition hover:text-ink dark:border-night-line dark:bg-night-surface dark:text-slate-300 dark:hover:text-white"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              className="rounded-lg border border-line bg-surface p-1.5 text-muted transition hover:border-stone-400 hover:text-ink dark:border-night-line dark:bg-night-surface dark:text-slate-300 dark:hover:text-white"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -131,62 +119,45 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      {/* Overlay Curriculum Sidebar */}
+      {/* Slide-out Learning Path Drawer */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/35 backdrop-blur-[1px]"
+          className="fixed inset-0 z-30 bg-black/25 backdrop-blur-[1px]"
           onClick={() => setSidebarOpen(false)}
         />
       )}
       <aside
-        className={`fixed left-0 top-14 z-30 h-[calc(100vh-3.5rem)] w-80 overflow-y-auto border-r border-line bg-surface p-4 shadow-xl transition-transform duration-200 dark:border-night-line dark:bg-night-surface ${
+        className={`fixed left-0 top-14 z-30 h-[calc(100vh-3.5rem)] w-72 overflow-y-auto border-r border-line bg-surface p-5 shadow-lg transition-transform duration-200 dark:border-night-line dark:bg-night-surface ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="mb-4 rounded-xl border border-line bg-subtle/50 p-3 text-xs dark:border-night-line dark:bg-night-subtle/50">
-          <div className="flex items-center justify-between font-medium">
-            <span>Curriculum Progress</span>
-            <span className="font-mono text-accent dark:text-accent-light">
-              {progress.completedModules.length}/{CATALOG.length}
-            </span>
-          </div>
-          <div className="mt-1 text-[11px] text-muted dark:text-slate-400">
-            {liveCount} interactive labs live · {CATALOG.length - liveCount} queued
-          </div>
+        <div className="mb-5 border-b border-line pb-4 dark:border-night-line">
+          <div className="text-sm font-semibold text-ink dark:text-white">Learning Path</div>
+          <p className="mt-1 text-xs text-muted dark:text-slate-400">
+            {liveCount} interactive lessons ready · {progress.completedModules.length} finished by you
+          </p>
         </div>
 
-        <div className="mb-4 flex gap-1.5 md:hidden">
-          <Link
-            to="/"
-            className="flex-1 rounded-lg border border-line px-2 py-1.5 text-center text-xs font-medium dark:border-night-line"
-          >
+        <div className="mb-5 flex gap-2 md:hidden">
+          <Link to="/" className="flex-1 rounded-lg bg-subtle px-2 py-1.5 text-center text-xs font-medium dark:bg-night-subtle">
             Home
           </Link>
-          <Link
-            to="/dag"
-            className="flex-1 rounded-lg border border-line px-2 py-1.5 text-center text-xs font-medium dark:border-night-line"
-          >
-            DAG
+          <Link to="/dag" className="flex-1 rounded-lg bg-subtle px-2 py-1.5 text-center text-xs font-medium dark:bg-night-subtle">
+            Map
           </Link>
-          <Link
-            to="/whats-new"
-            className="flex-1 rounded-lg border border-line px-2 py-1.5 text-center text-xs font-medium dark:border-night-line"
-          >
+          <Link to="/whats-new" className="flex-1 rounded-lg bg-subtle px-2 py-1.5 text-center text-xs font-medium dark:bg-night-subtle">
             Papers
           </Link>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-5">
           {grouped.map(({ info, items }) => (
             <div key={info.stage}>
-              <div className="mb-1.5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-muted dark:text-slate-400">
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: info.color }}
-                />
-                Stage {info.stage}: {info.shortLabel}
+              <div className="mb-1.5 flex items-center gap-2 text-xs font-semibold text-ink dark:text-slate-200">
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: info.color }} />
+                {info.shortLabel}
               </div>
-              <ul className="space-y-0.5">
+              <ul className="space-y-0.5 pl-4">
                 {items.map((item) => {
                   const userDone = progress.completedModules.includes(item.slug);
                   return (
@@ -194,23 +165,22 @@ export function Layout({ children }: { children: ReactNode }) {
                       <NavLink
                         to={`/algo/${item.slug}`}
                         className={({ isActive }) =>
-                          `flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition ${
+                          `flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-xs transition ${
                             isActive
-                              ? 'bg-accent/10 font-medium text-accent dark:bg-accent-light/15 dark:text-accent-light'
-                              : 'text-zinc-700 hover:bg-subtle dark:text-slate-300 dark:hover:bg-night-subtle'
+                              ? 'bg-blue-50 font-medium text-accent dark:bg-blue-950/50 dark:text-accent-light'
+                              : item.hasInteractiveLab
+                              ? 'text-ink hover:bg-subtle dark:text-slate-200 dark:hover:bg-night-subtle'
+                              : 'text-muted hover:bg-subtle/60 hover:text-ink dark:text-slate-400 dark:hover:bg-night-subtle'
                           }`
                         }
                       >
                         <span className="truncate">{item.shortTitle}</span>
                         <span className="flex shrink-0 items-center gap-1">
-                          {userDone && (
-                            <CheckCircle2 className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-                          )}
-                          {item.hasInteractiveLab ? (
-                            <span className="h-1.5 w-1.5 rounded-full bg-teal-500" title="Interactive lab live" />
-                          ) : (
-                            <span className="h-1.5 w-1.5 rounded-full bg-zinc-300 dark:bg-slate-600" title="Queued" />
-                          )}
+                          {userDone ? (
+                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                          ) : item.hasInteractiveLab ? (
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                          ) : null}
                         </span>
                       </NavLink>
                     </li>
@@ -225,17 +195,17 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Main Content */}
       <main className="flex-1">{children}</main>
 
-      {/* Footer */}
-      <footer className="mt-10 border-t border-line py-5 text-center text-xs text-muted dark:border-night-line dark:text-slate-400">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-6">
-          <span>ML Atlas · Open-source code (MIT) · Original prose &amp; visuals (CC BY-NC-SA 4.0)</span>
+      {/* Quiet Editorial Footer */}
+      <footer className="mt-16 border-t border-line py-6 text-xs text-muted dark:border-night-line dark:text-slate-400">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6">
+          <span>ML Atlas — Open interactive guide to machine learning</span>
           <a
             href="https://github.com/Barbhuiya12/ml-atlas"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium hover:text-accent dark:hover:text-accent-light"
+            className="hover:text-ink dark:hover:text-white"
           >
-            github.com/Barbhuiya12/ml-atlas
+            Source on GitHub
           </a>
         </div>
       </footer>

@@ -3,8 +3,8 @@ import type { AlgoMeta } from '../../types/module';
 export const meta: AlgoMeta = {
   id: 'matrix-calculus-autograd',
   slug: 'matrix-calculus-autograd',
-  title: 'Matrix Calculus, Jacobians, Hessians & Autograd',
-  shortTitle: 'Matrix Calculus & Autograd',
+  title: 'How Models Learn: Gradients & Autograd',
+  shortTitle: 'Gradients & Autograd',
   stage: 0,
   year: 1970,
   lastResearched: '2026-12-21',
@@ -13,7 +13,7 @@ export const meta: AlgoMeta = {
   prerequisites: ['linear-algebra-svd'],
   lineageParentIds: ['linear-algebra-svd'],
   summary:
-    'Multivariate chain rule, numerator/denominator layouts, VJP vs JVP duality, Hessian curvature analysis, and live reverse-mode automatic differentiation graphs.',
+    'See how neural networks trace cause and effect backward (autograd) and how slope and bowl shape guide training.',
   sources: [
     {
       kind: 'book',

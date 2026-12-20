@@ -10,64 +10,72 @@ import { meta } from './meta';
 
 export const lessonTabs = {
   intuition: (
-    <div className="prose-editorial space-y-4 text-zinc-800 dark:text-slate-200">
-      <h2 className="font-serif text-2xl font-semibold text-ink dark:text-slate-50">
-        Every Linear Map Is Just Rotate, Stretch, Rotate
+    <div className="prose-editorial space-y-4">
+      <h2 className="font-serif text-2xl font-semibold text-ink dark:text-white">
+        Think of a matrix as a rubber sheet
       </h2>
       <p>
-        A matrix <SymbolChip symbol="A" tex="\mathbf{A}" label="map" color="indigo" /> is not just a
-        table of numbers—it is a geometric transformation that sends the unit circle into an
-        ellipse. Eigendecomposition asks: <em>which directions only stretch without rotating?</em>
-        That works beautifully for square symmetric matrices, but breaks down for rectangular data
-        matrices, pure rotations, and defective shear matrices.
+        In school, a matrix looks like a boring box of numbers. Visually, it is much friendlier: a
+        matrix <SymbolChip symbol="A" tex="\mathbf{A}" label="matrix" color="sky" /> grabs a flat
+        grid of dots and smoothly <strong>rotates, stretches, tilts, or flips</strong> it.
       </p>
       <p>
-        The <strong>Singular Value Decomposition (SVD)</strong> solves this universally by allowing
-        separate orthonormal input and output bases:
+        Look at the dashed circle on the left. No matter how messy a matrix seems, it always turns
+        that circle into an oval (an <strong>ellipse</strong>).
       </p>
-      <MathTex
-        display
-        tex="\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top"
-      />
+
+      <div className="rounded-xl border border-line bg-subtle/60 p-4 text-sm dark:border-night-line dark:bg-night-subtle/50">
+        <div className="mb-1.5 font-semibold text-ink dark:text-white">Try this on the left</div>
+        <ul className="list-disc space-y-1 pl-5 text-zinc-700 dark:text-slate-300">
+          <li>
+            Click <strong>Play 3 steps</strong> to see the move broken into slow motion.
+          </li>
+          <li>
+            Drag the blue dot <strong>a₁</strong> and orange dot <strong>a₂</strong> right on top
+            of each other—watch the ellipse squash flat into a single line!
+          </li>
+          <li>
+            Click <strong>Flip Mirror</strong> to see what a negative area factor means.
+          </li>
+        </ul>
+      </div>
+
+      <h3 className="pt-2 font-serif text-xl font-semibold text-ink dark:text-white">
+        The big secret of SVD: just three simple moves
+      </h3>
       <p>
-        Click <strong>Play</strong> in the sandbox on the left to watch any{' '}
-        <MathTex tex="2 \times 2" /> matrix act in three elementary steps:
+        <strong>Singular Value Decomposition (SVD)</strong> says <em>every</em> matrix—square,
+        tall, wide, even squashed—is just three tiny steps in a row:
       </p>
-      <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed font-sans">
+      <MathTex display tex="\mathbf{A} = \mathbf{U}\,\boldsymbol{\Sigma}\,\mathbf{V}^\top" />
+      <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed">
         <li>
-          <SymbolChip symbol="Vt" tex="\mathbf{V}^\top" label="input rotation" color="rose" />{' '}
-          aligns the right singular vectors with the standard coordinate axes (preserving lengths
-          and angles).
+          <SymbolChip symbol="Vt" tex="\mathbf{V}^\top" label="first turn" color="rose" /> — Spin
+          the circle so its natural stretch directions line up neatly with the x and y axes.
         </li>
         <li>
-          <SymbolChip symbol="Sigma" tex="\boldsymbol{\Sigma}" label="stretch" color="amber" />{' '}
-          scales each axis independently by nonnegative singular values{' '}
-          <MathTex tex="\sigma_1 \ge \sigma_2 \ge 0" />. If <MathTex tex="\sigma_2 = 0" />, the
-          plane collapses onto a line—rank drops to 1.
+          <SymbolChip symbol="Sigma" tex="\boldsymbol{\Sigma}" label="stretch" color="amber" /> —
+          Stretch horizontally and vertically by two simple numbers (called <strong>singular
+          values</strong>, σ₁ and σ₂).
         </li>
         <li>
-          <SymbolChip symbol="U" tex="\mathbf{U}" label="output rotation" color="teal" /> rotates
-          (or reflects) the stretched ellipse into its final orientation in the output space.
+          <SymbolChip symbol="U" tex="\mathbf{U}" label="final turn" color="teal" /> — Spin (or
+          mirror-flip) the finished oval into its final position.
         </li>
       </ol>
-      <h3 className="font-serif text-xl font-semibold text-ink dark:text-slate-50">
-        Why Orthonormality Matters Numerically
+
+      <h3 className="pt-2 font-serif text-xl font-semibold text-ink dark:text-white">
+        Why do the other two tabs matter?
       </h3>
       <p>
-        Working in an orthonormal basis turns projections into cheap dot products, preserves
-        Euclidean norms, and guarantees unit condition number (<MathTex tex="\kappa(\mathbf{Q})=1" />
-        ). Try the <strong>Gram-Schmidt</strong> tab in the sandbox to see how subtracting the
-        projection of <MathTex tex="\mathbf{v}_2" /> onto <MathTex tex="\mathbf{q}_1" /> isolates
-        the purely perpendicular residual <MathTex tex="\mathbf{r}_2" />.
+        In <strong>2. Right Angles</strong>, you see how to fix two tilted arrows so they stand at
+        a crisp 90° angle with length 1 (Gram-Schmidt). Perpendicular unit arrows make math way
+        easier and prevent rounding errors.
       </p>
-      <h3 className="font-serif text-xl font-semibold text-ink dark:text-slate-50">
-        Why Low-Rank Approximation Works
-      </h3>
       <p>
-        In the <strong>Rank-k (Eckart-Young)</strong> lab, notice how keeping only the largest{' '}
-        <MathTex tex="k" /> singular values retains almost all Frobenius energy for structured
-        matrices. That single theorem powers PCA, semantic compression, spectral diagnostics, and
-        modern low-rank fine-tuning (LoRA).
+        In <strong>3. Compress Matrix</strong>, slide down from 4 layers to 2. You&apos;ll see you
+        can throw away half the layers and still keep almost the entire picture—the exact trick
+        behind image compression, PCA, and fast AI fine-tuning (LoRA).
       </p>
     </div>
   ),
@@ -75,173 +83,110 @@ export const lessonTabs = {
   math: (
     <div className="space-y-5">
       <div>
-        <h2 className="font-serif text-2xl font-semibold text-ink dark:text-slate-50">
-          Definitions, Theorems &amp; Complexity
+        <h2 className="font-serif text-2xl font-semibold text-ink dark:text-white">
+          The formulas, unpacked gently
         </h2>
         <p className="mt-1 text-sm text-muted dark:text-slate-400">
-          Hover any symbol chip to highlight the corresponding object in the sandbox.
+          Hover over any colored symbol chip to light up the matching piece on the diagram.
         </p>
       </div>
 
-      <section className="space-y-2 text-sm leading-relaxed text-zinc-700 dark:text-slate-300">
-        <h3 className="font-semibold text-ink dark:text-slate-100">
-          1. Orthogonal Projection &amp; Modified Gram-Schmidt
-        </h3>
+      <section className="space-y-2.5 text-sm leading-relaxed text-zinc-700 dark:text-slate-300">
+        <h3 className="font-semibold text-ink dark:text-white">1. Dropping a shadow (Projection)</h3>
         <p>
-          The orthogonal projection of <MathTex tex="\mathbf{x} \in \mathbb{R}^d" /> onto the span
-          of a nonzero vector <MathTex tex="\mathbf{b}" /> minimizes{' '}
-          <MathTex tex="\|\mathbf{x} - \alpha \mathbf{b}\|_2" />:
+          To find how much of arrow <MathTex tex="\mathbf{x}" /> points along arrow{' '}
+          <MathTex tex="\mathbf{b}" />, take their dot product, divide by{' '}
+          <MathTex tex="\mathbf{b}" />&apos;s squared length, and scale <MathTex tex="\mathbf{b}" />:
         </p>
         <MathTex display tex="\mathrm{proj}_{\mathbf{b}}(\mathbf{x}) = \frac{\mathbf{b}^\top \mathbf{x}}{\mathbf{b}^\top \mathbf{b}}\,\mathbf{b}" />
         <p>
-          Given linearly independent columns <MathTex tex="\mathbf{a}_1, \dots, \mathbf{a}_n \in \mathbb{R}^m" />,
-          Modified Gram-Schmidt (MGS) initializes <MathTex tex="\mathbf{v}_j \leftarrow \mathbf{a}_j" />{' '}
-          and iteratively strips components along previously normalized vectors:
+          <strong>Gram-Schmidt</strong> uses this shadow trick over and over: subtract each
+          earlier arrow&apos;s shadow, then shrink what&apos;s left to length 1. What remains is
+          guaranteed to be at 90° to everything before it:
         </p>
-        <MathTex display tex="r_{ij} = \mathbf{q}_i^\top \mathbf{v}_j, \quad \mathbf{v}_j \leftarrow \mathbf{v}_j - r_{ij}\mathbf{q}_i \quad (i < j), \qquad r_{jj} = \|\mathbf{v}_j\|_2, \quad \mathbf{q}_j = \frac{\mathbf{v}_j}{r_{jj}}" />
+        <MathTex display tex="r_{ij} = \mathbf{q}_i^\top \mathbf{v}_j, \quad \mathbf{v}_j \leftarrow \mathbf{v}_j - r_{ij}\mathbf{q}_i, \qquad \mathbf{q}_j = \frac{\mathbf{v}_j}{\|\mathbf{v}_j\|_2}" />
       </section>
 
-      <section className="space-y-2 text-sm leading-relaxed text-zinc-700 dark:text-slate-300">
-        <h3 className="font-semibold text-ink dark:text-slate-100">
-          2. Singular Value Decomposition &amp; Spectral Properties
-        </h3>
+      <section className="space-y-2.5 text-sm leading-relaxed text-zinc-700 dark:text-slate-300">
+        <h3 className="font-semibold text-ink dark:text-white">2. Reading the SVD formula</h3>
         <p>
-          Every real matrix <SymbolChip symbol="A" tex="\mathbf{A} \in \mathbb{R}^{m \times n}" color="indigo" />{' '}
-          admits a factorization into orthogonal <SymbolChip symbol="U" tex="\mathbf{U} \in \mathbb{R}^{m \times m}" color="teal" />,
-          diagonal <SymbolChip symbol="Sigma" tex="\boldsymbol{\Sigma} \in \mathbb{R}^{m \times n}" color="amber" />,
-          and orthogonal <SymbolChip symbol="Vt" tex="\mathbf{V}^\top \in \mathbb{R}^{n \times n}" color="rose" />:
+          Any matrix <SymbolChip symbol="A" tex="\mathbf{A}" color="sky" /> splits into a final
+          turn <SymbolChip symbol="U" tex="\mathbf{U}" color="teal" />, a diagonal list of stretch
+          amounts <SymbolChip symbol="Sigma" tex="\boldsymbol{\Sigma}" color="amber" />, and a
+          first turn <SymbolChip symbol="Vt" tex="\mathbf{V}^\top" color="rose" />:
         </p>
         <MathTex display tex="\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top = \sum_{i=1}^{r} \sigma_i\,\mathbf{u}_i \mathbf{v}_i^\top, \qquad \sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0" />
+        <p>Three handy numbers come free from those stretch values:</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <strong>Spectral norm:</strong> <MathTex tex="\|\mathbf{A}\|_2 = \sigma_1" />
+            <strong>Biggest stretch:</strong> <MathTex tex="\|\mathbf{A}\|_2 = \sigma_1" />
           </li>
           <li>
-            <strong>Frobenius norm:</strong>{' '}
-            <MathTex tex="\|\mathbf{A}\|_F = \sqrt{\sum_{i=1}^r \sigma_i^2}" />
+            <strong>Area / volume factor:</strong>{' '}
+            <MathTex tex="|\det(\mathbf{A})| = \sigma_1 \sigma_2 \cdots \sigma_n" />
           </li>
           <li>
-            <strong>Determinant (square):</strong>{' '}
-            <MathTex tex="|\det(\mathbf{A})| = \prod_{i=1}^n \sigma_i" />
-          </li>
-          <li>
-            <strong>Condition number:</strong>{' '}
-            <MathTex tex="\kappa(\mathbf{A}) = \sigma_1 / \sigma_r" /> (measures sensitivity of{' '}
-            <MathTex tex="\mathbf{A}\mathbf{x}=\mathbf{b}" /> to perturbations)
+            <strong>How squashed it is (condition number):</strong>{' '}
+            <MathTex tex="\kappa(\mathbf{A}) = \sigma_1 / \sigma_r" /> (big numbers mean
+            unstable equations!)
           </li>
         </ul>
       </section>
 
-      <div className="overflow-x-auto rounded-xl border border-line dark:border-night-line">
-        <table className="w-full text-left text-xs">
-          <thead className="bg-subtle/70 text-muted dark:bg-night-subtle dark:text-slate-300">
-            <tr>
-              <th className="px-3 py-2 font-semibold">Algorithm</th>
-              <th className="px-3 py-2 font-semibold">Time Complexity</th>
-              <th className="px-3 py-2 font-semibold">Memory</th>
-              <th className="px-3 py-2 font-semibold">Key Note</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line dark:divide-night-line">
-            <tr>
-              <td className="px-3 py-2 font-medium">Modified Gram-Schmidt</td>
-              <td className="px-3 py-2 font-mono">O(mn²)</td>
-              <td className="px-3 py-2 font-mono">O(mn + n²)</td>
-              <td className="px-3 py-2">More stable than Classical GS</td>
-            </tr>
-            <tr>
-              <td className="px-3 py-2 font-medium">Full SVD</td>
-              <td className="px-3 py-2 font-mono">O(min(mn², m²n))</td>
-              <td className="px-3 py-2 font-mono">O(m² + n²)</td>
-              <td className="px-3 py-2">Always exists for any matrix</td>
-            </tr>
-            <tr>
-              <td className="px-3 py-2 font-medium">Power Iteration</td>
-              <td className="px-3 py-2 font-mono">O(k·mn)</td>
-              <td className="px-3 py-2 font-mono">O(m + n)</td>
-              <td className="px-3 py-2">Rate depends on |λ₂ / λ₁|</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      {/* Collapsible Proofs */}
       <div className="space-y-3">
+        <h3 className="text-sm font-semibold text-ink dark:text-white">
+          Optional Proofs (click to open)
+        </h3>
         <ProofCard
           id="la-proof-1"
-          title="Proof 1: SVD Connects to Eigendecomposition of AᵀA"
-          subtitle="Why singular values are always real and nonnegative"
-          defaultOpen
+          title="Why stretch numbers are never negative"
+          subtitle="Connecting SVD to AᵀA"
         >
           <p>
-            Form the Gram matrix <MathTex tex="\mathbf{A}^\top \mathbf{A} \in \mathbb{R}^{n \times n}" />.
-            It is symmetric (<MathTex tex="(\mathbf{A}^\top \mathbf{A})^\top = \mathbf{A}^\top \mathbf{A}" />)
-            and positive semidefinite because for every <MathTex tex="\mathbf{x} \in \mathbb{R}^n" />:
+            Multiply <MathTex tex="\mathbf{A}^\top \mathbf{A}" />. For any vector{' '}
+            <MathTex tex="\mathbf{x}" />, the number{' '}
+            <MathTex tex="\mathbf{x}^\top (\mathbf{A}^\top \mathbf{A})\mathbf{x} = \|\mathbf{A}\mathbf{x}\|_2^2" />{' '}
+            is a squared length, so it can never be negative. That guarantees its eigenvalues{' '}
+            <MathTex tex="\lambda_i \ge 0" />, and we simply set{' '}
+            <MathTex tex="\sigma_i = \sqrt{\lambda_i} \ge 0" />.
           </p>
-          <MathTex display tex="\mathbf{x}^\top (\mathbf{A}^\top \mathbf{A})\mathbf{x} = \|\mathbf{A}\mathbf{x}\|_2^2 \ge 0." />
-          <p>
-            By the Spectral Theorem, there exists an orthonormal eigenbasis{' '}
-            <MathTex tex="\mathbf{V}" /> with eigenvalues <MathTex tex="\lambda_i \ge 0" />. Define{' '}
-            <MathTex tex="\sigma_i = \sqrt{\lambda_i}" /> and, for <MathTex tex="\sigma_i > 0" />,{' '}
-            <MathTex tex="\mathbf{u}_i = \frac{1}{\sigma_i}\mathbf{A}\mathbf{v}_i" />. Then:
+          <p className="mt-2">
+            Defining <MathTex tex="\mathbf{u}_i = \frac{1}{\sigma_i}\mathbf{A}\mathbf{v}_i" />{' '}
+            automatically produces unit arrows at right angles to each other:
           </p>
-          <MathTex display tex="\mathbf{u}_i^\top \mathbf{u}_j = \frac{1}{\sigma_i \sigma_j}\mathbf{v}_i^\top (\mathbf{A}^\top \mathbf{A})\mathbf{v}_j = \frac{\lambda_j}{\sigma_i \sigma_j}\mathbf{v}_i^\top \mathbf{v}_j = \delta_{ij}." />
-          <p>
-            Extending <MathTex tex="\{\mathbf{u}_i\}_{i=1}^r" /> to an orthonormal basis of{' '}
-            <MathTex tex="\mathbb{R}^m" /> yields <MathTex tex="\mathbf{A}\mathbf{V} = \mathbf{U}\boldsymbol{\Sigma}" />,
-            hence <MathTex tex="\mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top" />.
-          </p>
+          <MathTex display tex="\mathbf{u}_i^\top \mathbf{u}_j = \frac{\lambda_j}{\sigma_i \sigma_j}\mathbf{v}_i^\top \mathbf{v}_j = \delta_{ij}." />
         </ProofCard>
 
         <ProofCard
           id="la-proof-2"
-          title="Proof 2: Orthogonal Projection Residual Is Perpendicular"
-          subtitle="Deriving the projection scalar α*"
+          title="Why keeping the biggest layers gives the best compression"
+          subtitle="The Eckart-Young-Mirsky error rule"
         >
           <p>
-            Minimize <MathTex tex="g(\alpha) = \|\mathbf{x} - \alpha \mathbf{b}\|_2^2 = \mathbf{x}^\top \mathbf{x} - 2\alpha\,\mathbf{b}^\top \mathbf{x} + \alpha^2\,\mathbf{b}^\top \mathbf{b}" />.
-            Setting <MathTex tex="g'(\alpha) = 0" /> gives:
+            Rotations do not change distances or total grid energy. So the leftover error between
+            the original grid <MathTex tex="\mathbf{A}" /> and the compressed grid{' '}
+            <MathTex tex="\mathbf{A}_k" /> is literally just the size of the layers we threw away:
           </p>
-          <MathTex display tex="-2\mathbf{b}^\top \mathbf{x} + 2\alpha^* \mathbf{b}^\top \mathbf{b} = 0 \implies \alpha^* = \frac{\mathbf{b}^\top \mathbf{x}}{\mathbf{b}^\top \mathbf{b}}." />
-          <p>
-            Checking the inner product with the residual <MathTex tex="\mathbf{r} = \mathbf{x} - \alpha^*\mathbf{b}" />:
-          </p>
-          <MathTex display tex="\mathbf{b}^\top \mathbf{r} = \mathbf{b}^\top \mathbf{x} - \frac{\mathbf{b}^\top \mathbf{x}}{\mathbf{b}^\top \mathbf{b}}(\mathbf{b}^\top \mathbf{b}) = 0." />
-        </ProofCard>
-
-        <ProofCard
-          id="la-proof-3"
-          title="Proof 3: Eckart-Young-Mirsky Frobenius Error Formula"
-          subtitle="Orthogonal invariance turns matrix norm into tail singular values"
-        >
-          <p>
-            Because orthogonal matrices preserve the Frobenius norm (<MathTex tex="\|\mathbf{U}\mathbf{M}\mathbf{V}^\top\|_F = \|\mathbf{M}\|_F" />),
-            for <MathTex tex="\mathbf{A}_k = \mathbf{U}\boldsymbol{\Sigma}_k\mathbf{V}^\top" />:
-          </p>
-          <MathTex display tex="\|\mathbf{A} - \mathbf{A}_k\|_F = \|\mathbf{U}(\boldsymbol{\Sigma} - \boldsymbol{\Sigma}_k)\mathbf{V}^\top\|_F = \|\boldsymbol{\Sigma} - \boldsymbol{\Sigma}_k\|_F = \sqrt{\sum_{i=k+1}^r \sigma_i^2}." />
-          <p>
-            You can verify this exact equality numerically for every <MathTex tex="k \in \{1,2,3,4\}" />{' '}
-            inside the <strong>Rank-k (Eckart-Young)</strong> tab of the sandbox.
-          </p>
+          <MathTex display tex="\|\mathbf{A} - \mathbf{A}_k\|_F = \|\boldsymbol{\Sigma} - \boldsymbol{\Sigma}_k\|_F = \sqrt{\sum_{i=k+1}^r \sigma_i^2}." />
         </ProofCard>
       </div>
 
-      {/* Checkpoints */}
       <div className="space-y-3 pt-2">
         <CheckpointCard
           index={1}
           prompt={
             <span>
-              Why does the determinant of a pure reflection matrix equal <MathTex tex="-1" />, yet
-              both of its singular values equal <MathTex tex="+1" />?
+              In the left lab, click <strong>Flip Mirror</strong>. Why is the area factor negative (
+              <MathTex tex="\text{det} < 0" />), even though both stretch values σ₁ and σ₂ are
+              positive?
             </span>
           }
           solution={
             <span>
-              Singular values measure nonnegative axis stretch lengths, so reflections flip sign
-              inside the orthogonal matrices <MathTex tex="\mathbf{U}" /> or{' '}
-              <MathTex tex="\mathbf{V}" /> (<MathTex tex="\det(\mathbf{U})\det(\mathbf{V}) = -1" />).
-              Thus <MathTex tex="|\det(\mathbf{A})| = \sigma_1 \sigma_2 = 1" />.
+              Stretch lengths are always positive. The mirror flip is tucked inside the turning
+              matrices <MathTex tex="\mathbf{U}" /> or <MathTex tex="\mathbf{V}" />, which makes
+              the signed area negative while leaving the actual size{' '}
+              <MathTex tex="|\det(\mathbf{A})| = \sigma_1 \sigma_2" /> positive.
             </span>
           }
         />
@@ -249,16 +194,15 @@ export const lessonTabs = {
           index={2}
           prompt={
             <span>
-              If <MathTex tex="\mathbf{A} \in \mathbb{R}^{5 \times 3}" /> has singular values{' '}
-              <MathTex tex="[10, 2, 0.01]" />, what is its condition number and best rank-2
-              Frobenius approximation error?
+              Suppose a grid&apos;s stretch values are <MathTex tex="[10,\; 2,\; 0.05]" />. What
+              happens if we drop the 3rd layer?
             </span>
           }
           solution={
             <span>
-              <MathTex tex="\kappa(\mathbf{A}) = \sigma_1 / \sigma_3 = 10 / 0.01 = 1000" />. The best
-              rank-2 Frobenius error is <MathTex tex="\sqrt{\sigma_3^2} = 0.01" /> (nearly lossless
-              compression!).
+              You lose almost nothing! The error is only{' '}
+              <MathTex tex="\sqrt{0.05^2} = 0.05" />, which is tiny compared to the first two
+              layers (<MathTex tex="10" /> and <MathTex tex="2" />).
             </span>
           }
         />
@@ -266,16 +210,14 @@ export const lessonTabs = {
           index={3}
           prompt={
             <span>
-              Why does Modified Gram-Schmidt produce better numerical orthogonality than Classical
-              Gram-Schmidt when columns are nearly collinear?
+              What does <MathTex tex="\mathbf{q}_1 \cdot \mathbf{q}_2 = 0" /> tell you visually in
+              the <strong>2. Right Angles</strong> tab?
             </span>
           }
           solution={
             <span>
-              Classical GS computes all dot products <MathTex tex="\mathbf{q}_i^\top \mathbf{a}_j" />{' '}
-              against the un-updated original vector, so rounding error in earlier projections
-              persists. MGS immediately updates <MathTex tex="\mathbf{v}_j \leftarrow \mathbf{v}_j - r_{ij}\mathbf{q}_i" />{' '}
-              after each step, preventing earlier rounding components from accumulating.
+              It means the two arrows meet at an exact 90° angle (they have zero shadow on each
+              other).
             </span>
           }
         />
@@ -285,69 +227,61 @@ export const lessonTabs = {
 
   lineage: (
     <div className="space-y-4 text-sm leading-relaxed text-zinc-700 dark:text-slate-300">
-      <h2 className="font-serif text-2xl font-semibold text-ink dark:text-slate-50">
-        Conceptual Lineage &amp; Downstream ML Impact
+      <h2 className="font-serif text-2xl font-semibold text-ink dark:text-white">
+        Where you&apos;ll actually see this in AI
       </h2>
       <p>
-        SVD and orthogonal decompositions sit at the root of nearly every branch of ML Atlas:
+        Matrices, right angles, and SVD show up everywhere behind the scenes in modern machine
+        learning:
       </p>
       <div className="space-y-2.5">
         {[
           {
             slug: 'matrix-calculus-autograd',
-            name: 'Matrix Calculus & Autograd',
-            delta: 'Uses inner products, transposes, and spectral norms to define Jacobians, Hessians, and curvature.',
+            name: 'Lesson 2: Gradients & Autograd',
+            desc: 'Next step — uses these exact vector and matrix ideas to measure slopes and train neural networks.',
           },
           {
             slug: 'bias-variance-ols',
-            name: 'OLS Projection Geometry',
-            delta: 'Least-squares solution w* = V Σ⁺ Uᵀ y projects targets orthogonally onto the column space of X.',
+            name: 'Linear Regression (Best-Fit Line)',
+            desc: 'Fitting a straight line to noisy data is literally dropping a shadow (projection) onto the data grid.',
           },
           {
             slug: 'pca-kmeans-gmm-em',
-            name: 'PCA & Dimensionality Reduction',
-            delta: 'Principal components are the right singular vectors V of the centered data matrix.',
+            name: 'PCA (Simplifying Big Tables)',
+            desc: 'Finds the main stretch directions of a dataset so you can plot 100 columns on a flat 2D screen.',
           },
           {
             slug: 'lora-sparse-moe',
-            name: 'LoRA (Low-Rank Adaptation)',
-            delta: 'Directly exploits low intrinsic rank ΔW = BA ∈ ℝ^{d×d} inspired by Eckart-Young truncation.',
+            name: 'LoRA (Fast LLM Fine-Tuning)',
+            desc: 'Updates huge language models cheaply by learning just a few top layers instead of the whole matrix.',
           },
         ].map((item) => (
           <Link
             key={item.slug}
             to={`/algo/${item.slug}`}
-            className="flex items-start justify-between gap-3 rounded-xl border border-line bg-subtle/35 p-3.5 transition hover:border-accent/50 dark:border-night-line dark:bg-night-subtle/40"
+            className="flex items-start justify-between gap-3 rounded-xl border border-line bg-subtle/40 p-3.5 transition hover:border-accent/50 dark:border-night-line dark:bg-night-subtle/40"
           >
             <div>
-              <div className="font-semibold text-ink dark:text-slate-100">{item.name}</div>
-              <div className="mt-0.5 text-xs text-muted dark:text-slate-400">{item.delta}</div>
+              <div className="font-semibold text-ink dark:text-white">{item.name}</div>
+              <div className="mt-0.5 text-xs text-muted dark:text-slate-400">{item.desc}</div>
             </div>
             <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-accent dark:text-accent-light" />
           </Link>
         ))}
       </div>
 
-      <h3 className="pt-2 font-semibold text-ink dark:text-slate-100">
-        Common Pitfalls &amp; Numerical Trade-offs
-      </h3>
+      <h3 className="pt-2 font-semibold text-ink dark:text-white">Watch out for these traps</h3>
       <ul className="list-disc space-y-1.5 pl-5">
         <li>
-          <strong>Squaring the condition number:</strong> Computing SVD or OLS via normal equations{' '}
-          <MathTex tex="\mathbf{A}^\top \mathbf{A}" /> squares the condition number from{' '}
-          <MathTex tex="\kappa" /> to <MathTex tex="\kappa^2" />. Production libraries (LAPACK,
-          PyTorch <code>torch.linalg.svd</code>) use Householder bidiagonalization instead.
+          <strong>Squashed matrices blow up tiny errors:</strong> If you drag <strong>a₁</strong>{' '}
+          and <strong>a₂</strong> nearly together, the stretch ratio shoots way up. Trying to
+          &quot;undo&quot; (invert) a nearly flat matrix amplifies tiny noise into huge nonsense.
         </li>
         <li>
-          <strong>Sign ambiguity:</strong> Negating both <MathTex tex="\mathbf{u}_i" /> and{' '}
-          <MathTex tex="\mathbf{v}_i" /> leaves <MathTex tex="\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top" />{' '}
-          unchanged, so eigenvectors and singular vectors are only unique up to sign (or rotation
-          within degenerate subspaces).
-        </li>
-        <li>
-          <strong>Ill-conditioned inverses:</strong> Never invert a near-singular matrix explicitly;
-          use truncated SVD / Moore-Penrose pseudoinverse or ridge regularization{' '}
-          <MathTex tex="\mathbf{A}^\top \mathbf{A} + \lambda \mathbf{I}" />.
+          <strong>Order of signs doesn&apos;t matter:</strong> Flipping both <MathTex tex="\mathbf{u}_i" />{' '}
+          and <MathTex tex="\mathbf{v}_i" /> gives the exact same matrix back, so different Python
+          libraries may pick opposite arrow signs—that&apos;s totally normal!
         </li>
       </ul>
     </div>
@@ -356,17 +290,17 @@ export const lessonTabs = {
   code: (
     <div className="space-y-5">
       <div>
-        <h2 className="font-serif text-2xl font-semibold text-ink dark:text-slate-50">
-          Reference PyTorch Implementation
+        <h2 className="font-serif text-2xl font-semibold text-ink dark:text-white">
+          Clean Python code &amp; free reading
         </h2>
         <p className="mt-1 text-sm text-muted dark:text-slate-400">
-          Highlighted lines map directly to Equations (1)–(4) from the Math &amp; Proofs tab.
+          Every key line in this PyTorch example matches the formulas in Step-by-Step Math.
         </p>
       </div>
-      <CodeBlock code={codePy} filename="src/modules/linear-algebra-svd/code.py" />
+      <CodeBlock code={codePy} filename="linear_algebra_svd.py" />
       <div>
-        <h3 className="mb-2.5 font-serif text-xl font-semibold text-ink dark:text-slate-50">
-          Verified Sources
+        <h3 className="mb-2.5 font-serif text-xl font-semibold text-ink dark:text-white">
+          Great free books to go deeper
         </h3>
         <SourceList sources={meta.sources} />
       </div>
