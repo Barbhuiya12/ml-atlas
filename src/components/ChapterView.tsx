@@ -13,6 +13,7 @@ import { ProofCard } from './ProofCard';
 import { PythonExercise } from './PythonExercise';
 import { SourceList } from './SourceList';
 import { TheoryDeepDive } from './TheoryDeepDive';
+import { TheoryMasterclass } from './TheoryMasterclass';
 import { VisualTermSection } from './VisualTermCard';
 import { WorkedExample } from './WorkedExample';
 
@@ -202,6 +203,8 @@ export function ChapterView({ entry, spec }: { entry: CatalogEntry; spec: Chapte
           {guide && <TheoryDeepDive pieces={guide.theoryWhy} />}
 
           <FormulaDecoder rows={spec.formulaRows} />
+
+          <TheoryMasterclass stage={entry.stage} slug={spec.slug} />
 
           <WorkedExample
             title={spec.workedExample.title}

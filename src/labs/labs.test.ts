@@ -1,8 +1,16 @@
+import katex from 'katex';
 import { describe, expect, it } from 'vitest';
 import roadmap from '../data/roadmap.json';
 import { LESSON_COURSE_NOTES, OPEN_COURSE_MAP, OPEN_COURSES } from '../data/openCourses';
 import { PYTHON_EXERCISES } from '../data/pythonExercises';
 import { CHAPTER_VISUAL_GUIDES } from '../data/visualGlossary';
+import { STAGE0_THEORY } from '../data/theory/stage0';
+import { STAGE1_THEORY } from '../data/theory/stage1';
+import { STAGE2_THEORY } from '../data/theory/stage2';
+import { STAGE3_THEORY } from '../data/theory/stage3';
+import { STAGE4_THEORY } from '../data/theory/stage4';
+import { STAGE5_THEORY } from '../data/theory/stage5';
+import { STAGE6_THEORY } from '../data/theory/stage6';
 import { STAGE_CHAPTER_SLUGS } from '../data/chapters';
 import { STAGE1_CHAPTERS } from '../data/chapters/stage1';
 import { STAGE2_CHAPTERS } from '../data/chapters/stage2';
@@ -134,6 +142,48 @@ describe('full 39-chapter curriculum integrity & lab math', () => {
       expect(notes.length).toBeGreaterThanOrEqual(2);
       for (const note of notes) {
         expect(OPEN_COURSE_MAP[note.courseId], `Unknown courseId ${note.courseId}`).toBeDefined();
+      }
+    }
+  });
+
+  it('provides complete self-contained theory manuals with valid KaTeX for all 39 lessons', () => {
+    const ALL_THEORY = {
+      ...STAGE0_THEORY,
+      ...STAGE1_THEORY,
+      ...STAGE2_THEORY,
+      ...STAGE3_THEORY,
+      ...STAGE4_THEORY,
+      ...STAGE5_THEORY,
+      ...STAGE6_THEORY,
+    };
+    expect(Object.keys(ALL_THEORY).length).toBe(39);
+
+    for (const item of roadmap) {
+      const th = ALL_THEORY[item.slug];
+      expect(th, `Missing theory manual for ${item.slug}`).toBeDefined();
+      expect(th.assumptions.length).toBeGreaterThanOrEqual(2);
+      expect(th.coreSections.length).toBeGreaterThanOrEqual(2);
+      expect(th.fullDerivation.steps.length).toBeGreaterThanOrEqual(4);
+      expect(th.algorithmSteps.steps.length).toBeGreaterThanOrEqual(4);
+      expect(th.complexityAndGuarantees.length).toBeGreaterThanOrEqual(3);
+      expect(th.hyperparameters.length).toBeGreaterThanOrEqual(2);
+      expect(th.edgeCases.length).toBeGreaterThanOrEqual(2);
+      expect(th.misconceptions.length).toBeGreaterThanOrEqual(2);
+
+      for (const sec of th.coreSections) {
+        for (const eq of sec.equations ?? []) {
+          expect(() =>
+            katex.renderToString(eq.tex, { displayMode: true, throwOnError: true })
+          ).not.toThrow();
+        }
+      }
+      for (const step of th.fullDerivation.steps) {
+        const tex = step.tex;
+        if (tex) {
+          expect(() =>
+            katex.renderToString(tex, { displayMode: true, throwOnError: true })
+          ).not.toThrow();
+        }
       }
     }
   });

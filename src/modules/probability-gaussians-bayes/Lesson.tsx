@@ -11,6 +11,7 @@ import { ProofCard } from '../../components/ProofCard';
 import { PythonExercise } from '../../components/PythonExercise';
 import { SourceList } from '../../components/SourceList';
 import { TheoryDeepDive } from '../../components/TheoryDeepDive';
+import { TheoryMasterclass } from '../../components/TheoryMasterclass';
 import { VisualTermSection } from '../../components/VisualTermCard';
 import { WorkedExample } from '../../components/WorkedExample';
 import codePy from './code.py?raw';
@@ -151,6 +152,8 @@ export const lessonTabs = {
           { symbol: '\\rho', meaning: 'How tightly two numbers move together (−1 to +1)', example: '0.65' },
         ]}
       />
+
+      <TheoryMasterclass stage={0} slug="probability-gaussians-bayes" />
 
       <WorkedExample
         title="Worked Example 1: Counting real people (1,000-person test)"

@@ -34,7 +34,7 @@ export function MathFlowStrip({
                   )}
                 </div>
                 {s.formula && (
-                  <div className="my-1 overflow-x-auto text-xs text-ink dark:text-slate-100">
+                  <div className="my-1 overflow-x-auto overflow-y-hidden py-0.5 text-xs text-ink dark:text-slate-100">
                     <MathTex tex={s.formula} />
                   </div>
                 )}

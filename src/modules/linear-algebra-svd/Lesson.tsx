@@ -11,6 +11,7 @@ import { ProofCard } from '../../components/ProofCard';
 import { PythonExercise } from '../../components/PythonExercise';
 import { SourceList } from '../../components/SourceList';
 import { TheoryDeepDive } from '../../components/TheoryDeepDive';
+import { TheoryMasterclass } from '../../components/TheoryMasterclass';
 import { VisualTermSection } from '../../components/VisualTermCard';
 import { WorkedExample } from '../../components/WorkedExample';
 import codePy from './code.py?raw';
@@ -225,6 +226,8 @@ export const lessonTabs = {
           },
         ]}
       />
+
+      <TheoryMasterclass stage={0} slug="linear-algebra-svd" />
 
       <WorkedExample
         title="Worked Example 1: Moving a real point & checking area"

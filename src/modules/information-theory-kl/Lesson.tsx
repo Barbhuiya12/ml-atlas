@@ -11,6 +11,7 @@ import { ProofCard } from '../../components/ProofCard';
 import { PythonExercise } from '../../components/PythonExercise';
 import { SourceList } from '../../components/SourceList';
 import { TheoryDeepDive } from '../../components/TheoryDeepDive';
+import { TheoryMasterclass } from '../../components/TheoryMasterclass';
 import { VisualTermSection } from '../../components/VisualTermCard';
 import { WorkedExample } from '../../components/WorkedExample';
 import codePy from './code.py?raw';
@@ -163,6 +164,8 @@ export const lessonTabs = {
           { symbol: 'D_{\\mathrm{KL}}(p \\Vert q)', meaning: 'Extra wasted bits because q ≠ p', example: '≥ 0 (0 iff q = p)' },
         ]}
       />
+
+      <TheoryMasterclass stage={0} slug="information-theory-kl" />
 
       <WorkedExample
         title="Worked Example 1: Weather entropy in bits by hand"
