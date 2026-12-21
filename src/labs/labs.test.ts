@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import roadmap from '../data/roadmap.json';
+import { PYTHON_EXERCISES } from '../data/pythonExercises';
 import { STAGE_CHAPTER_SLUGS } from '../data/chapters';
 import { STAGE1_CHAPTERS } from '../data/chapters/stage1';
 import { STAGE2_CHAPTERS } from '../data/chapters/stage2';
@@ -96,5 +97,17 @@ describe('full 39-chapter curriculum integrity & lab math', () => {
       0
     );
     expect(sum).toBeCloseTo(1, 9);
+  });
+
+  it('provides a Python coding exercise with 3 tests for every single one of the 39 lessons', () => {
+    expect(Object.keys(PYTHON_EXERCISES).length).toBe(39);
+    for (const item of roadmap) {
+      const ex = PYTHON_EXERCISES[item.slug];
+      expect(ex, `Missing Python exercise for ${item.slug}`).toBeDefined();
+      expect(ex.starterCode.length).toBeGreaterThan(20);
+      expect(ex.solutionCode.length).toBeGreaterThan(20);
+      expect(ex.hint.length).toBeGreaterThan(10);
+      expect(ex.tests.length).toBe(3);
+    }
   });
 });

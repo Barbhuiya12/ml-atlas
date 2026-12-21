@@ -8,6 +8,7 @@ import { MathFlowStrip } from './MathFlowStrip';
 import { MathTex } from './MathTex';
 import { ModuleShell } from './ModuleShell';
 import { ProofCard } from './ProofCard';
+import { PythonExercise } from './PythonExercise';
 import { SourceList } from './SourceList';
 import { WorkedExample } from './WorkedExample';
 
@@ -256,12 +257,13 @@ export function ChapterView({ entry, spec }: { entry: CatalogEntry; spec: Chapte
       }
       codeTab={
         <div className="space-y-5">
+          <PythonExercise slug={spec.slug} />
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-ink dark:text-white">
-              Clean Python code &amp; free reading
+            <h2 className="font-serif text-xl font-semibold text-ink dark:text-white">
+              Reference PyTorch code
             </h2>
-            <p className="mt-1 text-sm text-muted dark:text-slate-400">
-              Every line mirrors the step-by-step math flow and formulas.
+            <p className="mt-1 text-xs text-muted dark:text-slate-400">
+              See how the exact same math looks inside real PyTorch projects.
             </p>
           </div>
           <CodeBlock code={spec.codePy} filename={spec.codeFilename} />

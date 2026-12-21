@@ -21,7 +21,7 @@ const TABS: { id: LessonTab; label: string; icon: typeof Lightbulb }[] = [
   { id: 'intuition', label: 'Visual Story', icon: Lightbulb },
   { id: 'math', label: 'Step-by-Step Math', icon: Sigma },
   { id: 'lineage', label: "Where It's Used", icon: Compass },
-  { id: 'code', label: 'Python & Books', icon: Code2 },
+  { id: 'code', label: 'Python Lab & Books', icon: Code2 },
 ];
 
 interface ModuleShellProps {

@@ -7,6 +7,7 @@ import { InteractiveQuiz } from '../../components/InteractiveQuiz';
 import { MathFlowStrip } from '../../components/MathFlowStrip';
 import { MathTex, SymbolChip } from '../../components/MathTex';
 import { ProofCard } from '../../components/ProofCard';
+import { PythonExercise } from '../../components/PythonExercise';
 import { SourceList } from '../../components/SourceList';
 import { WorkedExample } from '../../components/WorkedExample';
 import codePy from './code.py?raw';
@@ -376,11 +377,12 @@ export const lessonTabs = {
 
   code: (
     <div className="space-y-5">
+      <PythonExercise slug="matrix-calculus-autograd" />
       <div>
-        <h2 className="font-serif text-2xl font-semibold text-ink dark:text-white">
-          Clean Python code &amp; free reading
+        <h2 className="font-serif text-xl font-semibold text-ink dark:text-white">
+          Reference PyTorch code
         </h2>
-        <p className="mt-1 text-sm text-muted dark:text-slate-400">
+        <p className="mt-1 text-xs text-muted dark:text-slate-400">
           Write your own backward rule in PyTorch and double-check it automatically with{' '}
           <code>gradcheck</code>.
         </p>
