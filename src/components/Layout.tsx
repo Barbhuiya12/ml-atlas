@@ -82,6 +82,18 @@ export function Layout({ children }: { children: ReactNode }) {
                 Learning Map
               </NavLink>
               <NavLink
+                to="/courses"
+                className={({ isActive }) =>
+                  `text-sm transition ${
+                    isActive
+                      ? 'font-medium text-accent dark:text-accent-light'
+                      : 'text-muted hover:text-ink dark:text-slate-400 dark:hover:text-white'
+                  }`
+                }
+              >
+                Open Courses
+              </NavLink>
+              <NavLink
                 to="/whats-new"
                 className={({ isActive }) =>
                   `text-sm transition ${
@@ -138,12 +150,15 @@ export function Layout({ children }: { children: ReactNode }) {
           </p>
         </div>
 
-        <div className="mb-5 flex gap-2 md:hidden">
+        <div className="mb-5 flex flex-wrap gap-2 md:hidden">
           <Link to="/" className="flex-1 rounded-lg bg-subtle px-2 py-1.5 text-center text-xs font-medium dark:bg-night-subtle">
             Home
           </Link>
           <Link to="/dag" className="flex-1 rounded-lg bg-subtle px-2 py-1.5 text-center text-xs font-medium dark:bg-night-subtle">
             Map
+          </Link>
+          <Link to="/courses" className="flex-1 rounded-lg bg-subtle px-2 py-1.5 text-center text-xs font-medium dark:bg-night-subtle">
+            Courses
           </Link>
           <Link to="/whats-new" className="flex-1 rounded-lg bg-subtle px-2 py-1.5 text-center text-xs font-medium dark:bg-night-subtle">
             Papers

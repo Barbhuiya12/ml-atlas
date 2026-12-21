@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import roadmap from '../data/roadmap.json';
+import { LESSON_COURSE_NOTES, OPEN_COURSE_MAP, OPEN_COURSES } from '../data/openCourses';
 import { PYTHON_EXERCISES } from '../data/pythonExercises';
+import { CHAPTER_VISUAL_GUIDES } from '../data/visualGlossary';
 import { STAGE_CHAPTER_SLUGS } from '../data/chapters';
 import { STAGE1_CHAPTERS } from '../data/chapters/stage1';
 import { STAGE2_CHAPTERS } from '../data/chapters/stage2';
@@ -108,6 +110,31 @@ describe('full 39-chapter curriculum integrity & lab math', () => {
       expect(ex.solutionCode.length).toBeGreaterThan(20);
       expect(ex.hint.length).toBeGreaterThan(10);
       expect(ex.tests.length).toBe(3);
+    }
+  });
+
+  it('provides visual term guides and theory breakdowns for all 34 Stage 1–6 chapters', () => {
+    expect(STAGE_CHAPTER_SLUGS.size).toBe(34);
+    for (const slug of STAGE_CHAPTER_SLUGS) {
+      const guide = CHAPTER_VISUAL_GUIDES[slug];
+      expect(guide, `Missing visual guide for ${slug}`).toBeDefined();
+      expect(guide.terms.length).toBeGreaterThanOrEqual(3);
+      expect(guide.theoryWhy.length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('maps all 39 lessons to verified open-source courses with HTTPS URLs', () => {
+    expect(OPEN_COURSES.length).toBe(36);
+    for (const course of OPEN_COURSES) {
+      expect(course.url.startsWith('https://')).toBe(true);
+    }
+    for (const item of roadmap) {
+      const notes = LESSON_COURSE_NOTES[item.slug];
+      expect(notes, `Missing open-course notes for ${item.slug}`).toBeDefined();
+      expect(notes.length).toBeGreaterThanOrEqual(2);
+      for (const note of notes) {
+        expect(OPEN_COURSE_MAP[note.courseId], `Unknown courseId ${note.courseId}`).toBeDefined();
+      }
     }
   });
 });

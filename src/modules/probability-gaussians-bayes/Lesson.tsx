@@ -6,9 +6,12 @@ import { FormulaDecoder } from '../../components/FormulaDecoder';
 import { InteractiveQuiz } from '../../components/InteractiveQuiz';
 import { MathFlowStrip } from '../../components/MathFlowStrip';
 import { MathTex } from '../../components/MathTex';
+import { OpenCourseNotes } from '../../components/OpenCourseNotes';
 import { ProofCard } from '../../components/ProofCard';
 import { PythonExercise } from '../../components/PythonExercise';
 import { SourceList } from '../../components/SourceList';
+import { TheoryDeepDive } from '../../components/TheoryDeepDive';
+import { VisualTermSection } from '../../components/VisualTermCard';
 import { WorkedExample } from '../../components/WorkedExample';
 import codePy from './code.py?raw';
 import { meta } from './meta';
@@ -64,6 +67,45 @@ export const lessonTabs = {
         sense (a <em>prior belief</em> that most coins are fair) and gives a much saner answer—and
         as you flip 50 times, the data naturally takes over.
       </p>
+
+      <VisualTermSection
+        terms={[
+          {
+            term: 'Prior, Evidence & Posterior',
+            symbol: 'P(H \\mid E)',
+            visual: 'bayes-area',
+            plainMeaning: 'Compares true alarms against ALL alarms (true + false) so rare events don’t fool you.',
+            analogy: 'Checking how big the green slice is inside the combined green+orange alarm strip.',
+            example: '1% base rate, 95% test → ~16% real',
+          },
+          {
+            term: 'Gaussian Bell Curve',
+            symbol: '\\mathcal{N}(\\mu, \\sigma^2)',
+            visual: 'bell-curve-sigma',
+            plainMeaning: 'A smooth symmetric hump centered at μ (average) with width controlled by σ (spread).',
+            analogy: 'Heights of adults in a city: most cluster near the middle, extremes are rare.',
+            example: '68% of data sits inside μ ± σ',
+          },
+          {
+            term: 'Covariance & Correlation',
+            symbol: '\\rho \\in [-1, 1]',
+            visual: 'correlation-tilt',
+            plainMeaning: 'Measures whether two numbers rise together, fall together, or ignore each other.',
+            analogy: 'A round dot cloud (ρ = 0) stretched into a diagonal cigar (ρ = 0.8).',
+            example: 'height & shoe size → strong +ρ',
+          },
+          {
+            term: 'MLE vs MAP',
+            symbol: '\\hat{\\theta}_{\\text{MLE}},\\; \\hat{\\theta}_{\\text{MAP}}',
+            visual: 'mle-vs-map-curves',
+            plainMeaning: 'MLE trusts only the raw data; MAP blends the data with a gentle starting belief (prior).',
+            analogy: '3 heads in a row: MLE yells "rigged 100%!", MAP calmly guesses "maybe 80%."',
+            example: 'with 1,000 flips, both agree closely',
+          },
+        ]}
+      />
+
+      <OpenCourseNotes slug="probability-gaussians-bayes" variant="compact" />
     </div>
   ),
 
@@ -78,6 +120,26 @@ export const lessonTabs = {
       <MathTex
         display
         tex="P(H \mid E) = \frac{P(E \mid H)\,P(H)}{P(E)}"
+      />
+
+      <TheoryDeepDive
+        pieces={[
+          {
+            piece: 'Why multiply likelihood by the prior P(H)?',
+            tex: 'P(E \\mid H)\\,P(H)',
+            why: 'A great test accuracy alone isn’t enough if the condition is super rare. Multiplying by the base rate P(H) weights the clue by how many real cases exist in the first place.',
+          },
+          {
+            piece: 'Why divide by P(E) at the bottom?',
+            tex: '\\div\\, P(E)',
+            why: 'Once you see the clue E, you throw away everyone who did NOT trigger the alarm. Dividing by total alarms (real + false) rescales the remaining probabilities back to 100%.',
+          },
+          {
+            piece: 'Why does taking −log turn MAP into regularization?',
+            tex: '-\\log P(\\text{data}\\mid w) - \\log P(w)',
+            why: 'Probabilities multiply, which is awkward to differentiate. Taking the negative log turns multiplication into a sum: data error plus a bell-curve penalty that gently pulls extreme weights toward zero.',
+          },
+        ]}
       />
 
       <FormulaDecoder
@@ -259,6 +321,7 @@ export const lessonTabs = {
     <div className="space-y-5">
       <PythonExercise slug="probability-gaussians-bayes" />
       <CodeBlock code={codePy} filename="probability_bayes.py" />
+      <OpenCourseNotes slug="probability-gaussians-bayes" variant="full" />
       <div>
         <h3 className="mb-2.5 font-serif text-xl font-semibold text-ink dark:text-white">
           Free books to go deeper

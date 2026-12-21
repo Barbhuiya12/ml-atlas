@@ -166,6 +166,12 @@ export function HomePage() {
           >
             See how all topics connect
           </Link>
+          <Link
+            to="/courses"
+            className="text-sm font-medium text-ink underline decoration-stone-300 underline-offset-4 transition hover:text-accent hover:decoration-accent dark:text-slate-200 dark:decoration-slate-600"
+          >
+            Browse 36 open courses
+          </Link>
         </div>
       </section>
 

@@ -6,9 +6,12 @@ import { FormulaDecoder } from '../../components/FormulaDecoder';
 import { InteractiveQuiz } from '../../components/InteractiveQuiz';
 import { MathFlowStrip } from '../../components/MathFlowStrip';
 import { MathTex, SymbolChip } from '../../components/MathTex';
+import { OpenCourseNotes } from '../../components/OpenCourseNotes';
 import { ProofCard } from '../../components/ProofCard';
 import { PythonExercise } from '../../components/PythonExercise';
 import { SourceList } from '../../components/SourceList';
+import { TheoryDeepDive } from '../../components/TheoryDeepDive';
+import { VisualTermSection } from '../../components/VisualTermCard';
 import { WorkedExample } from '../../components/WorkedExample';
 import codePy from './code.py?raw';
 import { meta } from './meta';
@@ -90,6 +93,53 @@ export const lessonTabs = {
         can throw away half the layers and still keep almost the entire picture—the exact trick
         behind image compression, PCA, and fast AI fine-tuning (LoRA).
       </p>
+
+      <VisualTermSection
+        terms={[
+          {
+            term: 'Vector',
+            symbol: '\\mathbf{v}',
+            visual: 'vector-arrow',
+            plainMeaning: 'An arrow with a direction and a length, stored as a short list of step counts.',
+            analogy: 'GPS walking directions: 3 blocks east, 2 blocks north.',
+            example: '[3, 2] has length √13 ≈ 3.6',
+          },
+          {
+            term: 'Dot Product & Projection',
+            symbol: '\\mathbf{b}^\\top \\mathbf{x}',
+            visual: 'dot-projection',
+            plainMeaning: 'Measures how strongly two arrows line up, or casts one arrow’s shadow onto another.',
+            analogy: 'Sun directly overhead shining an arrow’s shadow straight down onto a floor rod.',
+            example: '90° arrows → dot product = 0',
+          },
+          {
+            term: 'Orthonormal Basis',
+            symbol: '\\mathbf{q}_1, \\mathbf{q}_2',
+            visual: 'right-angle-basis',
+            plainMeaning: 'Clean perpendicular grid axes of length 1 built by stripping shadows off tilted arrows.',
+            analogy: 'Straightening crooked map streets into crisp north–south and east–west blocks.',
+            example: '‖qᵢ‖ = 1 and qᵢᵀqⱼ = 0',
+          },
+          {
+            term: 'SVD (3-Move Split)',
+            symbol: '\\mathbf{U}\\boldsymbol{\\Sigma}\\mathbf{V}^\\top',
+            visual: 'svd-3moves',
+            plainMeaning: 'Breaks any matrix into first turn, straight stretch along axes, and final turn.',
+            analogy: 'Turning dough, rolling it flat along one line, then placing it on the tray.',
+            example: 'det size = σ₁ × σ₂',
+          },
+          {
+            term: 'Low-Rank Compression',
+            symbol: '\\mathbf{A}_k',
+            visual: 'low-rank-layers',
+            plainMeaning: 'Rebuilds a matrix using only its strongest stretch layers and drops tiny noise layers.',
+            analogy: 'Saving the bold sketch of a photo while throwing away invisible pixel dust.',
+            example: 'σ = [5.0, 0.1] keeps 99.96% energy',
+          },
+        ]}
+      />
+
+      <OpenCourseNotes slug="linear-algebra-svd" variant="compact" />
     </div>
   ),
 
@@ -153,6 +203,26 @@ export const lessonTabs = {
           { symbol: '\\boldsymbol{\\Sigma}', meaning: 'Stretch amounts along each perpendicular axis', example: 'σ₁ = 5.0, σ₂ = 0.1' },
           { symbol: '\\mathbf{U}', meaning: 'Final turn (or mirror flip) into place', example: 'rotation matrix' },
           { symbol: '\\det(\\mathbf{A})', meaning: 'Signed area factor of the unit square', example: '2×3 − 1×0 = 6' },
+        ]}
+      />
+
+      <TheoryDeepDive
+        pieces={[
+          {
+            piece: 'Why split A into three matrices instead of one?',
+            tex: '\\mathbf{U}\\boldsymbol{\\Sigma}\\mathbf{V}^\\top',
+            why: 'Arbitrary matrices tangle rotation and stretching together. Splitting them isolates pure rigid spins (U, Vᵀ) from pure axis stretching (Σ), which makes area, length, and inverses trivial to read.',
+          },
+          {
+            piece: 'Why divide by bᵀb when projecting?',
+            tex: '\\frac{\\mathbf{b}^\\top \\mathbf{x}}{\\mathbf{b}^\\top \\mathbf{b}}\\,\\mathbf{b}',
+            why: 'If you double the length of the reference arrow b, the shadow should NOT double. Dividing by ‖b‖² cancels out b’s own length so only direction matters.',
+          },
+          {
+            piece: 'Why measure energy with squared singular values?',
+            tex: '\\sigma_i^2',
+            why: 'Total matrix energy equals the sum of squared entries, and rotations preserve squared lengths. So σ₁² + σ₂² + … equals the exact energy—letting you tell immediately how much signal survives when dropping small layers.',
+          },
         ]}
       />
 
@@ -435,6 +505,7 @@ export const lessonTabs = {
         </p>
       </div>
       <CodeBlock code={codePy} filename="linear_algebra_svd.py" />
+      <OpenCourseNotes slug="linear-algebra-svd" variant="full" />
       <div>
         <h3 className="mb-2.5 font-serif text-xl font-semibold text-ink dark:text-white">
           Great free books to go deeper

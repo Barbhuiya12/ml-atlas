@@ -1,15 +1,19 @@
 import { lazy, Suspense } from 'react';
 import type { ChapterSpec, LabId } from '../types/chapter';
 import type { AlgoMeta, CatalogEntry } from '../types/module';
+import { CHAPTER_VISUAL_GUIDES } from '../data/visualGlossary';
 import { CodeBlock } from './CodeBlock';
 import { FormulaDecoder } from './FormulaDecoder';
 import { InteractiveQuiz } from './InteractiveQuiz';
 import { MathFlowStrip } from './MathFlowStrip';
 import { MathTex } from './MathTex';
 import { ModuleShell } from './ModuleShell';
+import { OpenCourseNotes } from './OpenCourseNotes';
 import { ProofCard } from './ProofCard';
 import { PythonExercise } from './PythonExercise';
 import { SourceList } from './SourceList';
+import { TheoryDeepDive } from './TheoryDeepDive';
+import { VisualTermSection } from './VisualTermCard';
 import { WorkedExample } from './WorkedExample';
 
 const RegressionRegularizationLab = lazy(() =>
@@ -121,6 +125,7 @@ function renderLab(labId: LabId) {
 }
 
 export function ChapterView({ entry, spec }: { entry: CatalogEntry; spec: ChapterSpec }) {
+  const guide = CHAPTER_VISUAL_GUIDES[spec.slug];
   const meta: AlgoMeta = {
     id: entry.id,
     slug: entry.slug,
@@ -160,6 +165,7 @@ export function ChapterView({ entry, spec }: { entry: CatalogEntry; spec: Chapte
           {spec.storyParagraphs.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
+          {guide && <VisualTermSection terms={guide.terms} />}
           <MathFlowStrip steps={spec.mathFlow} />
           <div className="rounded-xl border border-line bg-subtle/60 p-4 text-sm dark:border-night-line dark:bg-night-subtle/50">
             <div className="mb-1.5 font-semibold text-ink dark:text-white">
@@ -171,6 +177,7 @@ export function ChapterView({ entry, spec }: { entry: CatalogEntry; spec: Chapte
               ))}
             </ul>
           </div>
+          <OpenCourseNotes slug={spec.slug} variant="compact" />
         </div>
       }
       mathTab={
@@ -191,6 +198,8 @@ export function ChapterView({ entry, spec }: { entry: CatalogEntry; spec: Chapte
               <MathTex display tex={eq.tex} />
             </div>
           ))}
+
+          {guide && <TheoryDeepDive pieces={guide.theoryWhy} />}
 
           <FormulaDecoder rows={spec.formulaRows} />
 
@@ -267,6 +276,7 @@ export function ChapterView({ entry, spec }: { entry: CatalogEntry; spec: Chapte
             </p>
           </div>
           <CodeBlock code={spec.codePy} filename={spec.codeFilename} />
+          <OpenCourseNotes slug={spec.slug} variant="full" />
           <div>
             <h3 className="mb-2.5 font-serif text-xl font-semibold text-ink dark:text-white">
               Verified books &amp; papers

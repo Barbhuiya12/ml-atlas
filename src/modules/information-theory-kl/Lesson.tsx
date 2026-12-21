@@ -6,9 +6,12 @@ import { FormulaDecoder } from '../../components/FormulaDecoder';
 import { InteractiveQuiz } from '../../components/InteractiveQuiz';
 import { MathFlowStrip } from '../../components/MathFlowStrip';
 import { MathTex } from '../../components/MathTex';
+import { OpenCourseNotes } from '../../components/OpenCourseNotes';
 import { ProofCard } from '../../components/ProofCard';
 import { PythonExercise } from '../../components/PythonExercise';
 import { SourceList } from '../../components/SourceList';
+import { TheoryDeepDive } from '../../components/TheoryDeepDive';
+import { VisualTermSection } from '../../components/VisualTermCard';
 import { WorkedExample } from '../../components/WorkedExample';
 import codePy from './code.py?raw';
 import { meta } from './meta';
@@ -58,6 +61,61 @@ export const lessonTabs = {
         <strong>KL Divergence</strong> is just the orange leftover part: the extra wasted surprise
         caused purely by the model being wrong.
       </p>
+
+      <VisualTermSection
+        terms={[
+          {
+            term: 'Surprise (Self-Information)',
+            symbol: 'I(x) = -\\log_2 p(x)',
+            visual: 'surprise-curve',
+            plainMeaning: 'Counts how unexpected an event is. Certain events carry 0 bits; rare events spike high.',
+            analogy: 'A friend texting "the sky is blue" vs "it snowed in July."',
+            example: 'p = 0.5 → 1 bit; p = 0.125 → 3 bits',
+          },
+          {
+            term: 'Shannon Entropy',
+            symbol: 'H(p)',
+            visual: 'entropy-wheel',
+            plainMeaning: 'The average surprise across all outcomes. Flat bars mean maximum unpredictability.',
+            analogy: 'How many yes/no questions you need on average to guess tomorrow’s weather.',
+            example: 'fair coin = 1.0 bit; rigged coin = 0 bits',
+          },
+          {
+            term: 'Cross-Entropy',
+            symbol: 'H(p, q)',
+            visual: 'cross-entropy-bars',
+            plainMeaning: 'Average surprise when reality follows p, but your model plans for guess q.',
+            analogy: 'Packing umbrellas for a sunny desert because your forecast app guessed rain.',
+            example: 'true Cat, guess 10% Cat → 3.32 bits loss',
+          },
+          {
+            term: 'KL Divergence',
+            symbol: 'D_{\\mathrm{KL}}(p \\Vert q)',
+            visual: 'kl-subtraction',
+            plainMeaning: 'The extra wasted bits beyond true entropy caused solely by using q instead of p.',
+            analogy: 'Cross-entropy minus the unavoidable randomness already baked into reality.',
+            example: '0 when q = p; always ≥ 0',
+          },
+          {
+            term: 'Forward vs Reverse KL',
+            symbol: 'p\\Vert q \\;\\text{vs}\\; q\\Vert p',
+            visual: 'kl-asymmetry',
+            plainMeaning: 'Forward KL stretches q to cover every true peak; reverse KL snaps tightly onto one peak.',
+            analogy: 'Casting a wide net over both fish spots vs diving deep on the single richest spot.',
+            example: 'swapping p and q gives a different score',
+          },
+          {
+            term: 'JS Divergence & Mutual Info',
+            symbol: 'I(X; Y)',
+            visual: 'js-mutual-info',
+            plainMeaning: 'JS is a symmetric distance between curves. Mutual info measures how much knowing X cuts surprise about Y.',
+            analogy: 'How much overlap two friends’ movie tastes share.',
+            example: 'independent X, Y → I(X; Y) = 0 bits',
+          },
+        ]}
+      />
+
+      <OpenCourseNotes slug="information-theory-kl" variant="compact" />
     </div>
   ),
 
@@ -70,6 +128,31 @@ export const lessonTabs = {
       <MathTex
         display
         tex="H(p) = -\sum_i p_i \log_2 p_i, \qquad H(p, q) = H(p) + D_{\mathrm{KL}}(p \Vert q)"
+      />
+
+      <TheoryDeepDive
+        pieces={[
+          {
+            piece: 'Why use log₂ instead of 1/p?',
+            tex: '\\log_2(1/p)',
+            why: 'Two independent coin flips have probability ½ × ½ = ¼, and we want their surprises to ADD (1 bit + 1 bit = 2 bits). Logarithms are the unique smooth function that turns multiplication into addition.',
+          },
+          {
+            piece: 'Why the minus sign in front?',
+            tex: '-\\log_2 p_i \\ge 0',
+            why: 'Every probability lives between 0 and 1, so log₂(p) is negative (or zero). The minus sign flips it into a friendly non-negative cost measured in bits.',
+          },
+          {
+            piece: 'Why multiply each surprise by pᵢ?',
+            tex: '\\sum_i p_i (\\text{surprise}_i)',
+            why: 'Even if a meteor strike is wildly surprising, it almost never happens. Weighting by the true chance pᵢ gives the long-run average surprise per event.',
+          },
+          {
+            piece: 'Why is KL divergence never negative?',
+            tex: 'D_{\\mathrm{KL}}(p \\Vert q) \\ge 0',
+            why: 'By Gibbs’ inequality (a consequence of the curved shape of log), no wrong code q can beat the true distribution p on average. You hit 0 extra bits only when q matches p identically.',
+          },
+        ]}
       />
 
       <FormulaDecoder
@@ -229,6 +312,7 @@ export const lessonTabs = {
     <div className="space-y-5">
       <PythonExercise slug="information-theory-kl" />
       <CodeBlock code={codePy} filename="information_theory_kl.py" />
+      <OpenCourseNotes slug="information-theory-kl" variant="full" />
       <div>
         <h3 className="mb-2.5 font-serif text-xl font-semibold text-ink dark:text-white">
           Free books to go deeper

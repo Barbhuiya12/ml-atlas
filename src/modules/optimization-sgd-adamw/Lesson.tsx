@@ -6,9 +6,12 @@ import { FormulaDecoder } from '../../components/FormulaDecoder';
 import { InteractiveQuiz } from '../../components/InteractiveQuiz';
 import { MathFlowStrip } from '../../components/MathFlowStrip';
 import { MathTex } from '../../components/MathTex';
+import { OpenCourseNotes } from '../../components/OpenCourseNotes';
 import { ProofCard } from '../../components/ProofCard';
 import { PythonExercise } from '../../components/PythonExercise';
 import { SourceList } from '../../components/SourceList';
+import { TheoryDeepDive } from '../../components/TheoryDeepDive';
+import { VisualTermSection } from '../../components/VisualTermCard';
 import { WorkedExample } from '../../components/WorkedExample';
 import codePy from './code.py?raw';
 import { meta } from './meta';
@@ -51,6 +54,53 @@ export const lessonTabs = {
           { step: 'Weight decay', formula: '(1-\\eta\\lambda)w', note: 'Gently shrink large weights' },
         ]}
       />
+
+      <VisualTermSection
+        terms={[
+          {
+            term: 'Plain Gradient Descent (SGD)',
+            symbol: 'w - \\eta g_t',
+            visual: 'canyon-zigzag',
+            plainMeaning: 'Takes a step directly opposite the slope right now—easy, but bounces across narrow valleys.',
+            analogy: 'Walking blindfolded straight downhill inside a steep ravine, slapping wall to wall.',
+            example: 'η too large → bounces off cliff to NaN',
+          },
+          {
+            term: 'Momentum',
+            symbol: 'm_t = \\beta_1 m_{t-1} + (1-\\beta_1)g_t',
+            visual: 'momentum-ball',
+            plainMeaning: 'A rolling average of recent directions that cancels side-to-side wobble and builds speed.',
+            analogy: 'A heavy bowling ball gliding smoothly down the center of the gutter.',
+            example: 'typical β₁ = 0.9 (~10-step memory)',
+          },
+          {
+            term: 'Adaptive Step Size',
+            symbol: '1 / (\\sqrt{v_t} + \\epsilon)',
+            visual: 'adaptive-scale',
+            plainMeaning: 'Divides each parameter’s slope by its typical size so cliffs slow down and flat roads speed up.',
+            analogy: 'Taking tiny careful steps on icy stairs and full strides on flat sidewalk.',
+            example: 'g = 10 and g = 0.1 both step ~0.1',
+          },
+          {
+            term: 'Decoupled Weight Decay',
+            symbol: '(1 - \\eta\\lambda)w',
+            visual: 'l1-diamond-vs-l2-circle',
+            plainMeaning: 'Shrinks every weight by a small steady percentage outside the adaptive fraction.',
+            analogy: 'Light friction keeping weights from drifting wildly huge during long training runs.',
+            example: 'typical λ = 0.01 or 0.1 in LLMs',
+          },
+          {
+            term: 'Warmup + Cosine Schedule',
+            symbol: '\\eta(t)',
+            visual: 'warmup-cosine-curve',
+            plainMeaning: 'Starts gently while gradients settle, peaks for fast progress, then cools softly to fine-tune.',
+            analogy: 'Easing onto the highway, cruising fast, then smoothly braking into the parking spot.',
+            example: 'warmup 5% of steps → cosine to 10%',
+          },
+        ]}
+      />
+
+      <OpenCourseNotes slug="optimization-sgd-adamw" variant="compact" />
     </div>
   ),
 
@@ -67,6 +117,26 @@ export const lessonTabs = {
       <MathTex
         display
         tex="w_t = (1 - \eta \lambda)\,w_{t-1} - \eta\,\frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}"
+      />
+
+      <TheoryDeepDive
+        pieces={[
+          {
+            piece: 'Why keep both m_t (mean) and v_t (squared mean)?',
+            tex: 'm_t,\\; v_t',
+            why: 'm_t remembers which direction slopes agree on (speeding down consistent valleys). v_t ignores sign by squaring g_t so it purely measures how wild and bumpy each knob is.',
+          },
+          {
+            piece: 'Why divide m_t and v_t to get m̂_t and v̂_t?',
+            tex: '\\hat{m}_t = \\frac{m_t}{1 - \\beta_1^t}',
+            why: 'Both averages start at 0, so on step 1 they are unfairly shrunk toward zero. Dividing by (1 − βᵗ) corrects that cold-start bias so early steps have the right scale.',
+          },
+          {
+            piece: 'Why apply weight decay outside the fraction?',
+            tex: '(1 - \\eta\\lambda)w_{t-1}',
+            why: 'If L2 decay is added inside g_t, Adam divides it by √v_t—so weights with huge noisy gradients barely get regularized. Pulling (1 − ηλ) outside shrinks every weight predictably.',
+          },
+        ]}
       />
 
       <FormulaDecoder
@@ -247,6 +317,7 @@ export const lessonTabs = {
     <div className="space-y-5">
       <PythonExercise slug="optimization-sgd-adamw" />
       <CodeBlock code={codePy} filename="optimization_adamw.py" />
+      <OpenCourseNotes slug="optimization-sgd-adamw" variant="full" />
       <div>
         <h3 className="mb-2.5 font-serif text-xl font-semibold text-ink dark:text-white">
           Free books &amp; papers

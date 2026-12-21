@@ -6,9 +6,12 @@ import { FormulaDecoder } from '../../components/FormulaDecoder';
 import { InteractiveQuiz } from '../../components/InteractiveQuiz';
 import { MathFlowStrip } from '../../components/MathFlowStrip';
 import { MathTex, SymbolChip } from '../../components/MathTex';
+import { OpenCourseNotes } from '../../components/OpenCourseNotes';
 import { ProofCard } from '../../components/ProofCard';
 import { PythonExercise } from '../../components/PythonExercise';
 import { SourceList } from '../../components/SourceList';
+import { TheoryDeepDive } from '../../components/TheoryDeepDive';
+import { VisualTermSection } from '../../components/VisualTermCard';
 import { WorkedExample } from '../../components/WorkedExample';
 import codePy from './code.py?raw';
 import { meta } from './meta';
@@ -73,6 +76,53 @@ export const lessonTabs = {
           </li>
         </ul>
       </div>
+
+      <VisualTermSection
+        terms={[
+          {
+            term: 'Derivative (Slope)',
+            symbol: '\\frac{df}{dx}',
+            visual: 'slope-tangent',
+            plainMeaning: 'How steeply the output rises when you nudge one input sideways by a tiny amount.',
+            analogy: 'Measuring the steepness of a hiking trail right under your shoes.',
+            example: 'f(x) = x² at x = 3 → slope = 6',
+          },
+          {
+            term: 'Gradient Vector',
+            symbol: '\\nabla_{\\mathbf{w}} \\mathcal{L}',
+            visual: 'vector-arrow',
+            plainMeaning: 'All single-knob slopes packed into one arrow pointing steepest uphill.',
+            analogy: 'A compass pointing straight up the mountain; flip its sign to walk downhill.',
+            example: '[∂L/∂w₁, ∂L/∂w₂] = [−4, +1]',
+          },
+          {
+            term: 'Chain Rule',
+            symbol: '\\frac{\\partial L}{\\partial z}\\frac{\\partial z}{\\partial w}',
+            visual: 'chain-gears',
+            plainMeaning: 'Multiplies sensitivities across connected boxes so early dials know their impact on the final error.',
+            analogy: 'Linked bicycle gears: turn the front gear 3× and the rear spins 2× more → 6× total.',
+            example: '3 × 2 = 6× error change',
+          },
+          {
+            term: 'Forward & Backward Pass',
+            symbol: 'v_i \\;\\leftrightarrow\\; \\bar{v}_i',
+            visual: 'forward-backward-pass',
+            plainMeaning: 'One left-to-right trip computes the guess; one right-to-left trip gives every weight its gradient.',
+            analogy: 'Baking a cake forward, then tasting it and adjusting each ingredient backward.',
+            example: '1 backward trip covers 1M weights',
+          },
+          {
+            term: 'Hessian Curvature',
+            symbol: '\\mathbf{H}_f',
+            visual: 'hessian-bowl-saddle',
+            plainMeaning: 'The slope-of-the-slope table telling whether a flat spot is a safe bowl bottom or a tricky saddle.',
+            analogy: 'Standing inside a soup bowl versus resting on the middle of a Pringles chip.',
+            example: 'diag(+2, +4) → smooth valley',
+          },
+        ]}
+      />
+
+      <OpenCourseNotes slug="matrix-calculus-autograd" variant="compact" />
     </div>
   ),
 
@@ -133,6 +183,26 @@ export const lessonTabs = {
           { symbol: '\\frac{\\partial \\mathcal{L}}{\\partial w}', meaning: 'How much nudging w changes the error', example: '−4.0 (turn w up!)' },
           { symbol: '\\eta', meaning: 'Step size (learning rate)', example: '0.1' },
           { symbol: '\\mathbf{H}_f', meaning: 'Curvature table (bowl, hill, or saddle?)', example: '[[2, 0], [0, 4]]' },
+        ]}
+      />
+
+      <TheoryDeepDive
+        pieces={[
+          {
+            piece: 'Why does the chain rule multiply?',
+            tex: '\\bar{v}_j \\cdot \\frac{\\partial v_j}{\\partial v_i}',
+            why: 'Sensitivities act like scaling factors. If wobbling w moves z by 3× and wobbling z moves the loss by 2×, the combined wobble travels both stretches in sequence: 3 × 2 = 6×.',
+          },
+          {
+            piece: 'Why add when a weight feeds two branches?',
+            tex: '\\sum_{j \\in \\text{children}(i)}',
+            why: 'Changing w simultaneously nudges both downstream branches at once. Adding the gradient arriving from each branch gives the true total effect on the loss.',
+          },
+          {
+            piece: 'Why reverse-mode instead of forward-mode?',
+            tex: '\\mathbb{R}^{10^9} \\to \\mathbb{R}^1',
+            why: 'Neural networks have millions or billions of inputs (weights) and just one output (loss). Walking backward from that single output reuses shared intermediate products and computes every gradient in one pass.',
+          },
         ]}
       />
 
@@ -388,6 +458,7 @@ export const lessonTabs = {
         </p>
       </div>
       <CodeBlock code={codePy} filename="matrix_calculus_autograd.py" />
+      <OpenCourseNotes slug="matrix-calculus-autograd" variant="full" />
       <div>
         <h3 className="mb-2.5 font-serif text-xl font-semibold text-ink dark:text-white">
           Great free books &amp; papers
