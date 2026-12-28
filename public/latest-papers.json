@@ -1,15 +1,940 @@
 {
-  "updatedAt": "2026-12-21T00:00:00Z",
-  "source": "curated-seed",
+  "updatedAt": "2026-12-28T15:29:29.968Z",
+  "source": "arxiv-api",
   "papers": [
+    {
+      "id": "2612.41298",
+      "arxivId": "2612.41298",
+      "version": "v1",
+      "title": "Leveraging Generative Uncertainty Modeling for Distributionally Robust Offline Reinforcement Learning",
+      "authors": [
+        "Jiaqi Wen",
+        "Xi Chen",
+        "Laixi Shi",
+        "Jianyi Yang"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "summary": "Distributionally robust offline RL addresses the challenge of distribution shift of deployment environment by optimizing policies against an uncertainty set of environment dynamics. The uncertainty-set design is critical: it should capture diverse distribution shifts for robustness while excluding unrealistic shifts that lead to overly pessimistic policies. Existing methods often assume rectangular uncertainty, which",
+      "url": "https://arxiv.org/abs/2612.41298",
+      "htmlUrl": "https://arxiv.org/html/2612.41298",
+      "matchedKeyword": "Flow Matching"
+    },
+    {
+      "id": "2612.41052",
+      "arxivId": "2612.41052",
+      "version": "v1",
+      "title": "PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models",
+      "authors": [
+        "Lngel Kyo"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.LG",
+        "cs.RO",
+        "eess.SY"
+      ],
+      "summary": "GPU-parallel controllers for contact-rich manipulation face three coupled failure modes. Planners exploit deterministic 4-bit quantization staircases to hallucinate reward. QP filters stall under divisions and warp divergence. Meanwhile, fixed-model barrier shields lock up when contact wrenches shift. We present PhysBarrier-WM, a three-layer control and safety-shield architecture. Stateless subtractive antithetic dit",
+      "url": "https://arxiv.org/abs/2612.41052",
+      "htmlUrl": "https://arxiv.org/html/2612.41052",
+      "matchedKeyword": "Flow Matching"
+    },
+    {
+      "id": "2612.40989",
+      "arxivId": "2612.40989",
+      "version": "v1",
+      "title": "Correcting Stochastic Sampling in Coupled Flow Matching",
+      "authors": [
+        "Yingzhen Zhang"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.LG",
+        "cs.CV"
+      ],
+      "summary": "Coupling noise and data can straighten flow matching paths, yet the same operation changes the drift required for stochastic sampling. For linear interpolation from Gaussian noise, we characterize exactly when the standard velocity-to-score conversion preserves the flow marginals. Any strict reduction in mean squared pairing cost relative to independence violates this criterion. We derive a training-free correction f",
+      "url": "https://arxiv.org/abs/2612.40989",
+      "htmlUrl": "https://arxiv.org/html/2612.40989",
+      "relatedSlug": "flow-matching-rectified-flow",
+      "matchedKeyword": "Flow Matching"
+    },
+    {
+      "id": "2612.40588",
+      "arxivId": "2612.40588",
+      "version": "v1",
+      "title": "JASPER: Joint Action-State Prediction with Embedding Regularization",
+      "authors": [
+        "Akash Karnatak",
+        "Abhishek Parmar",
+        "Anurag Maurya"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.RO",
+        "cs.LG"
+      ],
+      "summary": "World-action models (WAMs) mostly use future prediction as a training signal and report limited benefit from imagining the future at test time. We argue that this stems from two design choices: frozen encoders, whose representations are not shaped by prediction, and action-conditioned predictors, which restrict imagination to the outcomes of candidate actions. We present JASPER, an end-to-end latent world-action mode",
+      "url": "https://arxiv.org/abs/2612.40588",
+      "htmlUrl": "https://arxiv.org/html/2612.40588",
+      "matchedKeyword": "Flow Matching"
+    },
+    {
+      "id": "2612.41193",
+      "arxivId": "2612.41193",
+      "version": "v1",
+      "title": "EcoVideo++: Characterizing and Exploiting Tri-dimensional Capability Boundaries for Collaborative Video Diffusion",
+      "authors": [
+        "Hengyi Zhang",
+        "Jiayu Chen",
+        "Minyu Li",
+        "Maoliang Li",
+        "Yongyan Liu",
+        "Zihao Zheng",
+        "Guojie Luo",
+        "Xiang Chen"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.CV"
+      ],
+      "summary": "Diffusion Transformers (DiTs) achieve strong video generation quality but incur substantial inference costs due to repeated processing of dense spatiotemporal tokens. Existing large--small model collaboration methods reduce this cost by assigning different denoising stages to models of different capacities, while still treating the entire video uniformly at each step. We observe that the capability difference between",
+      "url": "https://arxiv.org/abs/2612.41193",
+      "htmlUrl": "https://arxiv.org/html/2612.41193",
+      "matchedKeyword": "Diffusion Transformer"
+    },
+    {
+      "id": "2612.41152",
+      "arxivId": "2612.41152",
+      "version": "v1",
+      "title": "ARTIST: Acceleration-Regularized Trajectories for Joint Motion Deblurring and One-Step Generative Space-Time Video Super-Resolution",
+      "authors": [
+        "Alessio Spagnoletti",
+        "Yanhao Li",
+        "Pablo Arias",
+        "Gabriele Facciolo",
+        "Marcelo Pereyra",
+        "Andrés Almansa"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.CV"
+      ],
+      "summary": "Videos recorded at a low frame rate with long exposures are often motion-blurred, temporally aliased and of poor spatial resolution. Recovering a sharp video from such observations is severely ill-posed: it requires jointly deblurring and super-resolving them to a higher frame rate and pixel resolution. We propose ARTIST, the first one-step generative model for joint motion deblurring and space-time video super-resol",
+      "url": "https://arxiv.org/abs/2612.41152",
+      "htmlUrl": "https://arxiv.org/html/2612.41152",
+      "matchedKeyword": "Diffusion Transformer"
+    },
+    {
+      "id": "2612.41068",
+      "arxivId": "2612.41068",
+      "version": "v1",
+      "title": "Plan Where You Can Predict: Continuous Visual Semantics for Video Generation",
+      "authors": [
+        "Ye Tian",
+        "Chao Tang",
+        "Qingyu Shi",
+        "Wanggui He",
+        "Mushui Liu",
+        "Aixi Zhang",
+        "Jason Li",
+        "Hao Jiang"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.CV"
+      ],
+      "summary": "Text-to-video diffusion models rely on prompts that often leave scene layout and motion underspecified. We propose Prax, a framework where a multimodal large language model (MLLM) autoregressively predicts continuous visual tokens as direct conditioning for a video diffusion transformer. This direct interface avoids both quantization error and secondary MLLM re-encoding. Our key observation is that high-dimensional v",
+      "url": "https://arxiv.org/abs/2612.41068",
+      "htmlUrl": "https://arxiv.org/html/2612.41068",
+      "matchedKeyword": "Diffusion Transformer"
+    },
+    {
+      "id": "2612.40750",
+      "arxivId": "2612.40750",
+      "version": "v1",
+      "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+      "authors": [
+        "Zihao He",
+        "Songhua Liu"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "summary": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space $O(N)$ latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space $\\mathcal{U}$ from anchor tuples via analytic phase cores, symmetric graft",
+      "url": "https://arxiv.org/abs/2612.40750",
+      "htmlUrl": "https://arxiv.org/html/2612.40750",
+      "matchedKeyword": "Diffusion Transformer"
+    },
+    {
+      "id": "2612.40216",
+      "arxivId": "2612.40216",
+      "version": "v1",
+      "title": "Astra-Attn: Adaptive Sparsity Through Routing and Allocation for Video Diffusion Transformers",
+      "authors": [
+        "Wenqi Zeng",
+        "Haotian Ma",
+        "YuAng Chen"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "summary": "Sparse attention accelerates video diffusion by computing selected blocks exactly and approximating the rest. The same fraction of exact blocks can produce very different errors across heads and across generation requests. We introduce \\textbf{Astra-Attn} (Adaptive Sparsity Through Routing and Allocation), a training-free method that uses the final dense warm-up step to estimate how each head's projected error change",
+      "url": "https://arxiv.org/abs/2612.40216",
+      "htmlUrl": "https://arxiv.org/html/2612.40216",
+      "relatedSlug": "native-sparse-attention",
+      "matchedKeyword": "Diffusion Transformer"
+    },
+    {
+      "id": "2612.40731",
+      "arxivId": "2612.40731",
+      "version": "v1",
+      "title": "Does Sparse Attention Fail the Heads That Copy?",
+      "authors": [
+        "Rivujit Das",
+        "Srirupa Datta"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "summary": "Sparse attention makes long inputs cheaper by letting each token read only a small number of earlier tokens. DeepSeek Sparse Attention (DSA), used in recent large open models, chooses these tokens with a small network, the indexer, trained to mimic the model's full attention. All attention heads in a layer then read the same chosen tokens. However, a few heads do specialised jobs, such as induction heads, which copy ",
+      "url": "https://arxiv.org/abs/2612.40731",
+      "htmlUrl": "https://arxiv.org/html/2612.40731",
+      "relatedSlug": "native-sparse-attention",
+      "matchedKeyword": "Sparse Attention"
+    },
+    {
+      "id": "2612.40324",
+      "arxivId": "2612.40324",
+      "version": "v1",
+      "title": "SIEVE: Estimate-Aware Clustering in the Query-Induced Space for Sparse Attention",
+      "authors": [
+        "Bao Nguyen",
+        "Dimitris Tsaras",
+        "Hieu Trung Nguyen",
+        "Ruifeng She",
+        "Xiaojin Fu",
+        "Mingxuan Yuan"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.LG",
+        "cs.CL",
+        "cs.DB"
+      ],
+      "summary": "Sparse attention uses only a small part of the KV cache at each decoding step, while cluster-based indices rank and estimate groups of keys through their centroids. Existing methods cluster keys by angular similarity, even though attention depends on the inner products between keys and decoding queries. Keys that are close in angle can therefore induce very different logits, causing important keys to be diluted in bo",
+      "url": "https://arxiv.org/abs/2612.40324",
+      "htmlUrl": "https://arxiv.org/html/2612.40324",
+      "relatedSlug": "native-sparse-attention",
+      "matchedKeyword": "Sparse Attention"
+    },
+    {
+      "id": "2612.41057",
+      "arxivId": "2612.41057",
+      "version": "v1",
+      "title": "Nesterov Policy Optimization",
+      "authors": [
+        "Yuzhong Zhao",
+        "Lingjie Jiang",
+        "Yilin Jia",
+        "Xun Wu",
+        "Daixuan Cheng",
+        "Tengchao Lv",
+        "Zhiliang Peng",
+        "Shaohan Huang"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "summary": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In thi",
+      "url": "https://arxiv.org/abs/2612.41057",
+      "htmlUrl": "https://arxiv.org/html/2612.41057",
+      "matchedKeyword": "Reasoning RL"
+    },
+    {
+      "id": "2612.41009",
+      "arxivId": "2612.41009",
+      "version": "v1",
+      "title": "Creating Music as a Go Player: a Process Reward Model of Music Generation",
+      "authors": [
+        "Ziya Zhou",
+        "Hongrui Wang",
+        "Haotian Zhou",
+        "Jiahao Pan",
+        "Bei Liu",
+        "Zecheng Li",
+        "Jing Li",
+        "Jiaxin Yang"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.SD",
+        "cs.CL"
+      ],
+      "summary": "Evaluating and aligning music generation systems remains challenged by the gap between static, outcome-level labels and the intrinsically dynamic, process-dependent nature of musical quality. Existing post-training methods rely primarily on coarse global rewards, restricting fine-grained policy optimization and leaving models incapable of localized error correction. Inspired by value function temporal difference (TD)",
+      "url": "https://arxiv.org/abs/2612.41009",
+      "htmlUrl": "https://arxiv.org/html/2612.41009",
+      "matchedKeyword": "Reasoning RL"
+    },
+    {
+      "id": "2612.40924",
+      "arxivId": "2612.40924",
+      "version": "v1",
+      "title": "Reinforcement Learning from Outcomes Underpays Checking Evidence and Withholding Rare Forbidden Actions in Tool-Using Agents",
+      "authors": [
+        "Yannick Limmer"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL",
+        "stat.ML"
+      ],
+      "summary": "Motivated by reports of tool-using agents acting without permission, we study why such failures can persist even when training rewards only compliant outcomes. In paired simulations where one record determines whether to act or seek approval, we prove that the violation rate on denied requests is at least the fraction of authorized requests completed successfully without checking. Yet a correct guess earns as much as",
+      "url": "https://arxiv.org/abs/2612.40924",
+      "htmlUrl": "https://arxiv.org/html/2612.40924",
+      "matchedKeyword": "Reasoning RL"
+    },
+    {
+      "id": "2612.40610",
+      "arxivId": "2612.40610",
+      "version": "v1",
+      "title": "Deconstructing Selective Full-Parameter LLM Post-Training:ZeRO-2 State Integrity, Prefix Cost Laws, and When Static Masks Suffice",
+      "authors": [
+        "Hao Wang",
+        "Jiayi Ding"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.CL"
+      ],
+      "summary": "Freezing transformer blocks accelerates full-parameter LLM post-training without altering architectures or inference, yet frozen weights can hide optimizer-state corruption and equally wide masks can incur very different backward costs. We deconstruct selective post-training atop stock DeepSpeed ZeRO-2 and vLLM via a controlled harness (FREELUNCH). First, we diagnose a multi-group AdamW recovery bug where frozen weig",
+      "url": "https://arxiv.org/abs/2612.40610",
+      "htmlUrl": "https://arxiv.org/html/2612.40610",
+      "matchedKeyword": "Reasoning RL"
+    },
+    {
+      "id": "2612.39328",
+      "arxivId": "2612.39328",
+      "version": "v1",
+      "title": "Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation",
+      "authors": [
+        "Kunyi Tang",
+        "Shupei Gong",
+        "Haojie Zhang",
+        "Jing Wang",
+        "Shuailong Mou",
+        "Jun Wu",
+        "Qiuguo Zhu"
+      ],
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "categories": [
+        "cs.RO",
+        "cs.LG"
+      ],
+      "summary": "Representation collapse is a central challenge in training joint-embedding predictive architectures (JEPAs). LeWorldModel (LeWM) uses sketched isotropic Gaussian regularization (SIGReg) to prevent collapse. Whether a closer Gaussian match yields more useful visual features for manipulation remains unclear. We study a compact LeWM variant pretrained on robot demonstrations. Across four adaptation settings, neither a c",
+      "url": "https://arxiv.org/abs/2612.39328",
+      "htmlUrl": "https://arxiv.org/html/2612.39328",
+      "relatedSlug": "jepa-vjepa-2",
+      "matchedKeyword": "Flow Matching"
+    },
+    {
+      "id": "2612.38638",
+      "arxivId": "2612.38638",
+      "version": "v1",
+      "title": "Tau2Braak: MRI-Free Tau-PET Braak Staging via Discrete Flow Matching for Alzheimer's Disease",
+      "authors": [
+        "Saurav Dosi",
+        "Wanbin Tan",
+        "Hassan Rivaz",
+        "Gloria Chiang",
+        "Amir H. Goldan"
+      ],
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "categories": [
+        "cs.CV",
+        "cs.LG",
+        "physics.med-ph"
+      ],
+      "summary": "Most positron emission tomography (PET) studies of Alzheimer's disease report amyloid positivity, whereas Tau-PET Braak staging shows how far neurofibrillary tangles have spread. Automated Braak staging needs a structural MRI, a second scan that adds cost and is often unavailable, or replaces the subject's anatomy with a population template. We hypothesize that Tau-PET alone suffices and present Tau2Braak, which stag",
+      "url": "https://arxiv.org/abs/2612.38638",
+      "htmlUrl": "https://arxiv.org/html/2612.38638",
+      "relatedSlug": "flow-matching-rectified-flow",
+      "matchedKeyword": "Flow Matching"
+    },
+    {
+      "id": "2612.38580",
+      "arxivId": "2612.38580",
+      "version": "v1",
+      "title": "Trust Region Q-Adjoint Matching on Product Manifolds for Genarative Reinforcement Learning",
+      "authors": [
+        "Wuhao Wang",
+        "Aoxiang Liu",
+        "Zhiyong Chen"
+      ],
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "summary": "With Riemannian flow matching, a vision-language-action policy can learn end-effector rotations directly on the rotation group. Improving such a policy through reinforcement learning requires a way to use its rotational flow as the reference for critic-guided updates. Direct application of Euclidean Q-adjoint matching poses two difficulties. Its Gaussian sampling rule depends on the probability path used during train",
+      "url": "https://arxiv.org/abs/2612.38580",
+      "htmlUrl": "https://arxiv.org/html/2612.38580",
+      "relatedSlug": "flow-matching-rectified-flow",
+      "matchedKeyword": "Flow Matching"
+    },
+    {
+      "id": "2612.38386",
+      "arxivId": "2612.38386",
+      "version": "v1",
+      "title": "Transductive Generative Modeling: Learning Robot Policies that can Extend to Unseen Conditions",
+      "authors": [
+        "Yating Lin",
+        "Necmiye Ozay",
+        "Yixin Wang"
+      ],
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "categories": [
+        "cs.RO",
+        "cs.LG"
+      ],
+      "summary": "Conditional generative modeling enables learning multimodal robotic behaviors from demonstrations, while robust generalization to unseen conditions outside the training distribution remains a challenge. In this work, we propose Transductive Generative Modeling (TGM), an algorithm that leverages a transductive reparameterization of conditional generative models for Out-of-Support (OOS) generalization. This reparameter",
+      "url": "https://arxiv.org/abs/2612.38386",
+      "htmlUrl": "https://arxiv.org/html/2612.38386",
+      "matchedKeyword": "Flow Matching"
+    },
+    {
+      "id": "2612.39032",
+      "arxivId": "2612.39032",
+      "version": "v1",
+      "title": "InkFlow: Beyond Style Transfer via Writing Flow Learning for Online Handwriting Generation",
+      "authors": [
+        "Wei Pan",
+        "Xuhan Zheng",
+        "Hiuyi Cheng",
+        "Dezhi Peng",
+        "Minghui Liao",
+        "Lianwen Jin"
+      ],
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "categories": [
+        "cs.CV"
+      ],
+      "summary": "Stylized handwriting generation aims to synthesize new content with specific writer characteristics from reference handwriting samples. Existing methods typically follow the style transfer paradigm, extracting content-independent style features from reference handwriting and fusing them with target text features to generate stylized handwriting. In contrast, we view handwriting style as being reflected in the consist",
+      "url": "https://arxiv.org/abs/2612.39032",
+      "htmlUrl": "https://arxiv.org/html/2612.39032",
+      "matchedKeyword": "Diffusion Transformer"
+    },
+    {
+      "id": "2612.39026",
+      "arxivId": "2612.39026",
+      "version": "v1",
+      "title": "TES-Attn: Sparse Attention via Spatial Tessellation and Moment Matching",
+      "authors": [
+        "Hanxiao Sun",
+        "Mingxin Yang",
+        "Zebin He",
+        "Xintong Han",
+        "Chunchao Guo",
+        "Wenhan Luo"
+      ],
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "categories": [
+        "cs.CV",
+        "cs.GR"
+      ],
+      "summary": "Diffusion transformers enable detailed 3D and video generation, but long token sequences make dense attention a major inference bottleneck. Training-free sparse attention reduces computation by retaining selected interactions, yet existing methods face a tradeoff between selection cost and granularity, while coarse approximations of discarded tokens lose query-dependent value responses. We introduce TES-Attn, a train",
+      "url": "https://arxiv.org/abs/2612.39026",
+      "htmlUrl": "https://arxiv.org/html/2612.39026",
+      "relatedSlug": "native-sparse-attention",
+      "matchedKeyword": "Diffusion Transformer"
+    },
+    {
+      "id": "2612.38532",
+      "arxivId": "2612.38532",
+      "version": "v1",
+      "title": "PhyMem: Retrieved Predictive Memories for Physically Plausible Video Generation",
+      "authors": [
+        "Tianyi Li",
+        "Zhengyu Fang",
+        "Xiaoge Zhang",
+        "Kaiyu Tang",
+        "Huiyuan Chen",
+        "Yuzhong Chen",
+        "Zhimeng Jiang",
+        "Yuanxi Li"
+      ],
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "categories": [
+        "cs.CV"
+      ],
+      "summary": "Text-to-video diffusion models can produce visually convincing scenes in which objects move or interact implausibly. A prompt may specify that two objects collide without describing how they move after impact. We introduce PhyMem, a plug-in interface that guides a frozen video diffusion Transformer with predictive representations of retrieved real videos. PhyMem matches prompts to video captions and compresses featur",
+      "url": "https://arxiv.org/abs/2612.38532",
+      "htmlUrl": "https://arxiv.org/html/2612.38532",
+      "matchedKeyword": "Diffusion Transformer"
+    },
+    {
+      "id": "2612.40067",
+      "arxivId": "2612.40067",
+      "version": "v1",
+      "title": "Keys Before Queries: Predicting Key Importance for Long-Context LLM Inference",
+      "authors": [
+        "Mitchell Fream",
+        "Sun A Cho",
+        "Nathan Beckmann",
+        "Brandon Lucia"
+      ],
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "summary": "Long-context language-model inference is increasingly limited by the bandwidth and capacity required for the key-value (KV) cache. Many sparse-attention methods rely on the current query to determine which keys to fetch, placing selection on the critical path of attention. We present Predictive Sparse Attention (PSA), a post-training method that predicts which keys to fetch before the query is available. PSA uses the",
+      "url": "https://arxiv.org/abs/2612.40067",
+      "htmlUrl": "https://arxiv.org/html/2612.40067",
+      "relatedSlug": "native-sparse-attention",
+      "matchedKeyword": "Sparse Attention"
+    },
+    {
+      "id": "2612.38694",
+      "arxivId": "2612.38694",
+      "version": "v1",
+      "title": "Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention",
+      "authors": [
+        "Wangyun Gu",
+        "Fangyun Zhou",
+        "Zhen Huang",
+        "Jintao Meng",
+        "Minwen Deng"
+      ],
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "summary": "DeepSeek's Lightning Indexer scores every query against all visible keys, incurring quadratic prefill cost. In our DeepSeek-V4-Flash profile at 256K context, it accounts for $33.3\\%$ of prefill GPU busy time. Surprisingly, we find that removing its head-wise ReLUs largely preserves retrieval. This observation yields Linear Indexer, a training-free method that folds the 64 weighted query heads exactly into one before ",
+      "url": "https://arxiv.org/abs/2612.38694",
+      "htmlUrl": "https://arxiv.org/html/2612.38694",
+      "relatedSlug": "native-sparse-attention",
+      "matchedKeyword": "Sparse Attention"
+    },
+    {
+      "id": "2612.38596",
+      "arxivId": "2612.38596",
+      "version": "v1",
+      "title": "KVQSA: Lightweight Query-Selective Attention Heads for Zero-Backbone-Training Local Long-Context LLM Acceleration",
+      "authors": [
+        "Zixing Wang",
+        "Zhuo Chen",
+        "Di Chai",
+        "Leye Wang"
+      ],
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "categories": [
+        "cs.CL"
+      ],
+      "summary": "Long-context inference on consumer and workstation GPUs is bottlenecked by KV-cache bandwidth during decoding. Natively trained sparse attention (NSA, MoBA) requires costly pretraining or fine-tuning, while datacenter distillation (D-LSA) targets multi-GPU BF16 serving at 1M-10M scale using hundreds of millions of tokens, leaving single-GPU quantized KV-cache deployment underexplored. We present KVQSA, a zero-backbon",
+      "url": "https://arxiv.org/abs/2612.38596",
+      "htmlUrl": "https://arxiv.org/html/2612.38596",
+      "relatedSlug": "native-sparse-attention",
+      "matchedKeyword": "Sparse Attention"
+    },
+    {
+      "id": "2612.38347",
+      "arxivId": "2612.38347",
+      "version": "v1",
+      "title": "Skipped Tokens Are Not a Random Sample: A One-Token Correction for Sparse Attention",
+      "authors": [
+        "Vahid Jebraeeli"
+      ],
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "summary": "Sparse attention makes long-context decoding faster: for every new token, each attention head reads only the few hundred tokens with the highest scores. The thousands of skipped tokens still hold attention weight, so recent methods replace them by one extra token, computed from simple statistics of the context. Most of these estimates overlook a selection bias. The skipped tokens are not a random sample of the contex",
+      "url": "https://arxiv.org/abs/2612.38347",
+      "htmlUrl": "https://arxiv.org/html/2612.38347",
+      "relatedSlug": "native-sparse-attention",
+      "matchedKeyword": "Sparse Attention"
+    },
+    {
+      "id": "2612.37542",
+      "arxivId": "2612.37542",
+      "version": "v1",
+      "title": "GroupIndex: Accelerating Sparse Attention via Learned Cross-Query Indexing",
+      "authors": [
+        "Hong Liu",
+        "Junhan Shi",
+        "Lin Niu",
+        "Yi Su",
+        "Yuan Cheng",
+        "Guanghua Yu",
+        "Jianchen Zhu"
+      ],
+      "published": "2026-12-22",
+      "updated": "2026-12-22",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "summary": "DeepSeek Sparse Attention (DSA) attends to only a few keys per query, but its indexer still scans the entire prefix for every query. This scan can dominate long-context prefill. Reusing selections across layers or activating fewer indexer heads offers speedups bounded by the number of layers or heads, respectively. Filtering key blocks trades summary resolution for recall. Sharing a scan across neighboring queries ha",
+      "url": "https://arxiv.org/abs/2612.37542",
+      "htmlUrl": "https://arxiv.org/html/2612.37542",
+      "relatedSlug": "native-sparse-attention",
+      "matchedKeyword": "Sparse Attention"
+    },
+    {
+      "id": "2612.36450",
+      "arxivId": "2612.36450",
+      "version": "v1",
+      "title": "SFFS: Sparse FlashAttention with FP8 Softmax",
+      "authors": [
+        "Hui Dong",
+        "Haowei Wen",
+        "Yanzhao Li",
+        "Zhiyuan Zhang",
+        "Mingen Zheng",
+        "Hui Wang"
+      ],
+      "published": "2026-12-22",
+      "updated": "2026-12-22",
+      "categories": [
+        "cs.AR",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "summary": "Faster matrix multiplication has exposed softmax exponentiation as a bottleneck in long-context attention. From NVIDIA H100 to B200, peak BF16 matrix throughput doubled per streaming multiprocessor per cycle, while exponential throughput stayed constant. Blackwell Ultra and Rubin address this imbalance by increasing exponential throughput. We ask a complementary question: which scores need an exponential at all? We i",
+      "url": "https://arxiv.org/abs/2612.36450",
+      "htmlUrl": "https://arxiv.org/html/2612.36450",
+      "matchedKeyword": "Sparse Attention"
+    },
+    {
+      "id": "2612.37616",
+      "arxivId": "2612.37616",
+      "version": "v1",
+      "title": "Evidence Grounding Without the Global Caution Shortcut",
+      "authors": [
+        "Leiyue Chen",
+        "Hailun Xu",
+        "Kun Xu",
+        "Kanchan Sarkar"
+      ],
+      "published": "2026-12-22",
+      "updated": "2026-12-22",
+      "categories": [
+        "cs.LG",
+        "cs.CL",
+        "cs.CV",
+        "cs.SD"
+      ],
+      "summary": "Teaching models to answer with evidence and abstain without it should be simple, yet supervised fine-tuning (SFT) on minimal pairs still leaves them refusing answerables while missing omissions. Across three 7B backbones, we trace this to a global caution shortcut in cross-entropy (CE) from shared-context gradients; within-pair ranking cancels it by scattering question baselines. We introduce WITNESS, factoring step-",
+      "url": "https://arxiv.org/abs/2612.37616",
+      "htmlUrl": "https://arxiv.org/html/2612.37616",
+      "matchedKeyword": "Reasoning RL"
+    },
+    {
+      "id": "2612.36912",
+      "arxivId": "2612.36912",
+      "version": "v1",
+      "title": "Learning to Surpass: Training Tool-Using Agents with Anchored Feedback",
+      "authors": [
+        "John Gkountouras",
+        "Fengjun Wang",
+        "Angelantonio Castelli",
+        "Satendra Kumar"
+      ],
+      "published": "2026-12-22",
+      "updated": "2026-12-22",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "summary": "Training tool-using agents for planning is challenging when high-quality demonstrations exist only as final outcomes without the intermediate tool traces that produced them. A common response is to impute traces and apply imitation learning, but this approach is indirect and structurally limited to matching the reference rather than improving upon it. We propose anchored comparative feedback: rather than imitating a ",
+      "url": "https://arxiv.org/abs/2612.36912",
+      "htmlUrl": "https://arxiv.org/html/2612.36912",
+      "matchedKeyword": "Reasoning RL"
+    },
+    {
+      "id": "2612.36549",
+      "arxivId": "2612.36549",
+      "version": "v1",
+      "title": "CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards",
+      "authors": [
+        "Alexander Weers",
+        "Daniel Rueckert",
+        "Martin J. Menten"
+      ],
+      "published": "2026-12-22",
+      "updated": "2026-12-22",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "summary": "Reinforcement learning with verifiable rewards (RLVR) is a simple and effective recipe for improving the reasoning capabilities of large language models, but its sequence-level rewards provide only a coarse signal for credit assignment. Cheaper alternatives to process reward models and Monte Carlo sampling use the likelihood of the correct answer as a prefix-level signal, but this likelihood also reflects spurious co",
+      "url": "https://arxiv.org/abs/2612.36549",
+      "htmlUrl": "https://arxiv.org/html/2612.36549",
+      "matchedKeyword": "Reasoning RL"
+    },
+    {
+      "id": "2612.36467",
+      "arxivId": "2612.36467",
+      "version": "v1",
+      "title": "BridgeSQL: Bridging the Synthesis-Execution Gap in Text-to-SQL with Execution-Grounded Data Curation",
+      "authors": [
+        "Yin Zhu",
+        "Yifu Liu",
+        "Teng Cao",
+        "Bin Yang"
+      ],
+      "published": "2026-12-22",
+      "updated": "2026-12-22",
+      "categories": [
+        "cs.CL",
+        "cs.DB"
+      ],
+      "summary": "From-scratch data synthesis has emerged as a promising approach for training Text-to-SQL models, yet a critical Synthesis-Execution Gap persists: existing pipelines produce structurally rich schemas and candidate queries but often lack sufficiently informative populated databases, limiting execution-grounded data curation and training. We propose BridgeSQL, a pipeline-agnostic, execution-grounded framework for data c",
+      "url": "https://arxiv.org/abs/2612.36467",
+      "htmlUrl": "https://arxiv.org/html/2612.36467",
+      "matchedKeyword": "Reasoning RL"
+    },
+    {
+      "id": "2612.21828",
+      "arxivId": "2612.21828",
+      "version": "v1",
+      "title": "Diagonal State Space Models Are Rational Dictionaries: Closed-Form Orthogonalization Removes Kernel-Bank Collapse",
+      "authors": [
+        "Xiao Liu",
+        "Jiaxiang Liu",
+        "Junbin Gao",
+        "Yujie Wu",
+        "Changshuo Wang",
+        "Prayag Tiwari",
+        "Liming Zhang",
+        "Mingkun Xu"
+      ],
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "categories": [
+        "cs.LG"
+      ],
+      "summary": "A diagonal state space model (SSM) builds its convolution kernel from damped complex exponentials. Under the generating-function isometry, we show each normalized mode is exactly a Szegő reproducing kernel of the Hardy space $H^2(\\mathbb D)$, so the kernel bank is a rational dictionary. This exposes \\emph{kernel-bank collapse}: under an entropy-based effective rank, a ring-initialized $64$-mode bank has Gram effectiv",
+      "url": "https://arxiv.org/abs/2612.21828",
+      "htmlUrl": "https://arxiv.org/html/2612.21828",
+      "relatedSlug": "mamba-ssm",
+      "matchedKeyword": "State Space Model"
+    },
+    {
+      "id": "2612.16417",
+      "arxivId": "2612.16417",
+      "version": "v1",
+      "title": "Activity Recognition Using Multimodal Data and Artificial Intelligence: Application to the Detection of the Impact Moment in Human Falls",
+      "authors": [
+        "Tresor Y. Koffi"
+      ],
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "summary": "Global demographic aging is accompanied by a significant increase in falls among elderly people, the second leading cause of accidental death in this population. This thesis proposes innovative approaches for precise detection of the impact moment during falls, focusing on identifying the exact instant of ground contact to reduce false alarms and optimize emergency response. Our first contribution establishes a robus",
+      "url": "https://arxiv.org/abs/2612.16417",
+      "htmlUrl": "https://arxiv.org/html/2612.16417",
+      "matchedKeyword": "State Space Model"
+    },
+    {
+      "id": "2612.12477",
+      "arxivId": "2612.12477",
+      "version": "v1",
+      "title": "DepM$^3$: Modality-Agnostic Mixture-of-Experts with Mamba for Depression Detection",
+      "authors": [
+        "Junyeop Cha",
+        "Eunil Park"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "summary": "Multimodal depression detection has gained significant attention; however, most existing approaches assume complete modality availability at the inference time. Addressing this limitation requires both adaptive fusion that adjusts computation based on the available modalities and temporal modeling for the long behavioral sequences typical of depression analysis, two capabilities that existing methods rarely provide j",
+      "url": "https://arxiv.org/abs/2612.12477",
+      "htmlUrl": "https://arxiv.org/html/2612.12477",
+      "relatedSlug": "mamba-ssm",
+      "matchedKeyword": "State Space Model"
+    },
+    {
+      "id": "2612.07622",
+      "arxivId": "2612.07622",
+      "version": "v1",
+      "title": "Flow Equivariant State Space Model",
+      "authors": [
+        "Chengrong Ye",
+        "Xinyan Gong",
+        "Lingwei Zhang",
+        "Yue Song"
+      ],
+      "published": "2026-12-04",
+      "updated": "2026-12-04",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "summary": "Selective state space models such as Mamba process data efficiently, but their recurrent state is updated at fixed spatial coordinates. As a result, evidence from a moving object can be accumulated across inconsistent locations rather than in the object's moving reference frame. To address this problem, we introduce Flow-SSM, a flow-equivariant selective state space model that lifts recurrent memory to candidate moti",
+      "url": "https://arxiv.org/abs/2612.07622",
+      "htmlUrl": "https://arxiv.org/html/2612.07622",
+      "relatedSlug": "mamba-ssm",
+      "matchedKeyword": "State Space Model"
+    },
+    {
+      "id": "2611.35357",
+      "arxivId": "2611.35357",
+      "version": "v1",
+      "title": "Data-Augmented State-Space Modelling for Fertiliser-Aware Decision Support in Precision Agricultural Automation",
+      "authors": [
+        "Gaoshan Bi",
+        "Tong Liu",
+        "Yu Zhang",
+        "Qing Xue",
+        "Yang Li",
+        "Po Yang"
+      ],
+      "published": "2026-11-26",
+      "updated": "2026-11-26",
+      "categories": [
+        "cs.LG"
+      ],
+      "summary": "Accurate prediction of fertiliser-induced nitrous oxide (N2O) emissions is crucial for optimising sustainable fertiliser strategies that reduce greenhouse gas (GHG) emissions while maintaining crop yields. However, most existing studies struggle to effectively capture long-range temporal dependencies with limited agricultural data, and lack integration with agricultural management systems that combine N2O prediction ",
+      "url": "https://arxiv.org/abs/2611.35357",
+      "htmlUrl": "https://arxiv.org/html/2611.35357",
+      "matchedKeyword": "State Space Model"
+    },
+    {
+      "id": "2611.33009",
+      "arxivId": "2611.33009",
+      "version": "v1",
+      "title": "Train What You Run: Probabilistic Convolutions for Learning Token Compaction in State Space Models",
+      "authors": [
+        "Piotr Kubaty",
+        "Mikhail Saladkou",
+        "Jacek Tabor",
+        "Łukasz Struski"
+      ],
+      "published": "2026-11-24",
+      "updated": "2026-11-24",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "summary": "Visual token compaction reduces inference cost by passing only selected image patches or video tokens to later layers. In sequence models with local convolutions, each removal changes which tokens are neighbors. Learning which tokens to keep therefore requires a training signal that accounts for the new neighborhoods. We introduce ProbConv, which computes the exact expected convolution before activation at a kept pos",
+      "url": "https://arxiv.org/abs/2611.33009",
+      "htmlUrl": "https://arxiv.org/html/2611.33009",
+      "relatedSlug": "mamba-ssm",
+      "matchedKeyword": "State Space Model"
+    },
+    {
+      "id": "2611.26355",
+      "arxivId": "2611.26355",
+      "version": "v1",
+      "title": "Mamba Flow Matching Neural Processes: Linear-Time Inference for Irregularly Observed Spatial Fields",
+      "authors": [
+        "Cosmo Santoni",
+        "Giovanni Charles",
+        "Timothy James Hitge",
+        "Oliver Watson",
+        "Elizaveta Semenova"
+      ],
+      "published": "2026-11-19",
+      "updated": "2026-11-19",
+      "categories": [
+        "cs.LG"
+      ],
+      "summary": "Interpolating a spatial field, such as daily maximum temperature, from sparse, irregularly located observations recurs across the environmental and health sciences. Standard Gaussian-process kriging refits hyperparameters and solves an $O(N^3)$ system for every new field. When many related fields are observed, such as daily maps from one sensor network, neural processes (NPs) instead learn the interpolation map from ",
+      "url": "https://arxiv.org/abs/2611.26355",
+      "htmlUrl": "https://arxiv.org/html/2611.26355",
+      "relatedSlug": "mamba-ssm",
+      "matchedKeyword": "State Space Model"
+    },
+    {
+      "id": "2611.23345",
+      "arxivId": "2611.23345",
+      "version": "v1",
+      "title": "BiMa-ECGSR: reconstructing the 12-lead ECG from reduced lead sets with bidirectional state-space models",
+      "authors": [
+        "Ugo Lomoio",
+        "Pierangelo Veltri",
+        "Pietro Hiram Guzzi"
+      ],
+      "published": "2026-11-17",
+      "updated": "2026-11-17",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "summary": "Wearables and monitors record few electrocardiogram (ECG) leads; most diagnostic tools assume 12 leads. BiMa-ECGSR reconstructs the 12-lead ECG from reduced lead sets with a bidirectional Mamba state-space encoder--decoder, as regression (BiMa-SR) or diffusion (DiBiMa-SR). Models were trained on PTB-XL for six input sets (I; II; I+II; I+II+V1; I+II+V2; I+II+V1+V4), see only the measured leads at inference, and were t",
+      "url": "https://arxiv.org/abs/2611.23345",
+      "htmlUrl": "https://arxiv.org/html/2611.23345",
+      "relatedSlug": "mamba-ssm",
+      "matchedKeyword": "State Space Model"
+    },
     {
       "id": "2603.15569",
       "arxivId": "2603.15569",
       "title": "Mamba-3: Improved Sequence Modeling using State Space Principles",
-      "authors": ["Aakash Lahoti", "Kevin Y. Li", "Berlin Chen", "et al."],
+      "authors": [
+        "Aakash Lahoti",
+        "Kevin Y. Li",
+        "Berlin Chen",
+        "et al."
+      ],
       "published": "2026-03-16",
       "updated": "2026-03-16",
-      "categories": ["cs.LG", "cs.CL"],
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
       "summary": "Inference-first state space architecture combining exponential-trapezoidal discretization, complex-valued rotational state updates, and a multi-input multi-output (MIMO) recurrence.",
       "url": "https://arxiv.org/abs/2603.15569",
       "htmlUrl": "https://arxiv.org/html/2603.15569",
@@ -20,10 +945,16 @@
       "id": "2509.24389",
       "arxivId": "2509.24389",
       "title": "LLaDA-MoE: A Sparse MoE Diffusion Language Model",
-      "authors": ["F. Zhu", "et al."],
+      "authors": [
+        "F. Zhu",
+        "et al."
+      ],
       "published": "2025-09-29",
       "updated": "2025-09-29",
-      "categories": ["cs.CL", "cs.LG"],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
       "summary": "Scales masked bidirectional diffusion language modeling using sparse Mixture-of-Experts routing, activating a compact subset of parameters per token during inference.",
       "url": "https://arxiv.org/abs/2509.24389",
       "htmlUrl": "https://arxiv.org/html/2509.24389",
@@ -34,10 +965,19 @@
       "id": "2506.09985",
       "arxivId": "2506.09985",
       "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
-      "authors": ["Mahmoud Assran", "Adrien Bardes", "Yann LeCun", "et al."],
+      "authors": [
+        "Mahmoud Assran",
+        "Adrien Bardes",
+        "Yann LeCun",
+        "et al."
+      ],
       "published": "2025-06-11",
       "updated": "2025-06-11",
-      "categories": ["cs.CV", "cs.RO", "cs.LG"],
+      "categories": [
+        "cs.CV",
+        "cs.RO",
+        "cs.LG"
+      ],
       "summary": "Joint-embedding predictive video representation model extended with action-conditioned world-model fine-tuning for zero-shot physical planning.",
       "url": "https://arxiv.org/abs/2506.09985",
       "htmlUrl": "https://arxiv.org/html/2506.09985",
@@ -48,10 +988,19 @@
       "id": "2505.13447",
       "arxivId": "2505.13447",
       "title": "Mean Flows for One-step Generative Modeling",
-      "authors": ["Zhengyang Geng", "Mingyang Deng", "Xingjian Bai", "J. Zico Kolter", "Kaiming He"],
+      "authors": [
+        "Zhengyang Geng",
+        "Mingyang Deng",
+        "Xingjian Bai",
+        "J. Zico Kolter",
+        "Kaiming He"
+      ],
       "published": "2025-05-19",
       "updated": "2025-05-19",
-      "categories": ["cs.LG", "cs.CV"],
+      "categories": [
+        "cs.LG",
+        "cs.CV"
+      ],
       "summary": "Introduces average velocity over time intervals to formulate a self-contained one-step (1-NFE) generative flow framework trained directly from scratch.",
       "url": "https://arxiv.org/abs/2505.13447",
       "htmlUrl": "https://arxiv.org/html/2505.13447",
@@ -62,10 +1011,17 @@
       "id": "2505.13219",
       "arxivId": "2505.13219",
       "title": "Swin DiT: Diffusion Transformer using Pseudo Shifted Windows",
-      "authors": ["Jiafu Wu", "Yabiao Wang", "Jian Li", "et al."],
+      "authors": [
+        "Jiafu Wu",
+        "Yabiao Wang",
+        "Jian Li",
+        "et al."
+      ],
       "published": "2025-05-19",
       "updated": "2025-05-19",
-      "categories": ["cs.CV"],
+      "categories": [
+        "cs.CV"
+      ],
       "summary": "Replaces isotropic global attention inside Diffusion Transformers with Pseudo Shifted Window Attention (PSWA) and high-frequency bridging to cut redundant compute.",
       "url": "https://arxiv.org/abs/2505.13219",
       "htmlUrl": "https://arxiv.org/html/2505.13219",
@@ -76,10 +1032,18 @@
       "id": "2502.11089",
       "arxivId": "2502.11089",
       "title": "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention",
-      "authors": ["Jingyang Yuan", "Wenfeng Liang", "Chong Ruan", "et al."],
+      "authors": [
+        "Jingyang Yuan",
+        "Wenfeng Liang",
+        "Chong Ruan",
+        "et al."
+      ],
       "published": "2025-02-16",
       "updated": "2025-02-16",
-      "categories": ["cs.CL", "cs.LG"],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
       "summary": "Dynamic hierarchical sparse attention unifying coarse token compression, fine block selection, and sliding windows with hardware-aligned kernels.",
       "url": "https://arxiv.org/abs/2502.11089",
       "htmlUrl": "https://arxiv.org/html/2502.11089",
@@ -90,10 +1054,15 @@
       "id": "2502.09992",
       "arxivId": "2502.09992",
       "title": "Large Language Diffusion Models",
-      "authors": ["Shen Nie", "et al."],
+      "authors": [
+        "Shen Nie",
+        "et al."
+      ],
       "published": "2025-02-14",
       "updated": "2025-02-14",
-      "categories": ["cs.CL"],
+      "categories": [
+        "cs.CL"
+      ],
       "summary": "Explores bidirectional masked diffusion language models trained from scratch under standard pre-training and supervised fine-tuning pipelines.",
       "url": "https://arxiv.org/abs/2502.09992",
       "htmlUrl": "https://arxiv.org/html/2502.09992",
@@ -104,10 +1073,15 @@
       "id": "2501.12948",
       "arxivId": "2501.12948",
       "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
-      "authors": ["DeepSeek-AI"],
+      "authors": [
+        "DeepSeek-AI"
+      ],
       "published": "2025-01-22",
       "updated": "2025-01-22",
-      "categories": ["cs.CL", "cs.LG"],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
       "summary": "Demonstrates emergent multi-step reasoning, self-verification, and reflection trained via large-scale reinforcement learning with GRPO.",
       "url": "https://arxiv.org/abs/2501.12948",
       "htmlUrl": "https://arxiv.org/html/2501.12948",
@@ -118,10 +1092,17 @@
       "id": "2501.00663",
       "arxivId": "2501.00663",
       "title": "Titans: Learning to Memorize at Test Time",
-      "authors": ["Ali Behrouz", "Peilin Zhong", "Vahab Mirrokni"],
+      "authors": [
+        "Ali Behrouz",
+        "Peilin Zhong",
+        "Vahab Mirrokni"
+      ],
       "published": "2025-01-01",
       "updated": "2025-01-01",
-      "categories": ["cs.LG", "cs.CL"],
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
       "summary": "Adds a persistent neural long-term memory module updated at test time using surprise-based gradients and adaptive forgetting alongside short-term attention.",
       "url": "https://arxiv.org/abs/2501.00663",
       "htmlUrl": "https://arxiv.org/html/2501.00663",
@@ -132,10 +1113,17 @@
       "id": "2412.06464",
       "arxivId": "2412.06464",
       "title": "Gated Delta Networks: Improving Mamba2 with Delta Rule",
-      "authors": ["Songlin Yang", "Jan Kautz", "Ali Hatamizadeh"],
+      "authors": [
+        "Songlin Yang",
+        "Jan Kautz",
+        "Ali Hatamizadeh"
+      ],
       "published": "2024-12-09",
       "updated": "2024-12-09",
-      "categories": ["cs.CL", "cs.LG"],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
       "summary": "Combines data-dependent scalar decay gating with rank-1 delta-rule updates for targeted associative memory editing across long contexts.",
       "url": "https://arxiv.org/abs/2412.06464",
       "htmlUrl": "https://arxiv.org/html/2412.06464",
@@ -146,10 +1134,15 @@
       "id": "2405.21060",
       "arxivId": "2405.21060",
       "title": "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality",
-      "authors": ["Tri Dao", "Albert Gu"],
+      "authors": [
+        "Tri Dao",
+        "Albert Gu"
+      ],
       "published": "2024-05-31",
       "updated": "2024-05-31",
-      "categories": ["cs.LG"],
+      "categories": [
+        "cs.LG"
+      ],
       "summary": "Establishes the semiseparable matrix duality between selective state space models and masked linear attention, enabling fast chunked tensor-core training.",
       "url": "https://arxiv.org/abs/2405.21060",
       "htmlUrl": "https://arxiv.org/html/2405.21060",
@@ -160,10 +1153,15 @@
       "id": "2404.19756",
       "arxivId": "2404.19756",
       "title": "KAN: Kolmogorov-Arnold Networks",
-      "authors": ["Ziming Liu", "et al."],
+      "authors": [
+        "Ziming Liu",
+        "et al."
+      ],
       "published": "2024-04-30",
       "updated": "2024-04-30",
-      "categories": ["cs.LG"],
+      "categories": [
+        "cs.LG"
+      ],
       "summary": "Replaces fixed node activations with learnable B-spline curves on edges, offering interpretable and compact function approximation.",
       "url": "https://arxiv.org/abs/2404.19756",
       "htmlUrl": "https://arxiv.org/html/2404.19756",
